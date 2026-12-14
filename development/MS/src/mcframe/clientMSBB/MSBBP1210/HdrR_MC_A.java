@@ -27,26 +27,6 @@ import mcframe.commonCore.lang.MCBinary;
 abstract class HdrR_MC_A extends MCConstRow {
 
 	/**
-	 * Work no. 案件NO.<p>
-	 *
-	 */
-	public static final String $addon_wrk_no = "addon_wrk_no";
-	/**
-	 * Sales order No. 受注ＮＯ.<p>
-	 *
-	 */
-	public static final String $slo_no = "slo_no";
-	/**
-	 * Sales order rev. number 受注改訂番号.<p>
-	 *
-	 */
-	public static final String $slo_rev = "slo_rev";
-	/**
-	 * Latest 最新.<p>
-	 *
-	 */
-	public static final String $latest_flg = "latest_flg";
-	/**
 	 * Transaction cd. 取引ＣＤ.<p>
 	 *
 	 */
@@ -67,12 +47,22 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 */
 	public static final String $srch_tgt_no = "srch_tgt_no";
 	/**
-	 * Sales order date 受注日（承認した日）.<p>
+	 * Sales order No. 受注ＮＯ.<p>
 	 *
 	 */
-	public static final String $slo_aprv_dt = "slo_aprv_dt";
+	public static final String $slo_no = "slo_no";
 	/**
-	 * Sales order date 受注登録日.<p>
+	 * Sales order rev. number 受注改訂番号.<p>
+	 *
+	 */
+	public static final String $slo_rev = "slo_rev";
+	/**
+	 * Latest 最新.<p>
+	 *
+	 */
+	public static final String $latest_flg = "latest_flg";
+	/**
+	 * Sales order date 受注日.<p>
 	 *
 	 */
 	public static final String $slo_dt = "slo_dt";
@@ -398,11 +388,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public static final String $ttl_cost_amt = "ttl_cost_amt";
-	/**
-	 * Amount (Transaction currency) 取引通貨金額.<p>
-	 *
-	 */
-	public static final String $trd_cur_amt_no_dscnt = "trd_cur_amt_no_dscnt";
 	public static final String $trd_cur_amt_p = "trd_cur_amt_p";
 	public static final String $trd_cur_inc_tax_amt_p = "trd_cur_inc_tax_amt_p";
 	/**
@@ -769,422 +754,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public static final String $dlv_day_week_typ_nm = "dlv_day_week_typ_nm";
-	/**
-	 * Free reason 無償理由ＣＤ.<p>
-	 *
-	 */
-	public static final String $frc_rsn_cd = "frc_rsn_cd";
-	/**
-	 * Free reason name 無償理由.<p>
-	 *
-	 */
-	public static final String $frc_rsn_cd_nm = "frc_rsn_cd_nm";
-	/**
-	 * Sales condition cd. 売上条件区分ＣＤ.<p>
-	 *
-	 */
-	public static final String $sls_cond_typ = "sls_cond_typ";
-	/**
-	 * Sales condition name 売上条件区分名.<p>
-	 *
-	 */
-	public static final String $sales_cond_nm = "sales_cond_nm";
-	/**
-	 * Sales date 売上日.<p>
-	 *
-	 */
-	public static final String $sls_dt = "sls_dt";
-	/**
-	 *  出荷帳票得意先名印字しない.<p>
-	 *
-	 */
-	public static final String $ship_prnt_no_cst_nm_flg = "ship_prnt_no_cst_nm_flg";
-	/**
-	 *  元案件ＮＯ.<p>
-	 *
-	 */
-	public static final String $src_wrk_no = "src_wrk_no";
-	/**
-	 *  ＺＯＨＯ販売予定ＮＯ.<p>
-	 *
-	 */
-	public static final String $zoho_sls_schd_no = "zoho_sls_schd_no";
-	/**
-	 *  受注最終出荷売上.<p>
-	 *
-	 */
-	public static final String $slo_last_sls_flg = "slo_last_sls_flg";
-	public static final String $par_itm_p = "par_itm_p";
-	/**
-	 *  コメント１.<p>
-	 *
-	 */
-	public static final String $mst_memo1 = "mst_memo1";
-	/**
-	 *  コメント２.<p>
-	 *
-	 */
-	public static final String $mst_memo2 = "mst_memo2";
-	/**
-	 *  コメント３.<p>
-	 *
-	 */
-	public static final String $mst_memo3 = "mst_memo3";
-	/**
-	 *  コメント４.<p>
-	 *
-	 */
-	public static final String $mst_memo4 = "mst_memo4";
-	/**
-	 *  コメント５.<p>
-	 *
-	 */
-	public static final String $mst_memo5 = "mst_memo5";
-	/**
-	 *  数量（ヘッダ）.<p>
-	 *
-	 */
-	public static final String $hdr_qty = "hdr_qty";
-	/**
-	 *  測線数.<p>
-	 *
-	 */
-	public static final String $surv_line_qty = "surv_line_qty";
-	/**
-	 *  口径.<p>
-	 *
-	 */
-	public static final String $diameter = "diameter";
-	/**
-	 *  照合キー.<p>
-	 *
-	 */
-	public static final String $match_key = "match_key";
-	/**
-	 *  更新日.<p>
-	 *
-	 */
-	public static final String $aprv_dt = "aprv_dt";
-	/**
-	 *  受付番号.<p>
-	 *
-	 */
-	public static final String $rcpt_no = "rcpt_no";
-	/**
-	 *  申請書番号.<p>
-	 *
-	 */
-	public static final String $appl_doc_no = "appl_doc_no";
-	/**
-	 *  納入図番号.<p>
-	 *
-	 */
-	public static final String $dlv_draw_no = "dlv_draw_no";
-	/**
-	 *  注番区分.<p>
-	 *
-	 */
-	public static final String $slo_num_typ = "slo_num_typ";
-	/**
-	 *  注番区分名.<p>
-	 *
-	 */
-	public static final String $slo_num_typ_nm = "slo_num_typ_nm";
-	/**
-	 *  注文番号.<p>
-	 *
-	 */
-	public static final String $slo_num = "slo_num";
-	/**
-	 *  塗色.<p>
-	 *
-	 */
-	public static final String $paint_clr = "paint_clr";
-	/**
-	 *  出荷特別指示区分.<p>
-	 *
-	 */
-	public static final String $ship_sp_instr_typ = "ship_sp_instr_typ";
-	/**
-	 *  出荷特別指示区分名.<p>
-	 *
-	 */
-	public static final String $ship_sp_instr_typ_nm = "ship_sp_instr_typ_nm";
-	/**
-	 *  指定納品書区分.<p>
-	 *
-	 */
-	public static final String $spec_dlv_note_typ = "spec_dlv_note_typ";
-	/**
-	 *  指定納品書区分名.<p>
-	 *
-	 */
-	public static final String $spec_dlv_note_typ_nm = "spec_dlv_note_typ_nm";
-	/**
-	 *  注文書納期.<p>
-	 *
-	 */
-	public static final String $ord_dlv_dt = "ord_dlv_dt";
-	/**
-	 *  市場ＣＤ.<p>
-	 *
-	 */
-	public static final String $mrkt_cd = "mrkt_cd";
-	/**
-	 *  市場名.<p>
-	 *
-	 */
-	public static final String $mrkt_nm = "mrkt_nm";
-	/**
-	 *  国別符号ＣＤ.<p>
-	 *
-	 */
-	public static final String $cntry_sign = "cntry_sign";
-	/**
-	 *  国別符号名.<p>
-	 *
-	 */
-	public static final String $cntry_sign_nm = "cntry_sign_nm";
-	/**
-	 *  船籍CD.<p>
-	 *
-	 */
-	public static final String $ves_natl = "ves_natl";
-	/**
-	 *  船籍名.<p>
-	 *
-	 */
-	public static final String $ves_natl_nm = "ves_natl_nm";
-	/**
-	 *  造船所CD.<p>
-	 *
-	 */
-	public static final String $shipyard_cd = "shipyard_cd";
-	/**
-	 *  造船所名.<p>
-	 *
-	 */
-	public static final String $shipyard_nm = "shipyard_nm";
-	/**
-	 *  船番.<p>
-	 *
-	 */
-	public static final String $ves_no = "ves_no";
-	/**
-	 *  船名.<p>
-	 *
-	 */
-	public static final String $ves_nm = "ves_nm";
-	/**
-	 *  屯数.<p>
-	 *
-	 */
-	public static final String $tonnage = "tonnage";
-	/**
-	 *  船種.<p>
-	 *
-	 */
-	public static final String $ves_typ = "ves_typ";
-	/**
-	 *  検査規格.<p>
-	 *
-	 */
-	public static final String $insp_std = "insp_std";
-	/**
-	 *  ロイヤリティ対象金額.<p>
-	 *
-	 */
-	public static final String $royalty_trg_amt = "royalty_trg_amt";
-	/**
-	 *  ロイヤリティ支払先.<p>
-	 *
-	 */
-	public static final String $royalty_psppl = "royalty_psppl";
-	/**
-	 *  設置場所1.<p>
-	 *
-	 */
-	public static final String $ins_loc_1 = "ins_loc_1";
-	/**
-	 *  設置場所2.<p>
-	 *
-	 */
-	public static final String $ins_loc_2 = "ins_loc_2";
-	/**
-	 *  SFI番号.<p>
-	 *
-	 */
-	public static final String $sfi_no = "sfi_no";
-	/**
-	 *  装備後売上日.<p>
-	 *
-	 */
-	public static final String $ps_sal_aft_dt = "ps_sal_aft_dt";
-	/**
-	 *  立会検査有無区分.<p>
-	 *
-	 */
-	public static final String $wit_insp_typ = "wit_insp_typ";
-	/**
-	 *  立会検査有無区分名.<p>
-	 *
-	 */
-	public static final String $wit_insp_typ_nm = "wit_insp_typ_nm";
-	/**
-	 *  装備要否区分.<p>
-	 *
-	 */
-	public static final String $equip_typ = "equip_typ";
-	/**
-	 *  装備要否区分名.<p>
-	 *
-	 */
-	public static final String $equip_typ_nm = "equip_typ_nm";
-	/**
-	 *  仕様書区分.<p>
-	 *
-	 */
-	public static final String $spec_doc_typ = "spec_doc_typ";
-	/**
-	 *  仕様書区分名.<p>
-	 *
-	 */
-	public static final String $spec_doc_typ_nm = "spec_doc_typ_nm";
-	/**
-	 *  型式和英区分.<p>
-	 *
-	 */
-	public static final String $model_jp_en_typ = "model_jp_en_typ";
-	/**
-	 *  型式和英区分名.<p>
-	 *
-	 */
-	public static final String $model_jp_en_typ_nm = "model_jp_en_typ_nm";
-	/**
-	 *  検査成績書区分.<p>
-	 *
-	 */
-	public static final String $insp_rep_typ = "insp_rep_typ";
-	/**
-	 *  検査成績書区分名.<p>
-	 *
-	 */
-	public static final String $insp_rep_typ_nm = "insp_rep_typ_nm";
-	/**
-	 *  検査成績書部数.<p>
-	 *
-	 */
-	public static final String $insp_rep_qty = "insp_rep_qty";
-	/**
-	 *  協議図区分.<p>
-	 *
-	 */
-	public static final String $cons_draw_typ = "cons_draw_typ";
-	/**
-	 *  協議図区分名.<p>
-	 *
-	 */
-	public static final String $cons_draw_typ_nm = "cons_draw_typ_nm";
-	/**
-	 *  協議図部数.<p>
-	 *
-	 */
-	public static final String $cons_draw_qty = "cons_draw_qty";
-	/**
-	 *  工事図区分.<p>
-	 *
-	 */
-	public static final String $const_draw_typ = "const_draw_typ";
-	/**
-	 *  工事図区分名.<p>
-	 *
-	 */
-	public static final String $const_draw_typ_nm = "const_draw_typ_nm";
-	/**
-	 *  工事図部数.<p>
-	 *
-	 */
-	public static final String $const_draw_qty = "const_draw_qty";
-	/**
-	 *  完成図区分.<p>
-	 *
-	 */
-	public static final String $comp_draw_typ = "comp_draw_typ";
-	/**
-	 *  完成図区分名.<p>
-	 *
-	 */
-	public static final String $comp_draw_typ_nm = "comp_draw_typ_nm";
-	/**
-	 *  完成図部数.<p>
-	 *
-	 */
-	public static final String $comp_draw_qty = "comp_draw_qty";
-	/**
-	 *  取扱説明書区分.<p>
-	 *
-	 */
-	public static final String $inst_manual_typ = "inst_manual_typ";
-	/**
-	 *  取扱説明書区分名.<p>
-	 *
-	 */
-	public static final String $inst_manual_typ_nm = "inst_manual_typ_nm";
-	/**
-	 *  取扱説明書部数.<p>
-	 *
-	 */
-	public static final String $inst_manual_qty = "inst_manual_qty";
-	/**
-	 *  承認図区分.<p>
-	 *
-	 */
-	public static final String $aprv_draw_typ = "aprv_draw_typ";
-	/**
-	 *  承認図区分名.<p>
-	 *
-	 */
-	public static final String $aprv_draw_typ_nm = "aprv_draw_typ_nm";
-	/**
-	 *  承認図部数.<p>
-	 *
-	 */
-	public static final String $aprv_draw_qty = "aprv_draw_qty";
-	/**
-	 *  受注変更理由.<p>
-	 *
-	 */
-	public static final String $slo_cng_rsn = "slo_cng_rsn";
-	/**
-	 *  代表図番.<p>
-	 *
-	 */
-	public static final String $main_draw_no = "main_draw_no";
-	/**
-	 *  受注種別.<p>
-	 *
-	 */
-	public static final String $jip_slo_typ = "jip_slo_typ";
-	/**
-	 *  受注種別名.<p>
-	 *
-	 */
-	public static final String $jip_slo_typ_nm = "jip_slo_typ_nm";
-	/**
-	 *  工事完了金額.<p>
-	 *
-	 */
-	public static final String $const_fnsh_amt = "const_fnsh_amt";
-	/**
-	 *  工事要領書番号.<p>
-	 *
-	 */
-	public static final String $const_recv_no = "const_recv_no";
-	/**
-	 *  案件名.<p>
-	 *
-	 */
-	public static final String $wrk_pj_nm = "wrk_pj_nm";
 
 	public static final String $dlv_cd = $dlv_p + ".bp_cd";
 	public static final String $dlv_nm = $dlv_p + ".bp_nm";
@@ -1238,21 +807,14 @@ abstract class HdrR_MC_A extends MCConstRow {
 	public static final String $ship_rqst_hm = $ship_rqst_p + ".hm";
 	public static final String $dlv_rqst_dt = $dlv_rqst_p + ".ymd";
 	public static final String $dlv_rqst_hm = $dlv_rqst_p + ".hm";
-	public static final String $par_itm_cd = $par_itm_p + ".itm_cd";
-	public static final String $par_itm_sub1 = $par_itm_p + ".itm_sub1";
-	public static final String $par_itm_sub2 = $par_itm_p + ".itm_sub2";
-	public static final String $par_itm_sub3 = $par_itm_p + ".itm_sub3";
-	public static final String $par_itm_nm = $par_itm_p + ".itm_nm";
 
-	public static final MCMeta addon_wrk_no_META = createCommonMeta($addon_wrk_no, mcframe.commonMA.meta.MA_META.WRK_NO);
-	public static final MCMeta slo_no_META = createCommonMeta($slo_no, mcframe.commonMA.meta.MA_META.SLO_NO);
-	public static final MCMeta slo_rev_META = createCommonMeta($slo_rev, mcframe.commonMA.meta.MA_META.SLIP_REV);
-	public static final MCMeta latest_flg_META = createCommonMeta($latest_flg, mcframe.commonMA.meta.MA_META.FLG);
 	public static final MCMeta trd_cd_META = createCommonMeta($trd_cd, mcframe.commonMA.meta.MA_META.TRD_CD);
 	public static final MCMeta trd_nm_META = createCommonMeta($trd_nm, mcframe.commonMA.meta.MA_META.TRD_NM);
 	public static final MCMeta trd_ptn_typ_META = createCommonMeta($trd_ptn_typ, mcframe.commonMA.meta.MA_META.TRD_PTN_TYP);
 	public static final MCMeta srch_tgt_no_META = createCommonMeta($srch_tgt_no, mcframe.commonMS.meta.MS_META.SRCH_TGT_NO);
-	public static final MCMeta slo_aprv_dt_META = createCommonMeta($slo_aprv_dt, mcframe.commonMA.meta.MA_META.DT);
+	public static final MCMeta slo_no_META = createCommonMeta($slo_no, mcframe.commonMA.meta.MA_META.SLO_NO);
+	public static final MCMeta slo_rev_META = createCommonMeta($slo_rev, mcframe.commonMA.meta.MA_META.SLIP_REV);
+	public static final MCMeta latest_flg_META = createCommonMeta($latest_flg, mcframe.commonMA.meta.MA_META.FLG);
 	public static final MCMeta slo_dt_META = createCommonMeta($slo_dt, mcframe.commonMA.meta.MA_META.DT);
 	public static final MCMeta slo_typ_META = createCommonMeta($slo_typ, mcframe.commonMS.meta.MS_META.SLO_TYP);
 	public static final MCMeta slo_typ_nm_META = createCommonMeta($slo_typ_nm, mcframe.commonMS.meta.MS_META.SLO_TYP_NM);
@@ -1264,7 +826,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	public static final MCMeta aprv_upd_flg_META = createCommonMeta($aprv_upd_flg, mcframe.commonMA.meta.MA_META.FLG);
 	public static final MCMeta aprv_can_flg_META = createCommonMeta($aprv_can_flg, mcframe.commonMA.meta.MA_META.FLG);
 	public static final MCMeta edi_flg_META = createCommonMeta($edi_flg, mcframe.commonMA.meta.MA_META.FLG);
-	public static final MCMeta dlv_p_META = createInnerRowMeta($dlv_p, mcframe.clientMSBB.MSBBPA0030.SloDlvR.class);
+	public static final MCMeta dlv_p_META = createInnerRowMeta($dlv_p, mcframe.clientMAUB.MAUBP0210.DlvR.class);
 	public static final MCMeta def_cst_cd_META = createCommonMeta($def_cst_cd, mcframe.commonMA.meta.MA_META.BP_CD);
 	public static final MCMeta prnt_lcl_cd_META = createCommonMeta($prnt_lcl_cd, mcframe.commonMA.meta.MA_META.LCL_CD);
 	public static final MCMeta dest_cd1_META = createCommonMeta($dest_cd1, mcframe.commonMA.meta.MA_META.BP_CD);
@@ -1328,7 +890,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 	public static final MCMeta ttl_amt_no_cost_p_META = createInnerRowMeta($ttl_amt_no_cost_p, mcframe.clientMAUB.MAUBP0060.AmtR.class);
 	public static final MCMeta base_cur_ttl_amt_META = createCommonMeta($base_cur_ttl_amt, mcframe.commonMA.meta.MA_META.MONEY);
 	public static final MCMeta ttl_cost_amt_META = createCommonMeta($ttl_cost_amt, mcframe.commonMA.meta.MA_META.MONEY);
-	public static final MCMeta trd_cur_amt_no_dscnt_META = createCommonMeta($trd_cur_amt_no_dscnt, mcframe.commonMA.meta.MA_META.MONEY);
 	public static final MCMeta trd_cur_amt_p_META = createInnerRowMeta($trd_cur_amt_p, mcframe.clientMAUB.MAUBP0060.AmtR.class);
 	public static final MCMeta trd_cur_inc_tax_amt_p_META = createInnerRowMeta($trd_cur_inc_tax_amt_p, mcframe.clientMAUB.MAUBP0060.AmtR.class);
 	public static final MCMeta assort_typ_META = createCommonMeta($assort_typ, mcframe.commonMS.meta.MS_META.SHIP_ASSORT_TYP);
@@ -1407,103 +968,17 @@ abstract class HdrR_MC_A extends MCConstRow {
 	public static final MCMeta dlv_rqst_p_META = createInnerRowMeta($dlv_rqst_p, mcframe.clientMAUB.MAUBP0110.YmdHmR.class);
 	public static final MCMeta dlv_day_week_typ_META = createCommonMeta($dlv_day_week_typ, mcframe.commonMA.meta.MA_META.DAY_WEEK_TYP);
 	public static final MCMeta dlv_day_week_typ_nm_META = createCommonMeta($dlv_day_week_typ_nm, mcframe.commonMA.meta.MA_META.DAY_WEEK_TYP_NM);
-	public static final MCMeta frc_rsn_cd_META = createCommonMeta($frc_rsn_cd, mcframe.commonMA.meta.MA_META.FRC_RSN_CD);
-	public static final MCMeta frc_rsn_cd_nm_META = createCommonMeta($frc_rsn_cd_nm, mcframe.commonMA.meta.MA_META.FRC_RSN_NM);
-	public static final MCMeta sls_cond_typ_META = createCommonMeta($sls_cond_typ, mcframe.commonMA.meta.MA_META.SALES_COND);
-	public static final MCMeta sales_cond_nm_META = createCommonMeta($sales_cond_nm, mcframe.commonMA.meta.MA_META.SALES_COND_NM);
-	public static final MCMeta sls_dt_META = createCommonMeta($sls_dt, mcframe.commonMA.meta.MA_META.DT);
-	public static final MCMeta ship_prnt_no_cst_nm_flg_META = createCommonMeta($ship_prnt_no_cst_nm_flg, mcframe.commonMA.meta.MA_META.FLG);
-	public static final MCMeta src_wrk_no_META = createCommonMeta($src_wrk_no, mcframe.commonMA.meta.MA_META.WRK_NO);
-	public static final MCMeta zoho_sls_schd_no_META = createCommonMeta($zoho_sls_schd_no, mcframe.commonMA.meta.MA_META.ZOHO_SLS_SCHD_NO);
-	public static final MCMeta slo_last_sls_flg_META = createCommonMeta($slo_last_sls_flg, mcframe.commonMA.meta.MA_META.FLG);
-	public static final MCMeta par_itm_p_META = createInnerRowMeta($par_itm_p, mcframe.clientMAUB.MAUBP0030.ItmR.class);
-	public static final MCMeta mst_memo1_META = createCommonMeta($mst_memo1, mcframe.commonMA.meta.MA_META.MST_MEMO1);
-	public static final MCMeta mst_memo2_META = createCommonMeta($mst_memo2, mcframe.commonMA.meta.MA_META.MST_MEMO2);
-	public static final MCMeta mst_memo3_META = createCommonMeta($mst_memo3, mcframe.commonMA.meta.MA_META.MST_MEMO3);
-	public static final MCMeta mst_memo4_META = createCommonMeta($mst_memo4, mcframe.commonMA.meta.MA_META.MST_MEMO4);
-	public static final MCMeta mst_memo5_META = createCommonMeta($mst_memo5, mcframe.commonMA.meta.MA_META.MST_MEMO5);
-	public static final MCMeta hdr_qty_META = createCommonMeta($hdr_qty, mcframe.commonMA.meta.MA_META.QTY);
-	public static final MCMeta surv_line_qty_META = createCommonMeta($surv_line_qty, mcframe.commonMA.meta.MA_META.SURV_LINE_QTY);
-	public static final MCMeta diameter_META = createCommonMeta($diameter, mcframe.commonMA.meta.MA_META.DIAMETER);
-	public static final MCMeta match_key_META = createCommonMeta($match_key, mcframe.commonMA.meta.MA_META.MATCH_KEY);
-	public static final MCMeta aprv_dt_META = createCommonMeta($aprv_dt, mcframe.commonMA.meta.MA_META.DT);
-	public static final MCMeta rcpt_no_META = createCommonMeta($rcpt_no, mcframe.commonMA.meta.MA_META.RCPT_NO);
-	public static final MCMeta appl_doc_no_META = createCommonMeta($appl_doc_no, mcframe.commonMA.meta.MA_META.APPL_DOC_NO);
-	public static final MCMeta dlv_draw_no_META = createCommonMeta($dlv_draw_no, mcframe.commonMA.meta.MA_META.DLV_DRAW_NO);
-	public static final MCMeta slo_num_typ_META = createCommonMeta($slo_num_typ, mcframe.commonMA.meta.MA_META.SLO_NUM_TYP);
-	public static final MCMeta slo_num_typ_nm_META = createCommonMeta($slo_num_typ_nm, mcframe.commonMA.meta.MA_META.SLO_NUM_TYP_NM);
-	public static final MCMeta slo_num_META = createCommonMeta($slo_num, mcframe.commonMA.meta.MA_META.SLO_NUM);
-	public static final MCMeta paint_clr_META = createCommonMeta($paint_clr, mcframe.commonMA.meta.MA_META.PAINT_CLR);
-	public static final MCMeta ship_sp_instr_typ_META = createCommonMeta($ship_sp_instr_typ, mcframe.commonMA.meta.MA_META.SHIP_SP_INSTR_TYP);
-	public static final MCMeta ship_sp_instr_typ_nm_META = createCommonMeta($ship_sp_instr_typ_nm, mcframe.commonMA.meta.MA_META.SHIP_SP_INSTR_TYP_NM);
-	public static final MCMeta spec_dlv_note_typ_META = createCommonMeta($spec_dlv_note_typ, mcframe.commonMA.meta.MA_META.SPEC_DLV_NOTE_TYP);
-	public static final MCMeta spec_dlv_note_typ_nm_META = createCommonMeta($spec_dlv_note_typ_nm, mcframe.commonMA.meta.MA_META.SPEC_DLV_NOTE_TYP_NM);
-	public static final MCMeta ord_dlv_dt_META = createCommonMeta($ord_dlv_dt, mcframe.commonMA.meta.MA_META.DT);
-	public static final MCMeta mrkt_cd_META = createCommonMeta($mrkt_cd, mcframe.commonMA.meta.MA_META.MRKT_CD);
-	public static final MCMeta mrkt_nm_META = createCommonMeta($mrkt_nm, mcframe.commonMA.meta.MA_META.MRKT_NM);
-	public static final MCMeta cntry_sign_META = createCommonMeta($cntry_sign, mcframe.commonMA.meta.MA_META.CNTRY_SIGN);
-	public static final MCMeta cntry_sign_nm_META = createCommonMeta($cntry_sign_nm, mcframe.commonMA.meta.MA_META.STR20);
-	public static final MCMeta ves_natl_META = createCommonMeta($ves_natl, mcframe.commonMA.meta.MA_META.VES_NATL);
-	public static final MCMeta ves_natl_nm_META = createCommonMeta($ves_natl_nm, mcframe.commonMA.meta.MA_META.VES_NATL_NM);
-	public static final MCMeta shipyard_cd_META = createCommonMeta($shipyard_cd, mcframe.commonMA.meta.MA_META.SHIPYARD_CD);
-	public static final MCMeta shipyard_nm_META = createCommonMeta($shipyard_nm, mcframe.commonMA.meta.MA_META.SHIPYARD_NM);
-	public static final MCMeta ves_no_META = createCommonMeta($ves_no, mcframe.commonMA.meta.MA_META.VES_NO);
-	public static final MCMeta ves_nm_META = createCommonMeta($ves_nm, mcframe.commonMA.meta.MA_META.VES_NM);
-	public static final MCMeta tonnage_META = createCommonMeta($tonnage, mcframe.commonMA.meta.MA_META.TONNAGE);
-	public static final MCMeta ves_typ_META = createCommonMeta($ves_typ, mcframe.commonMA.meta.MA_META.VES_TYP);
-	public static final MCMeta insp_std_META = createCommonMeta($insp_std, mcframe.commonMA.meta.MA_META.INSP_STD);
-	public static final MCMeta royalty_trg_amt_META = createCommonMeta($royalty_trg_amt, mcframe.commonMA.meta.MA_META.MONEY);
-	public static final MCMeta royalty_psppl_META = createCommonMeta($royalty_psppl, mcframe.commonMA.meta.MA_META.ROYALTY_PSPPL);
-	public static final MCMeta ins_loc_1_META = createCommonMeta($ins_loc_1, mcframe.commonMA.meta.MA_META.INS_LOC_CD);
-	public static final MCMeta ins_loc_2_META = createCommonMeta($ins_loc_2, mcframe.commonMA.meta.MA_META.INS_LOC_CD);
-	public static final MCMeta sfi_no_META = createCommonMeta($sfi_no, mcframe.commonMA.meta.MA_META.SFI_NO);
-	public static final MCMeta ps_sal_aft_dt_META = createCommonMeta($ps_sal_aft_dt, mcframe.commonMA.meta.MA_META.DT);
-	public static final MCMeta wit_insp_typ_META = createCommonMeta($wit_insp_typ, mcframe.commonMA.meta.MA_META.WIT_INSP_TYP);
-	public static final MCMeta wit_insp_typ_nm_META = createCommonMeta($wit_insp_typ_nm, mcframe.commonMA.meta.MA_META.WIT_INSP_TYP_NM);
-	public static final MCMeta equip_typ_META = createCommonMeta($equip_typ, mcframe.commonMA.meta.MA_META.EQUIP_TYP);
-	public static final MCMeta equip_typ_nm_META = createCommonMeta($equip_typ_nm, mcframe.commonMA.meta.MA_META.EQUIP_TYP_NM);
-	public static final MCMeta spec_doc_typ_META = createCommonMeta($spec_doc_typ, mcframe.commonMA.meta.MA_META.SPEC_DOC_TYP);
-	public static final MCMeta spec_doc_typ_nm_META = createCommonMeta($spec_doc_typ_nm, mcframe.commonMA.meta.MA_META.SPEC_DOC_TYP_NM);
-	public static final MCMeta model_jp_en_typ_META = createCommonMeta($model_jp_en_typ, mcframe.commonMA.meta.MA_META.MODEL_JP_EN_TYP);
-	public static final MCMeta model_jp_en_typ_nm_META = createCommonMeta($model_jp_en_typ_nm, mcframe.commonMA.meta.MA_META.MODEL_JP_EN_TYP_NM);
-	public static final MCMeta insp_rep_typ_META = createCommonMeta($insp_rep_typ, mcframe.commonMA.meta.MA_META.INSP_REP_TYP);
-	public static final MCMeta insp_rep_typ_nm_META = createCommonMeta($insp_rep_typ_nm, mcframe.commonMA.meta.MA_META.INSP_REP_TYP_NM);
-	public static final MCMeta insp_rep_qty_META = createCommonMeta($insp_rep_qty, mcframe.commonMA.meta.MA_META.INSP_REP_QTY);
-	public static final MCMeta cons_draw_typ_META = createCommonMeta($cons_draw_typ, mcframe.commonMA.meta.MA_META.CONS_DRAW_TYP);
-	public static final MCMeta cons_draw_typ_nm_META = createCommonMeta($cons_draw_typ_nm, mcframe.commonMA.meta.MA_META.CONS_DRAW_TYP_NM);
-	public static final MCMeta cons_draw_qty_META = createCommonMeta($cons_draw_qty, mcframe.commonMA.meta.MA_META.CONS_DRAW_QTY);
-	public static final MCMeta const_draw_typ_META = createCommonMeta($const_draw_typ, mcframe.commonMA.meta.MA_META.CONST_DRAW_TYP);
-	public static final MCMeta const_draw_typ_nm_META = createCommonMeta($const_draw_typ_nm, mcframe.commonMA.meta.MA_META.CONST_DRAW_TYP_NM);
-	public static final MCMeta const_draw_qty_META = createCommonMeta($const_draw_qty, mcframe.commonMA.meta.MA_META.CONST_DRAW_QTY);
-	public static final MCMeta comp_draw_typ_META = createCommonMeta($comp_draw_typ, mcframe.commonMA.meta.MA_META.COMP_DRAW_TYP);
-	public static final MCMeta comp_draw_typ_nm_META = createCommonMeta($comp_draw_typ_nm, mcframe.commonMA.meta.MA_META.COMP_DRAW_TYP_NM);
-	public static final MCMeta comp_draw_qty_META = createCommonMeta($comp_draw_qty, mcframe.commonMA.meta.MA_META.COMP_DRAW_QTY);
-	public static final MCMeta inst_manual_typ_META = createCommonMeta($inst_manual_typ, mcframe.commonMA.meta.MA_META.INST_MANUAL_TYP);
-	public static final MCMeta inst_manual_typ_nm_META = createCommonMeta($inst_manual_typ_nm, mcframe.commonMA.meta.MA_META.INST_MANUAL_TYP_NM);
-	public static final MCMeta inst_manual_qty_META = createCommonMeta($inst_manual_qty, mcframe.commonMA.meta.MA_META.INST_MANUAL_QTY);
-	public static final MCMeta aprv_draw_typ_META = createCommonMeta($aprv_draw_typ, mcframe.commonMA.meta.MA_META.APRV_DRAW_TYP);
-	public static final MCMeta aprv_draw_typ_nm_META = createCommonMeta($aprv_draw_typ_nm, mcframe.commonMA.meta.MA_META.APRV_DRAW_TYP_NM);
-	public static final MCMeta aprv_draw_qty_META = createCommonMeta($aprv_draw_qty, mcframe.commonMA.meta.MA_META.APRV_DRAW_QTY);
-	public static final MCMeta slo_cng_rsn_META = createCommonMeta($slo_cng_rsn, mcframe.commonMA.meta.MA_META.SLO_CNG_RSN);
-	public static final MCMeta main_draw_no_META = createCommonMeta($main_draw_no, mcframe.commonMA.meta.MA_META.MAIN_DRAW_NO);
-	public static final MCMeta jip_slo_typ_META = createCommonMeta($jip_slo_typ, mcframe.commonMA.meta.MA_META.JIP_SLO_TYP);
-	public static final MCMeta jip_slo_typ_nm_META = createCommonMeta($jip_slo_typ_nm, mcframe.commonMA.meta.MA_META.STR20);
-	public static final MCMeta const_fnsh_amt_META = createCommonMeta($const_fnsh_amt, mcframe.commonMA.meta.MA_META.MONEY);
-	public static final MCMeta const_recv_no_META = createCommonMeta($const_recv_no, mcframe.commonMA.meta.MA_META.STR20);
-	public static final MCMeta wrk_pj_nm_META = createCommonMeta($wrk_pj_nm, mcframe.commonMA.meta.MA_META.STR20);
 
 	protected static final ConstMetaList<HdrR> constMetas = new ConstMetaList<HdrR>(
 		MCConstRow.constMetas,
 		new MCMeta[]{
-			addon_wrk_no_META,
-			slo_no_META,
-			slo_rev_META,
-			latest_flg_META,
 			trd_cd_META,
 			trd_nm_META,
 			trd_ptn_typ_META,
 			srch_tgt_no_META,
-			slo_aprv_dt_META,
+			slo_no_META,
+			slo_rev_META,
+			latest_flg_META,
 			slo_dt_META,
 			slo_typ_META,
 			slo_typ_nm_META,
@@ -1579,7 +1054,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			ttl_amt_no_cost_p_META,
 			base_cur_ttl_amt_META,
 			ttl_cost_amt_META,
-			trd_cur_amt_no_dscnt_META,
 			trd_cur_amt_p_META,
 			trd_cur_inc_tax_amt_p_META,
 			assort_typ_META,
@@ -1657,91 +1131,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 			ship_rqst_p_META,
 			dlv_rqst_p_META,
 			dlv_day_week_typ_META,
-			dlv_day_week_typ_nm_META,
-			frc_rsn_cd_META,
-			frc_rsn_cd_nm_META,
-			sls_cond_typ_META,
-			sales_cond_nm_META,
-			sls_dt_META,
-			ship_prnt_no_cst_nm_flg_META,
-			src_wrk_no_META,
-			zoho_sls_schd_no_META,
-			slo_last_sls_flg_META,
-			par_itm_p_META,
-			mst_memo1_META,
-			mst_memo2_META,
-			mst_memo3_META,
-			mst_memo4_META,
-			mst_memo5_META,
-			hdr_qty_META,
-			surv_line_qty_META,
-			diameter_META,
-			match_key_META,
-			aprv_dt_META,
-			rcpt_no_META,
-			appl_doc_no_META,
-			dlv_draw_no_META,
-			slo_num_typ_META,
-			slo_num_typ_nm_META,
-			slo_num_META,
-			paint_clr_META,
-			ship_sp_instr_typ_META,
-			ship_sp_instr_typ_nm_META,
-			spec_dlv_note_typ_META,
-			spec_dlv_note_typ_nm_META,
-			ord_dlv_dt_META,
-			mrkt_cd_META,
-			mrkt_nm_META,
-			cntry_sign_META,
-			cntry_sign_nm_META,
-			ves_natl_META,
-			ves_natl_nm_META,
-			shipyard_cd_META,
-			shipyard_nm_META,
-			ves_no_META,
-			ves_nm_META,
-			tonnage_META,
-			ves_typ_META,
-			insp_std_META,
-			royalty_trg_amt_META,
-			royalty_psppl_META,
-			ins_loc_1_META,
-			ins_loc_2_META,
-			sfi_no_META,
-			ps_sal_aft_dt_META,
-			wit_insp_typ_META,
-			wit_insp_typ_nm_META,
-			equip_typ_META,
-			equip_typ_nm_META,
-			spec_doc_typ_META,
-			spec_doc_typ_nm_META,
-			model_jp_en_typ_META,
-			model_jp_en_typ_nm_META,
-			insp_rep_typ_META,
-			insp_rep_typ_nm_META,
-			insp_rep_qty_META,
-			cons_draw_typ_META,
-			cons_draw_typ_nm_META,
-			cons_draw_qty_META,
-			const_draw_typ_META,
-			const_draw_typ_nm_META,
-			const_draw_qty_META,
-			comp_draw_typ_META,
-			comp_draw_typ_nm_META,
-			comp_draw_qty_META,
-			inst_manual_typ_META,
-			inst_manual_typ_nm_META,
-			inst_manual_qty_META,
-			aprv_draw_typ_META,
-			aprv_draw_typ_nm_META,
-			aprv_draw_qty_META,
-			slo_cng_rsn_META,
-			main_draw_no_META,
-			jip_slo_typ_META,
-			jip_slo_typ_nm_META,
-			const_fnsh_amt_META,
-			const_recv_no_META,
-			wrk_pj_nm_META
+			dlv_day_week_typ_nm_META
 		},
 		new String[][]{
 			{
@@ -1796,12 +1186,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 				"ship_rqst_dt",
 				"ship_rqst_hm",
 				"dlv_rqst_dt",
-				"dlv_rqst_hm",
-				"par_itm_cd",
-				"par_itm_sub1",
-				"par_itm_sub2",
-				"par_itm_sub3",
-				"par_itm_nm"
+				"dlv_rqst_hm"
 			},
 			{
 				$dlv_cd,
@@ -1855,12 +1240,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 				$ship_rqst_dt,
 				$ship_rqst_hm,
 				$dlv_rqst_dt,
-				$dlv_rqst_hm,
-				$par_itm_cd,
-				$par_itm_sub1,
-				$par_itm_sub2,
-				$par_itm_sub3,
-				$par_itm_nm
+				$dlv_rqst_hm
 			}
 		}
 	);
@@ -1895,7 +1275,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 				{$dest_cd2, "bp_nm"},	// dest_cd2
 				{$dest_cd3, "bp_nm"},	// dest_cd3
 				{$tdlv_p + ".bp_cd", "bp_nm;dlv_sundry_flg;lg_grp_cd;cntry_cd;cntry_nm;zip_cd;addr1;addr2;addr3;addr4;tel;fax;dlv_cntct_dpt;dlv_cntct_psn;via_dlv_typ"},	// tdlv_p.bp_cd
-				{$cst_cd, "bp_nm;sls_usr_cd;dlv_cd;cur_cd"},	// cst_cd
+				{$cst_cd, "bp_nm;sls_basis_typ;sls_basis_typ;cur_cd;cst_tterm_cd1;cst_tterm_cd2;cst_tterm_cd3;acst_cd;acst_nm;cst_iv_flg;sls_amt_rnd_typ;sls_tax_rnd_typ;sls_upri_cng_flg;cst_usr_cd;cst_dpt_cd;ar_dpt_typ;ar_dpt_cd;sls_upri_req_typ;ship_schd_split_typ;bill_crryovr_times;not_lg_mix_flg;not_lot_mix_flg;not_sublot_mix_flg"},	// cst_cd
 				{$usr_dpt_p + ".dpt_cd", "dpt_nm;wg_cd;wg_nm"},	// usr_dpt_p.dpt_cd
 				{$trd_cur_cd, "cur_nm;amt_dec_place;upri_dec_place"},	// trd_cur_cd
 				{$assort_typ, "ship_assort_typ_nm"},	// assort_typ
@@ -1908,34 +1288,17 @@ abstract class HdrR_MC_A extends MCConstRow {
 				{$tterm_cd2, "tterm_nm"},	// tterm_cd2
 				{$tterm_cd3, "tterm_nm"},	// tterm_cd3
 				{$can_rsn_cd, "slo_rsn_nm"},	// can_rsn_cd
-				{$dlv_day_week_typ_nm, "day_week_typ"},	// dlv_day_week_typ_nm
-				{$frc_rsn_cd, "free_rsn_typ_nm"},	// frc_rsn_cd
-				{$sls_cond_typ, "sls_cond_typ_nm"},	// sls_cond_typ
-				{$slo_num_typ, "slo_no_typ_nm"},	// slo_num_typ
-				{$ship_sp_instr_typ, "ship_spcl_inst_typ_nm"},	// ship_sp_instr_typ
-				{$spec_dlv_note_typ, "spec_dlv_note_typ_nm"},	// spec_dlv_note_typ
-				{$wit_insp_typ, "wit_insp_typ_nm"},	// wit_insp_typ
-				{$equip_typ, "equip_typ_nm"},	// equip_typ
-				{$spec_doc_typ, "spec_doc_typ_nm"},	// spec_doc_typ
-				{$model_jp_en_typ, "model_jp_en_typ_nm"},	// model_jp_en_typ
-				{$insp_rep_typ, "insp_rep_typ_nm"},	// insp_rep_typ
-				{$cons_draw_typ, "cons_draw_typ_nm"},	// cons_draw_typ
-				{$const_draw_typ, "const_draw_typ_nm"},	// const_draw_typ
-				{$comp_draw_typ, "comp_draw_typ_nm"},	// comp_draw_typ
-				{$inst_manual_typ, "inst_manual_typ_nm"},	// inst_manual_typ
-				{$aprv_draw_typ, "aprv_draw_typ_nm"},	// aprv_draw_typ
-				{$jip_slo_typ, "jip_slo_typ_nm"}	// jip_slo_typ
+				{$dlv_day_week_typ_nm, "day_week_typ"}	// dlv_day_week_typ_nm
 			}
 		)),
 		new MCExtMap.Entry($$LIST_IN, new MCExtList(
 			new String[][]{
-				{$trd_cd, "sls_dpt_cd"},	// trd_cd
-				{$dlv_p + ".bp_cd", "MAC_BP_IS_SRCH_TYP.DLV;slo_dt;cst_cd"},	// dlv_p.bp_cd
+				{$dlv_p + ".bp_cd", "MAC_BP_IS_SRCH_TYP.DLV;slo_dt"},	// dlv_p.bp_cd
 				{$dest_cd1, "MAC_BP_IS_SRCH_TYP.DEST"},	// dest_cd1
 				{$dest_cd2, "MAC_BP_IS_SRCH_TYP.DEST"},	// dest_cd2
 				{$dest_cd3, "MAC_BP_IS_SRCH_TYP.DEST"},	// dest_cd3
 				{$tdlv_p + ".bp_cd", "MAC_BP_IS_SRCH_TYP.TDLV;slo_dt"},	// tdlv_p.bp_cd
-				{$cst_cd, "sls_dpt_cd"},	// cst_cd
+				{$cst_cd, "MAC_BP_IS_SRCH_TYP.CST_NOT_SUNDRY;slo_dt"},	// cst_cd
 				{$usr_dpt_p + ".dpt_cd", "MAC_DPT_IS_SRCH_TYP.SLS;slo_dt;sls_usr_cd;true"},	// usr_dpt_p.dpt_cd
 				{$rcpt_usr_cd, "false"},	// rcpt_usr_cd
 				{$ar_dpt_cd, "MAC_DPT_IS_SRCH_TYP.AR;slo_dt"}	// ar_dpt_cd
@@ -1943,11 +1306,12 @@ abstract class HdrR_MC_A extends MCConstRow {
 		)),
 		new MCExtMap.Entry($$LIST_IN_BASE, new MCExtList(
 			new String[][]{
-				{$dlv_p + ".bp_cd", "bp_is_srch_typ;dt;cst_cd"},	// dlv_p.bp_cd
+				{$dlv_p + ".bp_cd", "bp_is_srch_typ;dt"},	// dlv_p.bp_cd
 				{$dest_cd1, "bp_is_srch_typ"},	// dest_cd1
 				{$dest_cd2, "bp_is_srch_typ"},	// dest_cd2
 				{$dest_cd3, "bp_is_srch_typ"},	// dest_cd3
 				{$tdlv_p + ".bp_cd", "bp_is_srch_typ;dt"},	// tdlv_p.bp_cd
+				{$cst_cd, "bp_is_srch_typ;dt"},	// cst_cd
 				{$usr_dpt_p + ".dpt_cd", "dpt_is_srch_typ;dt;usr_cd;wr_flg"},	// usr_dpt_p.dpt_cd
 				{$rcpt_usr_cd, "referring_usr_acl_flg"},	// rcpt_usr_cd
 				{$ar_dpt_cd, "dpt_is_srch_typ;dt"}	// ar_dpt_cd
@@ -2076,111 +1440,11 @@ abstract class HdrR_MC_A extends MCConstRow {
 
 
 	/**
-	 * Work no. 案件NO.<p>
-	 *
-	 */
-	public String addon_wrk_no() {
-		return getConstString(offset + 0, $addon_wrk_no);
-	}
-
-	/**
-	 * Work no. 案件NO.<p>
-	 *
-	 */
-	public void addon_wrk_no(String value) {
-		setConstString(offset + 0, $addon_wrk_no, value);
-	}
-
-
-	/**
-	 * Sales order No. 受注ＮＯ.<p>
-	 *
-	 */
-	public String slo_no() {
-		return getConstString(offset + 1, $slo_no);
-	}
-
-	/**
-	 * Sales order No. 受注ＮＯ.<p>
-	 *
-	 */
-	public void slo_no(String value) {
-		setConstString(offset + 1, $slo_no, value);
-	}
-
-
-	/**
-	 * Sales order rev. number 受注改訂番号.<p>
-	 *
-	 */
-	public MCNumber slo_rev() {
-		return getConstNumber(offset + 2, $slo_rev);
-	}
-
-	/**
-	 * Sales order rev. number 受注改訂番号.<p>
-	 *
-	 */
-	public void slo_rev(MCNumber value) {
-		setConstNumber(offset + 2, $slo_rev, value);
-	}
-
-	/**
-	 * Sales order rev. number 受注改訂番号.<p>
-	 *
-	 */
-	public void slo_rev(int value) {
-		setConstNumber(offset + 2, $slo_rev, value);
-	}
-
-	/**
-	 * Sales order rev. number 受注改訂番号.<p>
-	 *
-	 */
-	public void slo_rev(long value) {
-		setConstNumber(offset + 2, $slo_rev, value);
-	}
-
-	/**
-	 * Sales order rev. number 受注改訂番号.<p>
-	 *
-	 */
-	public void slo_rev(float value) {
-		setConstNumber(offset + 2, $slo_rev, value);
-	}
-
-	/**
-	 * Sales order rev. number 受注改訂番号.<p>
-	 *
-	 */
-	public void slo_rev(double value) {
-		setConstNumber(offset + 2, $slo_rev, value);
-	}
-
-
-	/**
-	 * Latest 最新.<p>
-	 *
-	 */
-	public boolean latest_flg() {
-		return getConstBoolean(offset + 3, $latest_flg);
-	}
-
-	/**
-	 * Latest 最新.<p>
-	 *
-	 */
-	public void latest_flg(boolean value) {
-		setConstBoolean(offset + 3, $latest_flg, value);
-	}
-
-
-	/**
 	 * Transaction cd. 取引ＣＤ.<p>
 	 *
 	 */
 	public String trd_cd() {
-		return getConstString(offset + 4, $trd_cd);
+		return getConstString(offset + 0, $trd_cd);
 	}
 
 	/**
@@ -2188,7 +1452,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cd(String value) {
-		setConstString(offset + 4, $trd_cd, value);
+		setConstString(offset + 0, $trd_cd, value);
 	}
 
 
@@ -2197,7 +1461,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String trd_nm() {
-		return getConstString(offset + 5, $trd_nm);
+		return getConstString(offset + 1, $trd_nm);
 	}
 
 	/**
@@ -2205,7 +1469,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_nm(String value) {
-		setConstString(offset + 5, $trd_nm, value);
+		setConstString(offset + 1, $trd_nm, value);
 	}
 
 
@@ -2214,7 +1478,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String trd_ptn_typ() {
-		return getConstString(offset + 6, $trd_ptn_typ);
+		return getConstString(offset + 2, $trd_ptn_typ);
 	}
 
 	/**
@@ -2222,7 +1486,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_ptn_typ(String value) {
-		setConstString(offset + 6, $trd_ptn_typ, value);
+		setConstString(offset + 2, $trd_ptn_typ, value);
 	}
 
 
@@ -2231,7 +1495,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String srch_tgt_no() {
-		return getConstString(offset + 7, $srch_tgt_no);
+		return getConstString(offset + 3, $srch_tgt_no);
 	}
 
 	/**
@@ -2239,41 +1503,107 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void srch_tgt_no(String value) {
-		setConstString(offset + 7, $srch_tgt_no, value);
+		setConstString(offset + 3, $srch_tgt_no, value);
 	}
 
 
 	/**
-	 * Sales order date 受注日（承認した日）.<p>
+	 * Sales order No. 受注ＮＯ.<p>
 	 *
 	 */
-	public MCDate slo_aprv_dt() {
-		return getConstDate(offset + 8, $slo_aprv_dt);
+	public String slo_no() {
+		return getConstString(offset + 4, $slo_no);
 	}
 
 	/**
-	 * Sales order date 受注日（承認した日）.<p>
+	 * Sales order No. 受注ＮＯ.<p>
 	 *
 	 */
-	public void slo_aprv_dt(MCDate value) {
-		setConstDate(offset + 8, $slo_aprv_dt, value);
+	public void slo_no(String value) {
+		setConstString(offset + 4, $slo_no, value);
 	}
 
 
 	/**
-	 * Sales order date 受注登録日.<p>
+	 * Sales order rev. number 受注改訂番号.<p>
+	 *
+	 */
+	public MCNumber slo_rev() {
+		return getConstNumber(offset + 5, $slo_rev);
+	}
+
+	/**
+	 * Sales order rev. number 受注改訂番号.<p>
+	 *
+	 */
+	public void slo_rev(MCNumber value) {
+		setConstNumber(offset + 5, $slo_rev, value);
+	}
+
+	/**
+	 * Sales order rev. number 受注改訂番号.<p>
+	 *
+	 */
+	public void slo_rev(int value) {
+		setConstNumber(offset + 5, $slo_rev, value);
+	}
+
+	/**
+	 * Sales order rev. number 受注改訂番号.<p>
+	 *
+	 */
+	public void slo_rev(long value) {
+		setConstNumber(offset + 5, $slo_rev, value);
+	}
+
+	/**
+	 * Sales order rev. number 受注改訂番号.<p>
+	 *
+	 */
+	public void slo_rev(float value) {
+		setConstNumber(offset + 5, $slo_rev, value);
+	}
+
+	/**
+	 * Sales order rev. number 受注改訂番号.<p>
+	 *
+	 */
+	public void slo_rev(double value) {
+		setConstNumber(offset + 5, $slo_rev, value);
+	}
+
+
+	/**
+	 * Latest 最新.<p>
+	 *
+	 */
+	public boolean latest_flg() {
+		return getConstBoolean(offset + 6, $latest_flg);
+	}
+
+	/**
+	 * Latest 最新.<p>
+	 *
+	 */
+	public void latest_flg(boolean value) {
+		setConstBoolean(offset + 6, $latest_flg, value);
+	}
+
+
+	/**
+	 * Sales order date 受注日.<p>
 	 *
 	 */
 	public MCDate slo_dt() {
-		return getConstDate(offset + 9, $slo_dt);
+		return getConstDate(offset + 7, $slo_dt);
 	}
 
 	/**
-	 * Sales order date 受注登録日.<p>
+	 * Sales order date 受注日.<p>
 	 *
 	 */
 	public void slo_dt(MCDate value) {
-		setConstDate(offset + 9, $slo_dt, value);
+		setConstDate(offset + 7, $slo_dt, value);
 	}
 
 
@@ -2282,7 +1612,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String slo_typ() {
-		return getConstString(offset + 10, $slo_typ);
+		return getConstString(offset + 8, $slo_typ);
 	}
 
 	/**
@@ -2290,7 +1620,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void slo_typ(String value) {
-		setConstString(offset + 10, $slo_typ, value);
+		setConstString(offset + 8, $slo_typ, value);
 	}
 
 
@@ -2299,7 +1629,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String slo_typ_nm() {
-		return getConstString(offset + 11, $slo_typ_nm);
+		return getConstString(offset + 9, $slo_typ_nm);
 	}
 
 	/**
@@ -2307,7 +1637,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void slo_typ_nm(String value) {
-		setConstString(offset + 11, $slo_typ_nm, value);
+		setConstString(offset + 9, $slo_typ_nm, value);
 	}
 
 
@@ -2316,7 +1646,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean aprv_flg() {
-		return getConstBoolean(offset + 12, $aprv_flg);
+		return getConstBoolean(offset + 10, $aprv_flg);
 	}
 
 	/**
@@ -2324,7 +1654,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void aprv_flg(boolean value) {
-		setConstBoolean(offset + 12, $aprv_flg, value);
+		setConstBoolean(offset + 10, $aprv_flg, value);
 	}
 
 
@@ -2333,7 +1663,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean aprv_back_flg() {
-		return getConstBoolean(offset + 13, $aprv_back_flg);
+		return getConstBoolean(offset + 11, $aprv_back_flg);
 	}
 
 	/**
@@ -2341,7 +1671,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void aprv_back_flg(boolean value) {
-		setConstBoolean(offset + 13, $aprv_back_flg, value);
+		setConstBoolean(offset + 11, $aprv_back_flg, value);
 	}
 
 
@@ -2350,7 +1680,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String aprv_no() {
-		return getConstString(offset + 14, $aprv_no);
+		return getConstString(offset + 12, $aprv_no);
 	}
 
 	/**
@@ -2358,7 +1688,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void aprv_no(String value) {
-		setConstString(offset + 14, $aprv_no, value);
+		setConstString(offset + 12, $aprv_no, value);
 	}
 
 
@@ -2367,7 +1697,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String aprv_sts_typ() {
-		return getConstString(offset + 15, $aprv_sts_typ);
+		return getConstString(offset + 13, $aprv_sts_typ);
 	}
 
 	/**
@@ -2375,7 +1705,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void aprv_sts_typ(String value) {
-		setConstString(offset + 15, $aprv_sts_typ, value);
+		setConstString(offset + 13, $aprv_sts_typ, value);
 	}
 
 
@@ -2384,7 +1714,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String aprv_sts_typ_nm() {
-		return getConstString(offset + 16, $aprv_sts_typ_nm);
+		return getConstString(offset + 14, $aprv_sts_typ_nm);
 	}
 
 	/**
@@ -2392,7 +1722,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void aprv_sts_typ_nm(String value) {
-		setConstString(offset + 16, $aprv_sts_typ_nm, value);
+		setConstString(offset + 14, $aprv_sts_typ_nm, value);
 	}
 
 
@@ -2401,7 +1731,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean aprv_upd_flg() {
-		return getConstBoolean(offset + 17, $aprv_upd_flg);
+		return getConstBoolean(offset + 15, $aprv_upd_flg);
 	}
 
 	/**
@@ -2409,7 +1739,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void aprv_upd_flg(boolean value) {
-		setConstBoolean(offset + 17, $aprv_upd_flg, value);
+		setConstBoolean(offset + 15, $aprv_upd_flg, value);
 	}
 
 
@@ -2418,7 +1748,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean aprv_can_flg() {
-		return getConstBoolean(offset + 18, $aprv_can_flg);
+		return getConstBoolean(offset + 16, $aprv_can_flg);
 	}
 
 	/**
@@ -2426,7 +1756,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void aprv_can_flg(boolean value) {
-		setConstBoolean(offset + 18, $aprv_can_flg, value);
+		setConstBoolean(offset + 16, $aprv_can_flg, value);
 	}
 
 
@@ -2435,7 +1765,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean edi_flg() {
-		return getConstBoolean(offset + 19, $edi_flg);
+		return getConstBoolean(offset + 17, $edi_flg);
 	}
 
 	/**
@@ -2443,16 +1773,16 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void edi_flg(boolean value) {
-		setConstBoolean(offset + 19, $edi_flg, value);
+		setConstBoolean(offset + 17, $edi_flg, value);
 	}
 
 
-	public mcframe.clientMSBB.MSBBPA0030.SloDlvR dlv_p(){
-		return (mcframe.clientMSBB.MSBBPA0030.SloDlvR) getConstInnerRow(offset + 20, $dlv_p);
+	public mcframe.clientMAUB.MAUBP0210.DlvR dlv_p(){
+		return (mcframe.clientMAUB.MAUBP0210.DlvR) getConstInnerRow(offset + 18, $dlv_p);
 	}
 	
-	public void dlv_p(mcframe.clientMSBB.MSBBPA0030.SloDlvR row){
-		setConstInnerRow(offset + 20, $dlv_p, row);
+	public void dlv_p(mcframe.clientMAUB.MAUBP0210.DlvR row){
+		setConstInnerRow(offset + 18, $dlv_p, row);
 	}
 
 
@@ -2461,7 +1791,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String def_cst_cd() {
-		return getConstString(offset + 21, $def_cst_cd);
+		return getConstString(offset + 19, $def_cst_cd);
 	}
 
 	/**
@@ -2469,7 +1799,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void def_cst_cd(String value) {
-		setConstString(offset + 21, $def_cst_cd, value);
+		setConstString(offset + 19, $def_cst_cd, value);
 	}
 
 
@@ -2478,7 +1808,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String prnt_lcl_cd() {
-		return getConstString(offset + 22, $prnt_lcl_cd);
+		return getConstString(offset + 20, $prnt_lcl_cd);
 	}
 
 	/**
@@ -2486,7 +1816,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void prnt_lcl_cd(String value) {
-		setConstString(offset + 22, $prnt_lcl_cd, value);
+		setConstString(offset + 20, $prnt_lcl_cd, value);
 	}
 
 
@@ -2495,7 +1825,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String dest_cd1() {
-		return getConstString(offset + 23, $dest_cd1);
+		return getConstString(offset + 21, $dest_cd1);
 	}
 
 	/**
@@ -2503,7 +1833,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void dest_cd1(String value) {
-		setConstString(offset + 23, $dest_cd1, value);
+		setConstString(offset + 21, $dest_cd1, value);
 	}
 
 
@@ -2512,7 +1842,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String dest_nm1() {
-		return getConstString(offset + 24, $dest_nm1);
+		return getConstString(offset + 22, $dest_nm1);
 	}
 
 	/**
@@ -2520,7 +1850,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void dest_nm1(String value) {
-		setConstString(offset + 24, $dest_nm1, value);
+		setConstString(offset + 22, $dest_nm1, value);
 	}
 
 
@@ -2529,7 +1859,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String dest_cd2() {
-		return getConstString(offset + 25, $dest_cd2);
+		return getConstString(offset + 23, $dest_cd2);
 	}
 
 	/**
@@ -2537,7 +1867,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void dest_cd2(String value) {
-		setConstString(offset + 25, $dest_cd2, value);
+		setConstString(offset + 23, $dest_cd2, value);
 	}
 
 
@@ -2546,7 +1876,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String dest_nm2() {
-		return getConstString(offset + 26, $dest_nm2);
+		return getConstString(offset + 24, $dest_nm2);
 	}
 
 	/**
@@ -2554,7 +1884,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void dest_nm2(String value) {
-		setConstString(offset + 26, $dest_nm2, value);
+		setConstString(offset + 24, $dest_nm2, value);
 	}
 
 
@@ -2563,7 +1893,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String dest_cd3() {
-		return getConstString(offset + 27, $dest_cd3);
+		return getConstString(offset + 25, $dest_cd3);
 	}
 
 	/**
@@ -2571,7 +1901,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void dest_cd3(String value) {
-		setConstString(offset + 27, $dest_cd3, value);
+		setConstString(offset + 25, $dest_cd3, value);
 	}
 
 
@@ -2580,7 +1910,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String dest_nm3() {
-		return getConstString(offset + 28, $dest_nm3);
+		return getConstString(offset + 26, $dest_nm3);
 	}
 
 	/**
@@ -2588,16 +1918,16 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void dest_nm3(String value) {
-		setConstString(offset + 28, $dest_nm3, value);
+		setConstString(offset + 26, $dest_nm3, value);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0210.DlvR tdlv_p(){
-		return (mcframe.clientMAUB.MAUBP0210.DlvR) getConstInnerRow(offset + 29, $tdlv_p);
+		return (mcframe.clientMAUB.MAUBP0210.DlvR) getConstInnerRow(offset + 27, $tdlv_p);
 	}
 	
 	public void tdlv_p(mcframe.clientMAUB.MAUBP0210.DlvR row){
-		setConstInnerRow(offset + 29, $tdlv_p, row);
+		setConstInnerRow(offset + 27, $tdlv_p, row);
 	}
 
 
@@ -2606,7 +1936,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String via_dlv_typ() {
-		return getConstString(offset + 30, $via_dlv_typ);
+		return getConstString(offset + 28, $via_dlv_typ);
 	}
 
 	/**
@@ -2614,7 +1944,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void via_dlv_typ(String value) {
-		setConstString(offset + 30, $via_dlv_typ, value);
+		setConstString(offset + 28, $via_dlv_typ, value);
 	}
 
 
@@ -2623,7 +1953,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String via_dlv_typ_nm() {
-		return getConstString(offset + 31, $via_dlv_typ_nm);
+		return getConstString(offset + 29, $via_dlv_typ_nm);
 	}
 
 	/**
@@ -2631,7 +1961,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void via_dlv_typ_nm(String value) {
-		setConstString(offset + 31, $via_dlv_typ_nm, value);
+		setConstString(offset + 29, $via_dlv_typ_nm, value);
 	}
 
 
@@ -2640,7 +1970,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String cst_cd() {
-		return getConstString(offset + 32, $cst_cd);
+		return getConstString(offset + 30, $cst_cd);
 	}
 
 	/**
@@ -2648,7 +1978,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_cd(String value) {
-		setConstString(offset + 32, $cst_cd, value);
+		setConstString(offset + 30, $cst_cd, value);
 	}
 
 
@@ -2657,7 +1987,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String cst_nm() {
-		return getConstString(offset + 33, $cst_nm);
+		return getConstString(offset + 31, $cst_nm);
 	}
 
 	/**
@@ -2665,7 +1995,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_nm(String value) {
-		setConstString(offset + 33, $cst_nm, value);
+		setConstString(offset + 31, $cst_nm, value);
 	}
 
 
@@ -2674,7 +2004,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String sls_basis_typ() {
-		return getConstString(offset + 34, $sls_basis_typ);
+		return getConstString(offset + 32, $sls_basis_typ);
 	}
 
 	/**
@@ -2682,7 +2012,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void sls_basis_typ(String value) {
-		setConstString(offset + 34, $sls_basis_typ, value);
+		setConstString(offset + 32, $sls_basis_typ, value);
 	}
 
 
@@ -2691,7 +2021,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String sls_basis_typ_nm() {
-		return getConstString(offset + 35, $sls_basis_typ_nm);
+		return getConstString(offset + 33, $sls_basis_typ_nm);
 	}
 
 	/**
@@ -2699,7 +2029,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void sls_basis_typ_nm(String value) {
-		setConstString(offset + 35, $sls_basis_typ_nm, value);
+		setConstString(offset + 33, $sls_basis_typ_nm, value);
 	}
 
 
@@ -2708,7 +2038,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String bp_sls_basis_typ() {
-		return getConstString(offset + 36, $bp_sls_basis_typ);
+		return getConstString(offset + 34, $bp_sls_basis_typ);
 	}
 
 	/**
@@ -2716,43 +2046,43 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void bp_sls_basis_typ(String value) {
-		setConstString(offset + 36, $bp_sls_basis_typ, value);
+		setConstString(offset + 34, $bp_sls_basis_typ, value);
 	}
 
 
 	public boolean hdr_not_lg_mix_flg() {
-		return getConstBoolean(offset + 37, $hdr_not_lg_mix_flg);
+		return getConstBoolean(offset + 35, $hdr_not_lg_mix_flg);
 	}
 
 	public void hdr_not_lg_mix_flg(boolean value) {
-		setConstBoolean(offset + 37, $hdr_not_lg_mix_flg, value);
+		setConstBoolean(offset + 35, $hdr_not_lg_mix_flg, value);
 	}
 
 
 	public boolean hdr_not_lot_mix_flg() {
-		return getConstBoolean(offset + 38, $hdr_not_lot_mix_flg);
+		return getConstBoolean(offset + 36, $hdr_not_lot_mix_flg);
 	}
 
 	public void hdr_not_lot_mix_flg(boolean value) {
-		setConstBoolean(offset + 38, $hdr_not_lot_mix_flg, value);
+		setConstBoolean(offset + 36, $hdr_not_lot_mix_flg, value);
 	}
 
 
 	public boolean hdr_not_sublot_mix_flg() {
-		return getConstBoolean(offset + 39, $hdr_not_sublot_mix_flg);
+		return getConstBoolean(offset + 37, $hdr_not_sublot_mix_flg);
 	}
 
 	public void hdr_not_sublot_mix_flg(boolean value) {
-		setConstBoolean(offset + 39, $hdr_not_sublot_mix_flg, value);
+		setConstBoolean(offset + 37, $hdr_not_sublot_mix_flg, value);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0320.UsrDptR usr_dpt_p(){
-		return (mcframe.clientMAUB.MAUBP0320.UsrDptR) getConstInnerRow(offset + 40, $usr_dpt_p);
+		return (mcframe.clientMAUB.MAUBP0320.UsrDptR) getConstInnerRow(offset + 38, $usr_dpt_p);
 	}
 	
 	public void usr_dpt_p(mcframe.clientMAUB.MAUBP0320.UsrDptR row){
-		setConstInnerRow(offset + 40, $usr_dpt_p, row);
+		setConstInnerRow(offset + 38, $usr_dpt_p, row);
 	}
 
 
@@ -2761,7 +2091,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String cst_usr_cd() {
-		return getConstString(offset + 41, $cst_usr_cd);
+		return getConstString(offset + 39, $cst_usr_cd);
 	}
 
 	/**
@@ -2769,7 +2099,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_usr_cd(String value) {
-		setConstString(offset + 41, $cst_usr_cd, value);
+		setConstString(offset + 39, $cst_usr_cd, value);
 	}
 
 
@@ -2778,7 +2108,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String cst_dpt_cd() {
-		return getConstString(offset + 42, $cst_dpt_cd);
+		return getConstString(offset + 40, $cst_dpt_cd);
 	}
 
 	/**
@@ -2786,7 +2116,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_dpt_cd(String value) {
-		setConstString(offset + 42, $cst_dpt_cd, value);
+		setConstString(offset + 40, $cst_dpt_cd, value);
 	}
 
 
@@ -2795,7 +2125,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String ar_dpt_typ() {
-		return getConstString(offset + 43, $ar_dpt_typ);
+		return getConstString(offset + 41, $ar_dpt_typ);
 	}
 
 	/**
@@ -2803,7 +2133,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ar_dpt_typ(String value) {
-		setConstString(offset + 43, $ar_dpt_typ, value);
+		setConstString(offset + 41, $ar_dpt_typ, value);
 	}
 
 
@@ -2812,7 +2142,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String lnk_ar_dpt_cd() {
-		return getConstString(offset + 44, $lnk_ar_dpt_cd);
+		return getConstString(offset + 42, $lnk_ar_dpt_cd);
 	}
 
 	/**
@@ -2820,7 +2150,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void lnk_ar_dpt_cd(String value) {
-		setConstString(offset + 44, $lnk_ar_dpt_cd, value);
+		setConstString(offset + 42, $lnk_ar_dpt_cd, value);
 	}
 
 
@@ -2829,7 +2159,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String wg_cd() {
-		return getConstString(offset + 45, $wg_cd);
+		return getConstString(offset + 43, $wg_cd);
 	}
 
 	/**
@@ -2837,7 +2167,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void wg_cd(String value) {
-		setConstString(offset + 45, $wg_cd, value);
+		setConstString(offset + 43, $wg_cd, value);
 	}
 
 
@@ -2846,7 +2176,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String wg_nm() {
-		return getConstString(offset + 46, $wg_nm);
+		return getConstString(offset + 44, $wg_nm);
 	}
 
 	/**
@@ -2854,7 +2184,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void wg_nm(String value) {
-		setConstString(offset + 46, $wg_nm, value);
+		setConstString(offset + 44, $wg_nm, value);
 	}
 
 
@@ -2863,7 +2193,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String trd_cur_cd() {
-		return getConstString(offset + 47, $trd_cur_cd);
+		return getConstString(offset + 45, $trd_cur_cd);
 	}
 
 	/**
@@ -2871,7 +2201,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cur_cd(String value) {
-		setConstString(offset + 47, $trd_cur_cd, value);
+		setConstString(offset + 45, $trd_cur_cd, value);
 	}
 
 
@@ -2880,7 +2210,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String trd_cur_nm() {
-		return getConstString(offset + 48, $trd_cur_nm);
+		return getConstString(offset + 46, $trd_cur_nm);
 	}
 
 	/**
@@ -2888,16 +2218,16 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cur_nm(String value) {
-		setConstString(offset + 48, $trd_cur_nm, value);
+		setConstString(offset + 46, $trd_cur_nm, value);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0060.AmtR cred_bal_p(){
-		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 49, $cred_bal_p);
+		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 47, $cred_bal_p);
 	}
 	
 	public void cred_bal_p(mcframe.clientMAUB.MAUBP0060.AmtR row){
-		setConstInnerRow(offset + 49, $cred_bal_p, row);
+		setConstInnerRow(offset + 47, $cred_bal_p, row);
 	}
 
 
@@ -2906,7 +2236,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber trd_cur_amt_dec_place() {
-		return getConstNumber(offset + 50, $trd_cur_amt_dec_place);
+		return getConstNumber(offset + 48, $trd_cur_amt_dec_place);
 	}
 
 	/**
@@ -2914,7 +2244,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cur_amt_dec_place(MCNumber value) {
-		setConstNumber(offset + 50, $trd_cur_amt_dec_place, value);
+		setConstNumber(offset + 48, $trd_cur_amt_dec_place, value);
 	}
 
 	/**
@@ -2922,7 +2252,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cur_amt_dec_place(int value) {
-		setConstNumber(offset + 50, $trd_cur_amt_dec_place, value);
+		setConstNumber(offset + 48, $trd_cur_amt_dec_place, value);
 	}
 
 	/**
@@ -2930,7 +2260,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cur_amt_dec_place(long value) {
-		setConstNumber(offset + 50, $trd_cur_amt_dec_place, value);
+		setConstNumber(offset + 48, $trd_cur_amt_dec_place, value);
 	}
 
 	/**
@@ -2938,7 +2268,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cur_amt_dec_place(float value) {
-		setConstNumber(offset + 50, $trd_cur_amt_dec_place, value);
+		setConstNumber(offset + 48, $trd_cur_amt_dec_place, value);
 	}
 
 	/**
@@ -2946,7 +2276,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cur_amt_dec_place(double value) {
-		setConstNumber(offset + 50, $trd_cur_amt_dec_place, value);
+		setConstNumber(offset + 48, $trd_cur_amt_dec_place, value);
 	}
 
 
@@ -2955,7 +2285,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber trd_cur_upri_dec_place() {
-		return getConstNumber(offset + 51, $trd_cur_upri_dec_place);
+		return getConstNumber(offset + 49, $trd_cur_upri_dec_place);
 	}
 
 	/**
@@ -2963,7 +2293,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cur_upri_dec_place(MCNumber value) {
-		setConstNumber(offset + 51, $trd_cur_upri_dec_place, value);
+		setConstNumber(offset + 49, $trd_cur_upri_dec_place, value);
 	}
 
 	/**
@@ -2971,7 +2301,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cur_upri_dec_place(int value) {
-		setConstNumber(offset + 51, $trd_cur_upri_dec_place, value);
+		setConstNumber(offset + 49, $trd_cur_upri_dec_place, value);
 	}
 
 	/**
@@ -2979,7 +2309,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cur_upri_dec_place(long value) {
-		setConstNumber(offset + 51, $trd_cur_upri_dec_place, value);
+		setConstNumber(offset + 49, $trd_cur_upri_dec_place, value);
 	}
 
 	/**
@@ -2987,7 +2317,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cur_upri_dec_place(float value) {
-		setConstNumber(offset + 51, $trd_cur_upri_dec_place, value);
+		setConstNumber(offset + 49, $trd_cur_upri_dec_place, value);
 	}
 
 	/**
@@ -2995,7 +2325,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_cur_upri_dec_place(double value) {
-		setConstNumber(offset + 51, $trd_cur_upri_dec_place, value);
+		setConstNumber(offset + 49, $trd_cur_upri_dec_place, value);
 	}
 
 
@@ -3004,7 +2334,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String base_cur_cd() {
-		return getConstString(offset + 52, $base_cur_cd);
+		return getConstString(offset + 50, $base_cur_cd);
 	}
 
 	/**
@@ -3012,7 +2342,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_cd(String value) {
-		setConstString(offset + 52, $base_cur_cd, value);
+		setConstString(offset + 50, $base_cur_cd, value);
 	}
 
 
@@ -3021,7 +2351,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String base_cur_nm() {
-		return getConstString(offset + 53, $base_cur_nm);
+		return getConstString(offset + 51, $base_cur_nm);
 	}
 
 	/**
@@ -3029,7 +2359,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_nm(String value) {
-		setConstString(offset + 53, $base_cur_nm, value);
+		setConstString(offset + 51, $base_cur_nm, value);
 	}
 
 
@@ -3038,7 +2368,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean xrate_inpt_flg() {
-		return getConstBoolean(offset + 54, $xrate_inpt_flg);
+		return getConstBoolean(offset + 52, $xrate_inpt_flg);
 	}
 
 	/**
@@ -3046,16 +2376,16 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void xrate_inpt_flg(boolean value) {
-		setConstBoolean(offset + 54, $xrate_inpt_flg, value);
+		setConstBoolean(offset + 52, $xrate_inpt_flg, value);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0420.XrateR xrate_p(){
-		return (mcframe.clientMAUB.MAUBP0420.XrateR) getConstInnerRow(offset + 55, $xrate_p);
+		return (mcframe.clientMAUB.MAUBP0420.XrateR) getConstInnerRow(offset + 53, $xrate_p);
 	}
 	
 	public void xrate_p(mcframe.clientMAUB.MAUBP0420.XrateR row){
-		setConstInnerRow(offset + 55, $xrate_p, row);
+		setConstInnerRow(offset + 53, $xrate_p, row);
 	}
 
 
@@ -3064,7 +2394,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String xrate_cd() {
-		return getConstString(offset + 56, $xrate_cd);
+		return getConstString(offset + 54, $xrate_cd);
 	}
 
 	/**
@@ -3072,7 +2402,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void xrate_cd(String value) {
-		setConstString(offset + 56, $xrate_cd, value);
+		setConstString(offset + 54, $xrate_cd, value);
 	}
 
 
@@ -3081,7 +2411,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber base_cur_amt_dec_place() {
-		return getConstNumber(offset + 57, $base_cur_amt_dec_place);
+		return getConstNumber(offset + 55, $base_cur_amt_dec_place);
 	}
 
 	/**
@@ -3089,7 +2419,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_amt_dec_place(MCNumber value) {
-		setConstNumber(offset + 57, $base_cur_amt_dec_place, value);
+		setConstNumber(offset + 55, $base_cur_amt_dec_place, value);
 	}
 
 	/**
@@ -3097,7 +2427,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_amt_dec_place(int value) {
-		setConstNumber(offset + 57, $base_cur_amt_dec_place, value);
+		setConstNumber(offset + 55, $base_cur_amt_dec_place, value);
 	}
 
 	/**
@@ -3105,7 +2435,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_amt_dec_place(long value) {
-		setConstNumber(offset + 57, $base_cur_amt_dec_place, value);
+		setConstNumber(offset + 55, $base_cur_amt_dec_place, value);
 	}
 
 	/**
@@ -3113,7 +2443,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_amt_dec_place(float value) {
-		setConstNumber(offset + 57, $base_cur_amt_dec_place, value);
+		setConstNumber(offset + 55, $base_cur_amt_dec_place, value);
 	}
 
 	/**
@@ -3121,7 +2451,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_amt_dec_place(double value) {
-		setConstNumber(offset + 57, $base_cur_amt_dec_place, value);
+		setConstNumber(offset + 55, $base_cur_amt_dec_place, value);
 	}
 
 
@@ -3130,7 +2460,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber base_cur_upri_dec_place() {
-		return getConstNumber(offset + 58, $base_cur_upri_dec_place);
+		return getConstNumber(offset + 56, $base_cur_upri_dec_place);
 	}
 
 	/**
@@ -3138,7 +2468,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_upri_dec_place(MCNumber value) {
-		setConstNumber(offset + 58, $base_cur_upri_dec_place, value);
+		setConstNumber(offset + 56, $base_cur_upri_dec_place, value);
 	}
 
 	/**
@@ -3146,7 +2476,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_upri_dec_place(int value) {
-		setConstNumber(offset + 58, $base_cur_upri_dec_place, value);
+		setConstNumber(offset + 56, $base_cur_upri_dec_place, value);
 	}
 
 	/**
@@ -3154,7 +2484,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_upri_dec_place(long value) {
-		setConstNumber(offset + 58, $base_cur_upri_dec_place, value);
+		setConstNumber(offset + 56, $base_cur_upri_dec_place, value);
 	}
 
 	/**
@@ -3162,7 +2492,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_upri_dec_place(float value) {
-		setConstNumber(offset + 58, $base_cur_upri_dec_place, value);
+		setConstNumber(offset + 56, $base_cur_upri_dec_place, value);
 	}
 
 	/**
@@ -3170,7 +2500,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_upri_dec_place(double value) {
-		setConstNumber(offset + 58, $base_cur_upri_dec_place, value);
+		setConstNumber(offset + 56, $base_cur_upri_dec_place, value);
 	}
 
 
@@ -3179,7 +2509,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String ptax_cur_cd() {
-		return getConstString(offset + 59, $ptax_cur_cd);
+		return getConstString(offset + 57, $ptax_cur_cd);
 	}
 
 	/**
@@ -3187,7 +2517,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_cur_cd(String value) {
-		setConstString(offset + 59, $ptax_cur_cd, value);
+		setConstString(offset + 57, $ptax_cur_cd, value);
 	}
 
 
@@ -3196,7 +2526,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String ptax_cur_nm() {
-		return getConstString(offset + 60, $ptax_cur_nm);
+		return getConstString(offset + 58, $ptax_cur_nm);
 	}
 
 	/**
@@ -3204,7 +2534,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_cur_nm(String value) {
-		setConstString(offset + 60, $ptax_cur_nm, value);
+		setConstString(offset + 58, $ptax_cur_nm, value);
 	}
 
 
@@ -3213,7 +2543,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean ptax_xrate_inpt_flg() {
-		return getConstBoolean(offset + 61, $ptax_xrate_inpt_flg);
+		return getConstBoolean(offset + 59, $ptax_xrate_inpt_flg);
 	}
 
 	/**
@@ -3221,16 +2551,16 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_xrate_inpt_flg(boolean value) {
-		setConstBoolean(offset + 61, $ptax_xrate_inpt_flg, value);
+		setConstBoolean(offset + 59, $ptax_xrate_inpt_flg, value);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0420.XrateR ptax_xrate_p(){
-		return (mcframe.clientMAUB.MAUBP0420.XrateR) getConstInnerRow(offset + 62, $ptax_xrate_p);
+		return (mcframe.clientMAUB.MAUBP0420.XrateR) getConstInnerRow(offset + 60, $ptax_xrate_p);
 	}
 	
 	public void ptax_xrate_p(mcframe.clientMAUB.MAUBP0420.XrateR row){
-		setConstInnerRow(offset + 62, $ptax_xrate_p, row);
+		setConstInnerRow(offset + 60, $ptax_xrate_p, row);
 	}
 
 
@@ -3239,7 +2569,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber ptax_cur_amt_dec_place() {
-		return getConstNumber(offset + 63, $ptax_cur_amt_dec_place);
+		return getConstNumber(offset + 61, $ptax_cur_amt_dec_place);
 	}
 
 	/**
@@ -3247,7 +2577,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_cur_amt_dec_place(MCNumber value) {
-		setConstNumber(offset + 63, $ptax_cur_amt_dec_place, value);
+		setConstNumber(offset + 61, $ptax_cur_amt_dec_place, value);
 	}
 
 	/**
@@ -3255,7 +2585,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_cur_amt_dec_place(int value) {
-		setConstNumber(offset + 63, $ptax_cur_amt_dec_place, value);
+		setConstNumber(offset + 61, $ptax_cur_amt_dec_place, value);
 	}
 
 	/**
@@ -3263,7 +2593,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_cur_amt_dec_place(long value) {
-		setConstNumber(offset + 63, $ptax_cur_amt_dec_place, value);
+		setConstNumber(offset + 61, $ptax_cur_amt_dec_place, value);
 	}
 
 	/**
@@ -3271,7 +2601,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_cur_amt_dec_place(float value) {
-		setConstNumber(offset + 63, $ptax_cur_amt_dec_place, value);
+		setConstNumber(offset + 61, $ptax_cur_amt_dec_place, value);
 	}
 
 	/**
@@ -3279,7 +2609,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_cur_amt_dec_place(double value) {
-		setConstNumber(offset + 63, $ptax_cur_amt_dec_place, value);
+		setConstNumber(offset + 61, $ptax_cur_amt_dec_place, value);
 	}
 
 
@@ -3288,7 +2618,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber ptax_cur_upri_dec_place() {
-		return getConstNumber(offset + 64, $ptax_cur_upri_dec_place);
+		return getConstNumber(offset + 62, $ptax_cur_upri_dec_place);
 	}
 
 	/**
@@ -3296,7 +2626,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_cur_upri_dec_place(MCNumber value) {
-		setConstNumber(offset + 64, $ptax_cur_upri_dec_place, value);
+		setConstNumber(offset + 62, $ptax_cur_upri_dec_place, value);
 	}
 
 	/**
@@ -3304,7 +2634,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_cur_upri_dec_place(int value) {
-		setConstNumber(offset + 64, $ptax_cur_upri_dec_place, value);
+		setConstNumber(offset + 62, $ptax_cur_upri_dec_place, value);
 	}
 
 	/**
@@ -3312,7 +2642,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_cur_upri_dec_place(long value) {
-		setConstNumber(offset + 64, $ptax_cur_upri_dec_place, value);
+		setConstNumber(offset + 62, $ptax_cur_upri_dec_place, value);
 	}
 
 	/**
@@ -3320,7 +2650,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_cur_upri_dec_place(float value) {
-		setConstNumber(offset + 64, $ptax_cur_upri_dec_place, value);
+		setConstNumber(offset + 62, $ptax_cur_upri_dec_place, value);
 	}
 
 	/**
@@ -3328,7 +2658,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ptax_cur_upri_dec_place(double value) {
-		setConstNumber(offset + 64, $ptax_cur_upri_dec_place, value);
+		setConstNumber(offset + 62, $ptax_cur_upri_dec_place, value);
 	}
 
 
@@ -3337,7 +2667,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean tdlv_req_flg() {
-		return getConstBoolean(offset + 65, $tdlv_req_flg);
+		return getConstBoolean(offset + 63, $tdlv_req_flg);
 	}
 
 	/**
@@ -3345,7 +2675,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void tdlv_req_flg(boolean value) {
-		setConstBoolean(offset + 65, $tdlv_req_flg, value);
+		setConstBoolean(offset + 63, $tdlv_req_flg, value);
 	}
 
 
@@ -3354,7 +2684,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean sls_upri_cng_flg() {
-		return getConstBoolean(offset + 66, $sls_upri_cng_flg);
+		return getConstBoolean(offset + 64, $sls_upri_cng_flg);
 	}
 
 	/**
@@ -3362,7 +2692,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void sls_upri_cng_flg(boolean value) {
-		setConstBoolean(offset + 66, $sls_upri_cng_flg, value);
+		setConstBoolean(offset + 64, $sls_upri_cng_flg, value);
 	}
 
 
@@ -3371,7 +2701,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean cst_iv_flg() {
-		return getConstBoolean(offset + 67, $cst_iv_flg);
+		return getConstBoolean(offset + 65, $cst_iv_flg);
 	}
 
 	/**
@@ -3379,7 +2709,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_iv_flg(boolean value) {
-		setConstBoolean(offset + 67, $cst_iv_flg, value);
+		setConstBoolean(offset + 65, $cst_iv_flg, value);
 	}
 
 
@@ -3388,7 +2718,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber cst_bill_crryovr_times() {
-		return getConstNumber(offset + 68, $cst_bill_crryovr_times);
+		return getConstNumber(offset + 66, $cst_bill_crryovr_times);
 	}
 
 	/**
@@ -3396,7 +2726,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_bill_crryovr_times(MCNumber value) {
-		setConstNumber(offset + 68, $cst_bill_crryovr_times, value);
+		setConstNumber(offset + 66, $cst_bill_crryovr_times, value);
 	}
 
 	/**
@@ -3404,7 +2734,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_bill_crryovr_times(int value) {
-		setConstNumber(offset + 68, $cst_bill_crryovr_times, value);
+		setConstNumber(offset + 66, $cst_bill_crryovr_times, value);
 	}
 
 	/**
@@ -3412,7 +2742,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_bill_crryovr_times(long value) {
-		setConstNumber(offset + 68, $cst_bill_crryovr_times, value);
+		setConstNumber(offset + 66, $cst_bill_crryovr_times, value);
 	}
 
 	/**
@@ -3420,7 +2750,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_bill_crryovr_times(float value) {
-		setConstNumber(offset + 68, $cst_bill_crryovr_times, value);
+		setConstNumber(offset + 66, $cst_bill_crryovr_times, value);
 	}
 
 	/**
@@ -3428,7 +2758,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_bill_crryovr_times(double value) {
-		setConstNumber(offset + 68, $cst_bill_crryovr_times, value);
+		setConstNumber(offset + 66, $cst_bill_crryovr_times, value);
 	}
 
 
@@ -3437,7 +2767,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String sls_upri_req_typ() {
-		return getConstString(offset + 69, $sls_upri_req_typ);
+		return getConstString(offset + 67, $sls_upri_req_typ);
 	}
 
 	/**
@@ -3445,7 +2775,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void sls_upri_req_typ(String value) {
-		setConstString(offset + 69, $sls_upri_req_typ, value);
+		setConstString(offset + 67, $sls_upri_req_typ, value);
 	}
 
 
@@ -3454,7 +2784,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String ship_schd_split_typ() {
-		return getConstString(offset + 70, $ship_schd_split_typ);
+		return getConstString(offset + 68, $ship_schd_split_typ);
 	}
 
 	/**
@@ -3462,7 +2792,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ship_schd_split_typ(String value) {
-		setConstString(offset + 70, $ship_schd_split_typ, value);
+		setConstString(offset + 68, $ship_schd_split_typ, value);
 	}
 
 
@@ -3471,7 +2801,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String sls_amt_rnd_typ() {
-		return getConstString(offset + 71, $sls_amt_rnd_typ);
+		return getConstString(offset + 69, $sls_amt_rnd_typ);
 	}
 
 	/**
@@ -3479,7 +2809,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void sls_amt_rnd_typ(String value) {
-		setConstString(offset + 71, $sls_amt_rnd_typ, value);
+		setConstString(offset + 69, $sls_amt_rnd_typ, value);
 	}
 
 
@@ -3488,7 +2818,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String sls_tax_rnd_typ() {
-		return getConstString(offset + 72, $sls_tax_rnd_typ);
+		return getConstString(offset + 70, $sls_tax_rnd_typ);
 	}
 
 	/**
@@ -3496,7 +2826,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void sls_tax_rnd_typ(String value) {
-		setConstString(offset + 72, $sls_tax_rnd_typ, value);
+		setConstString(offset + 70, $sls_tax_rnd_typ, value);
 	}
 
 
@@ -3505,7 +2835,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String xrate_rnd_typ() {
-		return getConstString(offset + 73, $xrate_rnd_typ);
+		return getConstString(offset + 71, $xrate_rnd_typ);
 	}
 
 	/**
@@ -3513,7 +2843,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void xrate_rnd_typ(String value) {
-		setConstString(offset + 73, $xrate_rnd_typ, value);
+		setConstString(offset + 71, $xrate_rnd_typ, value);
 	}
 
 
@@ -3522,7 +2852,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String wtax_rnd_typ() {
-		return getConstString(offset + 74, $wtax_rnd_typ);
+		return getConstString(offset + 72, $wtax_rnd_typ);
 	}
 
 	/**
@@ -3530,7 +2860,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void wtax_rnd_typ(String value) {
-		setConstString(offset + 74, $wtax_rnd_typ, value);
+		setConstString(offset + 72, $wtax_rnd_typ, value);
 	}
 
 
@@ -3539,7 +2869,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String qtn_no() {
-		return getConstString(offset + 75, $qtn_no);
+		return getConstString(offset + 73, $qtn_no);
 	}
 
 	/**
@@ -3547,7 +2877,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void qtn_no(String value) {
-		setConstString(offset + 75, $qtn_no, value);
+		setConstString(offset + 73, $qtn_no, value);
 	}
 
 
@@ -3556,7 +2886,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber qtn_rev() {
-		return getConstNumber(offset + 76, $qtn_rev);
+		return getConstNumber(offset + 74, $qtn_rev);
 	}
 
 	/**
@@ -3564,7 +2894,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void qtn_rev(MCNumber value) {
-		setConstNumber(offset + 76, $qtn_rev, value);
+		setConstNumber(offset + 74, $qtn_rev, value);
 	}
 
 	/**
@@ -3572,7 +2902,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void qtn_rev(int value) {
-		setConstNumber(offset + 76, $qtn_rev, value);
+		setConstNumber(offset + 74, $qtn_rev, value);
 	}
 
 	/**
@@ -3580,7 +2910,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void qtn_rev(long value) {
-		setConstNumber(offset + 76, $qtn_rev, value);
+		setConstNumber(offset + 74, $qtn_rev, value);
 	}
 
 	/**
@@ -3588,7 +2918,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void qtn_rev(float value) {
-		setConstNumber(offset + 76, $qtn_rev, value);
+		setConstNumber(offset + 74, $qtn_rev, value);
 	}
 
 	/**
@@ -3596,7 +2926,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void qtn_rev(double value) {
-		setConstNumber(offset + 76, $qtn_rev, value);
+		setConstNumber(offset + 74, $qtn_rev, value);
 	}
 
 
@@ -3605,7 +2935,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCDate qtn_valid_dt() {
-		return getConstDate(offset + 77, $qtn_valid_dt);
+		return getConstDate(offset + 75, $qtn_valid_dt);
 	}
 
 	/**
@@ -3613,16 +2943,16 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void qtn_valid_dt(MCDate value) {
-		setConstDate(offset + 77, $qtn_valid_dt, value);
+		setConstDate(offset + 75, $qtn_valid_dt, value);
 	}
 
 
 	public mcframe.clientMSUB.MSUBP0010.WrkNoR wrk_no_p(){
-		return (mcframe.clientMSUB.MSUBP0010.WrkNoR) getConstInnerRow(offset + 78, $wrk_no_p);
+		return (mcframe.clientMSUB.MSUBP0010.WrkNoR) getConstInnerRow(offset + 76, $wrk_no_p);
 	}
 	
 	public void wrk_no_p(mcframe.clientMSUB.MSUBP0010.WrkNoR row){
-		setConstInnerRow(offset + 78, $wrk_no_p, row);
+		setConstInnerRow(offset + 76, $wrk_no_p, row);
 	}
 
 
@@ -3631,7 +2961,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber prof_rate() {
-		return getConstNumber(offset + 79, $prof_rate);
+		return getConstNumber(offset + 77, $prof_rate);
 	}
 
 	/**
@@ -3639,7 +2969,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void prof_rate(MCNumber value) {
-		setConstNumber(offset + 79, $prof_rate, value);
+		setConstNumber(offset + 77, $prof_rate, value);
 	}
 
 	/**
@@ -3647,7 +2977,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void prof_rate(int value) {
-		setConstNumber(offset + 79, $prof_rate, value);
+		setConstNumber(offset + 77, $prof_rate, value);
 	}
 
 	/**
@@ -3655,7 +2985,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void prof_rate(long value) {
-		setConstNumber(offset + 79, $prof_rate, value);
+		setConstNumber(offset + 77, $prof_rate, value);
 	}
 
 	/**
@@ -3663,7 +2993,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void prof_rate(float value) {
-		setConstNumber(offset + 79, $prof_rate, value);
+		setConstNumber(offset + 77, $prof_rate, value);
 	}
 
 	/**
@@ -3671,25 +3001,25 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void prof_rate(double value) {
-		setConstNumber(offset + 79, $prof_rate, value);
+		setConstNumber(offset + 77, $prof_rate, value);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0060.AmtR ttl_amt_p(){
-		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 80, $ttl_amt_p);
+		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 78, $ttl_amt_p);
 	}
 	
 	public void ttl_amt_p(mcframe.clientMAUB.MAUBP0060.AmtR row){
-		setConstInnerRow(offset + 80, $ttl_amt_p, row);
+		setConstInnerRow(offset + 78, $ttl_amt_p, row);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0060.AmtR ttl_amt_no_cost_p(){
-		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 81, $ttl_amt_no_cost_p);
+		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 79, $ttl_amt_no_cost_p);
 	}
 	
 	public void ttl_amt_no_cost_p(mcframe.clientMAUB.MAUBP0060.AmtR row){
-		setConstInnerRow(offset + 81, $ttl_amt_no_cost_p, row);
+		setConstInnerRow(offset + 79, $ttl_amt_no_cost_p, row);
 	}
 
 
@@ -3698,7 +3028,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber base_cur_ttl_amt() {
-		return getConstNumber(offset + 82, $base_cur_ttl_amt);
+		return getConstNumber(offset + 80, $base_cur_ttl_amt);
 	}
 
 	/**
@@ -3706,7 +3036,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_ttl_amt(MCNumber value) {
-		setConstNumber(offset + 82, $base_cur_ttl_amt, value);
+		setConstNumber(offset + 80, $base_cur_ttl_amt, value);
 	}
 
 	/**
@@ -3714,7 +3044,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_ttl_amt(int value) {
-		setConstNumber(offset + 82, $base_cur_ttl_amt, value);
+		setConstNumber(offset + 80, $base_cur_ttl_amt, value);
 	}
 
 	/**
@@ -3722,7 +3052,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_ttl_amt(long value) {
-		setConstNumber(offset + 82, $base_cur_ttl_amt, value);
+		setConstNumber(offset + 80, $base_cur_ttl_amt, value);
 	}
 
 	/**
@@ -3730,7 +3060,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_ttl_amt(float value) {
-		setConstNumber(offset + 82, $base_cur_ttl_amt, value);
+		setConstNumber(offset + 80, $base_cur_ttl_amt, value);
 	}
 
 	/**
@@ -3738,7 +3068,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void base_cur_ttl_amt(double value) {
-		setConstNumber(offset + 82, $base_cur_ttl_amt, value);
+		setConstNumber(offset + 80, $base_cur_ttl_amt, value);
 	}
 
 
@@ -3747,7 +3077,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber ttl_cost_amt() {
-		return getConstNumber(offset + 83, $ttl_cost_amt);
+		return getConstNumber(offset + 81, $ttl_cost_amt);
 	}
 
 	/**
@@ -3755,7 +3085,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ttl_cost_amt(MCNumber value) {
-		setConstNumber(offset + 83, $ttl_cost_amt, value);
+		setConstNumber(offset + 81, $ttl_cost_amt, value);
 	}
 
 	/**
@@ -3763,7 +3093,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ttl_cost_amt(int value) {
-		setConstNumber(offset + 83, $ttl_cost_amt, value);
+		setConstNumber(offset + 81, $ttl_cost_amt, value);
 	}
 
 	/**
@@ -3771,7 +3101,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ttl_cost_amt(long value) {
-		setConstNumber(offset + 83, $ttl_cost_amt, value);
+		setConstNumber(offset + 81, $ttl_cost_amt, value);
 	}
 
 	/**
@@ -3779,7 +3109,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ttl_cost_amt(float value) {
-		setConstNumber(offset + 83, $ttl_cost_amt, value);
+		setConstNumber(offset + 81, $ttl_cost_amt, value);
 	}
 
 	/**
@@ -3787,74 +3117,25 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ttl_cost_amt(double value) {
-		setConstNumber(offset + 83, $ttl_cost_amt, value);
-	}
-
-
-	/**
-	 * Amount (Transaction currency) 取引通貨金額.<p>
-	 *
-	 */
-	public MCNumber trd_cur_amt_no_dscnt() {
-		return getConstNumber(offset + 84, $trd_cur_amt_no_dscnt);
-	}
-
-	/**
-	 * Amount (Transaction currency) 取引通貨金額.<p>
-	 *
-	 */
-	public void trd_cur_amt_no_dscnt(MCNumber value) {
-		setConstNumber(offset + 84, $trd_cur_amt_no_dscnt, value);
-	}
-
-	/**
-	 * Amount (Transaction currency) 取引通貨金額.<p>
-	 *
-	 */
-	public void trd_cur_amt_no_dscnt(int value) {
-		setConstNumber(offset + 84, $trd_cur_amt_no_dscnt, value);
-	}
-
-	/**
-	 * Amount (Transaction currency) 取引通貨金額.<p>
-	 *
-	 */
-	public void trd_cur_amt_no_dscnt(long value) {
-		setConstNumber(offset + 84, $trd_cur_amt_no_dscnt, value);
-	}
-
-	/**
-	 * Amount (Transaction currency) 取引通貨金額.<p>
-	 *
-	 */
-	public void trd_cur_amt_no_dscnt(float value) {
-		setConstNumber(offset + 84, $trd_cur_amt_no_dscnt, value);
-	}
-
-	/**
-	 * Amount (Transaction currency) 取引通貨金額.<p>
-	 *
-	 */
-	public void trd_cur_amt_no_dscnt(double value) {
-		setConstNumber(offset + 84, $trd_cur_amt_no_dscnt, value);
+		setConstNumber(offset + 81, $ttl_cost_amt, value);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0060.AmtR trd_cur_amt_p(){
-		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 85, $trd_cur_amt_p);
+		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 82, $trd_cur_amt_p);
 	}
 	
 	public void trd_cur_amt_p(mcframe.clientMAUB.MAUBP0060.AmtR row){
-		setConstInnerRow(offset + 85, $trd_cur_amt_p, row);
+		setConstInnerRow(offset + 82, $trd_cur_amt_p, row);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0060.AmtR trd_cur_inc_tax_amt_p(){
-		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 86, $trd_cur_inc_tax_amt_p);
+		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 83, $trd_cur_inc_tax_amt_p);
 	}
 	
 	public void trd_cur_inc_tax_amt_p(mcframe.clientMAUB.MAUBP0060.AmtR row){
-		setConstInnerRow(offset + 86, $trd_cur_inc_tax_amt_p, row);
+		setConstInnerRow(offset + 83, $trd_cur_inc_tax_amt_p, row);
 	}
 
 
@@ -3863,7 +3144,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String assort_typ() {
-		return getConstString(offset + 87, $assort_typ);
+		return getConstString(offset + 84, $assort_typ);
 	}
 
 	/**
@@ -3871,7 +3152,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void assort_typ(String value) {
-		setConstString(offset + 87, $assort_typ, value);
+		setConstString(offset + 84, $assort_typ, value);
 	}
 
 
@@ -3880,7 +3161,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String assort_typ_nm() {
-		return getConstString(offset + 88, $assort_typ_nm);
+		return getConstString(offset + 85, $assort_typ_nm);
 	}
 
 	/**
@@ -3888,7 +3169,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void assort_typ_nm(String value) {
-		setConstString(offset + 88, $assort_typ_nm, value);
+		setConstString(offset + 85, $assort_typ_nm, value);
 	}
 
 
@@ -3897,7 +3178,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String adv_ship_ctrl_typ() {
-		return getConstString(offset + 89, $adv_ship_ctrl_typ);
+		return getConstString(offset + 86, $adv_ship_ctrl_typ);
 	}
 
 	/**
@@ -3905,7 +3186,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void adv_ship_ctrl_typ(String value) {
-		setConstString(offset + 89, $adv_ship_ctrl_typ, value);
+		setConstString(offset + 86, $adv_ship_ctrl_typ, value);
 	}
 
 
@@ -3914,7 +3195,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String adv_ship_ctrl_typ_nm() {
-		return getConstString(offset + 90, $adv_ship_ctrl_typ_nm);
+		return getConstString(offset + 87, $adv_ship_ctrl_typ_nm);
 	}
 
 	/**
@@ -3922,25 +3203,25 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void adv_ship_ctrl_typ_nm(String value) {
-		setConstString(offset + 90, $adv_ship_ctrl_typ_nm, value);
+		setConstString(offset + 87, $adv_ship_ctrl_typ_nm, value);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0060.AmtR adv_bill_amt_p(){
-		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 91, $adv_bill_amt_p);
+		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 88, $adv_bill_amt_p);
 	}
 	
 	public void adv_bill_amt_p(mcframe.clientMAUB.MAUBP0060.AmtR row){
-		setConstInnerRow(offset + 91, $adv_bill_amt_p, row);
+		setConstInnerRow(offset + 88, $adv_bill_amt_p, row);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0060.AmtR adv_rcv_amt_p(){
-		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 92, $adv_rcv_amt_p);
+		return (mcframe.clientMAUB.MAUBP0060.AmtR) getConstInnerRow(offset + 89, $adv_rcv_amt_p);
 	}
 	
 	public void adv_rcv_amt_p(mcframe.clientMAUB.MAUBP0060.AmtR row){
-		setConstInnerRow(offset + 92, $adv_rcv_amt_p, row);
+		setConstInnerRow(offset + 89, $adv_rcv_amt_p, row);
 	}
 
 
@@ -3949,7 +3230,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String cst_po_no() {
-		return getConstString(offset + 93, $cst_po_no);
+		return getConstString(offset + 90, $cst_po_no);
 	}
 
 	/**
@@ -3957,7 +3238,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_po_no(String value) {
-		setConstString(offset + 93, $cst_po_no, value);
+		setConstString(offset + 90, $cst_po_no, value);
 	}
 
 
@@ -3966,7 +3247,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber cst_po_rev() {
-		return getConstNumber(offset + 94, $cst_po_rev);
+		return getConstNumber(offset + 91, $cst_po_rev);
 	}
 
 	/**
@@ -3974,7 +3255,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_po_rev(MCNumber value) {
-		setConstNumber(offset + 94, $cst_po_rev, value);
+		setConstNumber(offset + 91, $cst_po_rev, value);
 	}
 
 	/**
@@ -3982,7 +3263,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_po_rev(int value) {
-		setConstNumber(offset + 94, $cst_po_rev, value);
+		setConstNumber(offset + 91, $cst_po_rev, value);
 	}
 
 	/**
@@ -3990,7 +3271,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_po_rev(long value) {
-		setConstNumber(offset + 94, $cst_po_rev, value);
+		setConstNumber(offset + 91, $cst_po_rev, value);
 	}
 
 	/**
@@ -3998,7 +3279,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_po_rev(float value) {
-		setConstNumber(offset + 94, $cst_po_rev, value);
+		setConstNumber(offset + 91, $cst_po_rev, value);
 	}
 
 	/**
@@ -4006,7 +3287,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_po_rev(double value) {
-		setConstNumber(offset + 94, $cst_po_rev, value);
+		setConstNumber(offset + 91, $cst_po_rev, value);
 	}
 
 
@@ -4015,7 +3296,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCDate rcpt_dt() {
-		return getConstDate(offset + 95, $rcpt_dt);
+		return getConstDate(offset + 92, $rcpt_dt);
 	}
 
 	/**
@@ -4023,7 +3304,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void rcpt_dt(MCDate value) {
-		setConstDate(offset + 95, $rcpt_dt, value);
+		setConstDate(offset + 92, $rcpt_dt, value);
 	}
 
 
@@ -4032,7 +3313,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String rcpt_usr_cd() {
-		return getConstString(offset + 96, $rcpt_usr_cd);
+		return getConstString(offset + 93, $rcpt_usr_cd);
 	}
 
 	/**
@@ -4040,7 +3321,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void rcpt_usr_cd(String value) {
-		setConstString(offset + 96, $rcpt_usr_cd, value);
+		setConstString(offset + 93, $rcpt_usr_cd, value);
 	}
 
 
@@ -4049,7 +3330,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String rcpt_usr_nm() {
-		return getConstString(offset + 97, $rcpt_usr_nm);
+		return getConstString(offset + 94, $rcpt_usr_nm);
 	}
 
 	/**
@@ -4057,7 +3338,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void rcpt_usr_nm(String value) {
-		setConstString(offset + 97, $rcpt_usr_nm, value);
+		setConstString(offset + 94, $rcpt_usr_nm, value);
 	}
 
 
@@ -4066,7 +3347,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String acst_cd() {
-		return getConstString(offset + 98, $acst_cd);
+		return getConstString(offset + 95, $acst_cd);
 	}
 
 	/**
@@ -4074,7 +3355,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void acst_cd(String value) {
-		setConstString(offset + 98, $acst_cd, value);
+		setConstString(offset + 95, $acst_cd, value);
 	}
 
 
@@ -4083,7 +3364,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String acst_nm() {
-		return getConstString(offset + 99, $acst_nm);
+		return getConstString(offset + 96, $acst_nm);
 	}
 
 	/**
@@ -4091,7 +3372,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void acst_nm(String value) {
-		setConstString(offset + 99, $acst_nm, value);
+		setConstString(offset + 96, $acst_nm, value);
 	}
 
 
@@ -4100,7 +3381,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String ar_dpt_cd() {
-		return getConstString(offset + 100, $ar_dpt_cd);
+		return getConstString(offset + 97, $ar_dpt_cd);
 	}
 
 	/**
@@ -4108,7 +3389,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ar_dpt_cd(String value) {
-		setConstString(offset + 100, $ar_dpt_cd, value);
+		setConstString(offset + 97, $ar_dpt_cd, value);
 	}
 
 
@@ -4117,7 +3398,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String ar_dpt_nm() {
-		return getConstString(offset + 101, $ar_dpt_nm);
+		return getConstString(offset + 98, $ar_dpt_nm);
 	}
 
 	/**
@@ -4125,7 +3406,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ar_dpt_nm(String value) {
-		setConstString(offset + 101, $ar_dpt_nm, value);
+		setConstString(offset + 98, $ar_dpt_nm, value);
 	}
 
 
@@ -4134,7 +3415,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String iv_no() {
-		return getConstString(offset + 102, $iv_no);
+		return getConstString(offset + 99, $iv_no);
 	}
 
 	/**
@@ -4142,7 +3423,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void iv_no(String value) {
-		setConstString(offset + 102, $iv_no, value);
+		setConstString(offset + 99, $iv_no, value);
 	}
 
 
@@ -4151,7 +3432,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean iv_num_flg() {
-		return getConstBoolean(offset + 103, $iv_num_flg);
+		return getConstBoolean(offset + 100, $iv_num_flg);
 	}
 
 	/**
@@ -4159,7 +3440,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void iv_num_flg(boolean value) {
-		setConstBoolean(offset + 103, $iv_num_flg, value);
+		setConstBoolean(offset + 100, $iv_num_flg, value);
 	}
 
 
@@ -4168,7 +3449,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String trnspt_cd() {
-		return getConstString(offset + 104, $trnspt_cd);
+		return getConstString(offset + 101, $trnspt_cd);
 	}
 
 	/**
@@ -4176,7 +3457,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trnspt_cd(String value) {
-		setConstString(offset + 104, $trnspt_cd, value);
+		setConstString(offset + 101, $trnspt_cd, value);
 	}
 
 
@@ -4185,7 +3466,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String trnspt_nm() {
-		return getConstString(offset + 105, $trnspt_nm);
+		return getConstString(offset + 102, $trnspt_nm);
 	}
 
 	/**
@@ -4193,7 +3474,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trnspt_nm(String value) {
-		setConstString(offset + 105, $trnspt_nm, value);
+		setConstString(offset + 102, $trnspt_nm, value);
 	}
 
 
@@ -4202,7 +3483,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String vssl_flght() {
-		return getConstString(offset + 106, $vssl_flght);
+		return getConstString(offset + 103, $vssl_flght);
 	}
 
 	/**
@@ -4210,7 +3491,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void vssl_flght(String value) {
-		setConstString(offset + 106, $vssl_flght, value);
+		setConstString(offset + 103, $vssl_flght, value);
 	}
 
 
@@ -4219,7 +3500,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String load_port_cd() {
-		return getConstString(offset + 107, $load_port_cd);
+		return getConstString(offset + 104, $load_port_cd);
 	}
 
 	/**
@@ -4227,7 +3508,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void load_port_cd(String value) {
-		setConstString(offset + 107, $load_port_cd, value);
+		setConstString(offset + 104, $load_port_cd, value);
 	}
 
 
@@ -4236,7 +3517,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String load_port_nm() {
-		return getConstString(offset + 108, $load_port_nm);
+		return getConstString(offset + 105, $load_port_nm);
 	}
 
 	/**
@@ -4244,7 +3525,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void load_port_nm(String value) {
-		setConstString(offset + 108, $load_port_nm, value);
+		setConstString(offset + 105, $load_port_nm, value);
 	}
 
 
@@ -4253,7 +3534,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCDate etd_dt() {
-		return getConstDate(offset + 109, $etd_dt);
+		return getConstDate(offset + 106, $etd_dt);
 	}
 
 	/**
@@ -4261,7 +3542,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void etd_dt(MCDate value) {
-		setConstDate(offset + 109, $etd_dt, value);
+		setConstDate(offset + 106, $etd_dt, value);
 	}
 
 
@@ -4270,7 +3551,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String dschrg_port_cd() {
-		return getConstString(offset + 110, $dschrg_port_cd);
+		return getConstString(offset + 107, $dschrg_port_cd);
 	}
 
 	/**
@@ -4278,7 +3559,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void dschrg_port_cd(String value) {
-		setConstString(offset + 110, $dschrg_port_cd, value);
+		setConstString(offset + 107, $dschrg_port_cd, value);
 	}
 
 
@@ -4287,7 +3568,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String dschrg_port_nm() {
-		return getConstString(offset + 111, $dschrg_port_nm);
+		return getConstString(offset + 108, $dschrg_port_nm);
 	}
 
 	/**
@@ -4295,7 +3576,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void dschrg_port_nm(String value) {
-		setConstString(offset + 111, $dschrg_port_nm, value);
+		setConstString(offset + 108, $dschrg_port_nm, value);
 	}
 
 
@@ -4304,7 +3585,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCDate eta_dt() {
-		return getConstDate(offset + 112, $eta_dt);
+		return getConstDate(offset + 109, $eta_dt);
 	}
 
 	/**
@@ -4312,7 +3593,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void eta_dt(MCDate value) {
-		setConstDate(offset + 112, $eta_dt, value);
+		setConstDate(offset + 109, $eta_dt, value);
 	}
 
 
@@ -4321,7 +3602,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String via_port_cd() {
-		return getConstString(offset + 113, $via_port_cd);
+		return getConstString(offset + 110, $via_port_cd);
 	}
 
 	/**
@@ -4329,7 +3610,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void via_port_cd(String value) {
-		setConstString(offset + 113, $via_port_cd, value);
+		setConstString(offset + 110, $via_port_cd, value);
 	}
 
 
@@ -4338,7 +3619,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String via_port_nm() {
-		return getConstString(offset + 114, $via_port_nm);
+		return getConstString(offset + 111, $via_port_nm);
 	}
 
 	/**
@@ -4346,7 +3627,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void via_port_nm(String value) {
-		setConstString(offset + 114, $via_port_nm, value);
+		setConstString(offset + 111, $via_port_nm, value);
 	}
 
 
@@ -4355,7 +3636,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCDate via_schd_dt() {
-		return getConstDate(offset + 115, $via_schd_dt);
+		return getConstDate(offset + 112, $via_schd_dt);
 	}
 
 	/**
@@ -4363,7 +3644,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void via_schd_dt(MCDate value) {
-		setConstDate(offset + 115, $via_schd_dt, value);
+		setConstDate(offset + 112, $via_schd_dt, value);
 	}
 
 
@@ -4372,7 +3653,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String tterm_cd1() {
-		return getConstString(offset + 116, $tterm_cd1);
+		return getConstString(offset + 113, $tterm_cd1);
 	}
 
 	/**
@@ -4380,7 +3661,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void tterm_cd1(String value) {
-		setConstString(offset + 116, $tterm_cd1, value);
+		setConstString(offset + 113, $tterm_cd1, value);
 	}
 
 
@@ -4389,7 +3670,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String tterm_nm1() {
-		return getConstString(offset + 117, $tterm_nm1);
+		return getConstString(offset + 114, $tterm_nm1);
 	}
 
 	/**
@@ -4397,7 +3678,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void tterm_nm1(String value) {
-		setConstString(offset + 117, $tterm_nm1, value);
+		setConstString(offset + 114, $tterm_nm1, value);
 	}
 
 
@@ -4406,7 +3687,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String tterm_rmrks1() {
-		return getConstString(offset + 118, $tterm_rmrks1);
+		return getConstString(offset + 115, $tterm_rmrks1);
 	}
 
 	/**
@@ -4414,7 +3695,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void tterm_rmrks1(String value) {
-		setConstString(offset + 118, $tterm_rmrks1, value);
+		setConstString(offset + 115, $tterm_rmrks1, value);
 	}
 
 
@@ -4423,7 +3704,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String tterm_cd2() {
-		return getConstString(offset + 119, $tterm_cd2);
+		return getConstString(offset + 116, $tterm_cd2);
 	}
 
 	/**
@@ -4431,7 +3712,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void tterm_cd2(String value) {
-		setConstString(offset + 119, $tterm_cd2, value);
+		setConstString(offset + 116, $tterm_cd2, value);
 	}
 
 
@@ -4440,7 +3721,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String tterm_nm2() {
-		return getConstString(offset + 120, $tterm_nm2);
+		return getConstString(offset + 117, $tterm_nm2);
 	}
 
 	/**
@@ -4448,7 +3729,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void tterm_nm2(String value) {
-		setConstString(offset + 120, $tterm_nm2, value);
+		setConstString(offset + 117, $tterm_nm2, value);
 	}
 
 
@@ -4457,7 +3738,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String tterm_rmrks2() {
-		return getConstString(offset + 121, $tterm_rmrks2);
+		return getConstString(offset + 118, $tterm_rmrks2);
 	}
 
 	/**
@@ -4465,7 +3746,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void tterm_rmrks2(String value) {
-		setConstString(offset + 121, $tterm_rmrks2, value);
+		setConstString(offset + 118, $tterm_rmrks2, value);
 	}
 
 
@@ -4474,7 +3755,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String tterm_cd3() {
-		return getConstString(offset + 122, $tterm_cd3);
+		return getConstString(offset + 119, $tterm_cd3);
 	}
 
 	/**
@@ -4482,7 +3763,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void tterm_cd3(String value) {
-		setConstString(offset + 122, $tterm_cd3, value);
+		setConstString(offset + 119, $tterm_cd3, value);
 	}
 
 
@@ -4491,7 +3772,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String tterm_nm3() {
-		return getConstString(offset + 123, $tterm_nm3);
+		return getConstString(offset + 120, $tterm_nm3);
 	}
 
 	/**
@@ -4499,7 +3780,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void tterm_nm3(String value) {
-		setConstString(offset + 123, $tterm_nm3, value);
+		setConstString(offset + 120, $tterm_nm3, value);
 	}
 
 
@@ -4508,7 +3789,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String tterm_rmrks3() {
-		return getConstString(offset + 124, $tterm_rmrks3);
+		return getConstString(offset + 121, $tterm_rmrks3);
 	}
 
 	/**
@@ -4516,7 +3797,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void tterm_rmrks3(String value) {
-		setConstString(offset + 124, $tterm_rmrks3, value);
+		setConstString(offset + 121, $tterm_rmrks3, value);
 	}
 
 
@@ -4525,7 +3806,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String cst_po_rmrks() {
-		return getConstString(offset + 125, $cst_po_rmrks);
+		return getConstString(offset + 122, $cst_po_rmrks);
 	}
 
 	/**
@@ -4533,7 +3814,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void cst_po_rmrks(String value) {
-		setConstString(offset + 125, $cst_po_rmrks, value);
+		setConstString(offset + 122, $cst_po_rmrks, value);
 	}
 
 
@@ -4542,7 +3823,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String trd_rmrks() {
-		return getConstString(offset + 126, $trd_rmrks);
+		return getConstString(offset + 123, $trd_rmrks);
 	}
 
 	/**
@@ -4550,7 +3831,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void trd_rmrks(String value) {
-		setConstString(offset + 126, $trd_rmrks, value);
+		setConstString(offset + 123, $trd_rmrks, value);
 	}
 
 
@@ -4559,7 +3840,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String intr_rmrks() {
-		return getConstString(offset + 127, $intr_rmrks);
+		return getConstString(offset + 124, $intr_rmrks);
 	}
 
 	/**
@@ -4567,7 +3848,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void intr_rmrks(String value) {
-		setConstString(offset + 127, $intr_rmrks, value);
+		setConstString(offset + 124, $intr_rmrks, value);
 	}
 
 
@@ -4576,7 +3857,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String sub_char1() {
-		return getConstString(offset + 128, $sub_char1);
+		return getConstString(offset + 125, $sub_char1);
 	}
 
 	/**
@@ -4584,7 +3865,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void sub_char1(String value) {
-		setConstString(offset + 128, $sub_char1, value);
+		setConstString(offset + 125, $sub_char1, value);
 	}
 
 
@@ -4593,7 +3874,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String sub_char2() {
-		return getConstString(offset + 129, $sub_char2);
+		return getConstString(offset + 126, $sub_char2);
 	}
 
 	/**
@@ -4601,7 +3882,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void sub_char2(String value) {
-		setConstString(offset + 129, $sub_char2, value);
+		setConstString(offset + 126, $sub_char2, value);
 	}
 
 
@@ -4610,7 +3891,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String sub_char3() {
-		return getConstString(offset + 130, $sub_char3);
+		return getConstString(offset + 127, $sub_char3);
 	}
 
 	/**
@@ -4618,7 +3899,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void sub_char3(String value) {
-		setConstString(offset + 130, $sub_char3, value);
+		setConstString(offset + 127, $sub_char3, value);
 	}
 
 
@@ -4627,7 +3908,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String edi_sub_char1() {
-		return getConstString(offset + 131, $edi_sub_char1);
+		return getConstString(offset + 128, $edi_sub_char1);
 	}
 
 	/**
@@ -4635,7 +3916,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void edi_sub_char1(String value) {
-		setConstString(offset + 131, $edi_sub_char1, value);
+		setConstString(offset + 128, $edi_sub_char1, value);
 	}
 
 
@@ -4644,7 +3925,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String edi_sub_char2() {
-		return getConstString(offset + 132, $edi_sub_char2);
+		return getConstString(offset + 129, $edi_sub_char2);
 	}
 
 	/**
@@ -4652,7 +3933,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void edi_sub_char2(String value) {
-		setConstString(offset + 132, $edi_sub_char2, value);
+		setConstString(offset + 129, $edi_sub_char2, value);
 	}
 
 
@@ -4661,7 +3942,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String edi_sub_char3() {
-		return getConstString(offset + 133, $edi_sub_char3);
+		return getConstString(offset + 130, $edi_sub_char3);
 	}
 
 	/**
@@ -4669,7 +3950,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void edi_sub_char3(String value) {
-		setConstString(offset + 133, $edi_sub_char3, value);
+		setConstString(offset + 130, $edi_sub_char3, value);
 	}
 
 
@@ -4678,7 +3959,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String edi_sub_char4() {
-		return getConstString(offset + 134, $edi_sub_char4);
+		return getConstString(offset + 131, $edi_sub_char4);
 	}
 
 	/**
@@ -4686,7 +3967,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void edi_sub_char4(String value) {
-		setConstString(offset + 134, $edi_sub_char4, value);
+		setConstString(offset + 131, $edi_sub_char4, value);
 	}
 
 
@@ -4695,7 +3976,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String edi_sub_char5() {
-		return getConstString(offset + 135, $edi_sub_char5);
+		return getConstString(offset + 132, $edi_sub_char5);
 	}
 
 	/**
@@ -4703,7 +3984,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void edi_sub_char5(String value) {
-		setConstString(offset + 135, $edi_sub_char5, value);
+		setConstString(offset + 132, $edi_sub_char5, value);
 	}
 
 
@@ -4712,7 +3993,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber edi_sub_num1() {
-		return getConstNumber(offset + 136, $edi_sub_num1);
+		return getConstNumber(offset + 133, $edi_sub_num1);
 	}
 
 	/**
@@ -4720,7 +4001,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void edi_sub_num1(MCNumber value) {
-		setConstNumber(offset + 136, $edi_sub_num1, value);
+		setConstNumber(offset + 133, $edi_sub_num1, value);
 	}
 
 	/**
@@ -4728,7 +4009,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void edi_sub_num1(int value) {
-		setConstNumber(offset + 136, $edi_sub_num1, value);
+		setConstNumber(offset + 133, $edi_sub_num1, value);
 	}
 
 	/**
@@ -4736,7 +4017,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void edi_sub_num1(long value) {
-		setConstNumber(offset + 136, $edi_sub_num1, value);
+		setConstNumber(offset + 133, $edi_sub_num1, value);
 	}
 
 	/**
@@ -4744,7 +4025,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void edi_sub_num1(float value) {
-		setConstNumber(offset + 136, $edi_sub_num1, value);
+		setConstNumber(offset + 133, $edi_sub_num1, value);
 	}
 
 	/**
@@ -4752,7 +4033,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void edi_sub_num1(double value) {
-		setConstNumber(offset + 136, $edi_sub_num1, value);
+		setConstNumber(offset + 133, $edi_sub_num1, value);
 	}
 
 
@@ -4761,7 +4042,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCDate edi_sub_dt1() {
-		return getConstDate(offset + 137, $edi_sub_dt1);
+		return getConstDate(offset + 134, $edi_sub_dt1);
 	}
 
 	/**
@@ -4769,7 +4050,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void edi_sub_dt1(MCDate value) {
-		setConstDate(offset + 137, $edi_sub_dt1, value);
+		setConstDate(offset + 134, $edi_sub_dt1, value);
 	}
 
 
@@ -4778,7 +4059,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String can_rsn_cd() {
-		return getConstString(offset + 138, $can_rsn_cd);
+		return getConstString(offset + 135, $can_rsn_cd);
 	}
 
 	/**
@@ -4786,7 +4067,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void can_rsn_cd(String value) {
-		setConstString(offset + 138, $can_rsn_cd, value);
+		setConstString(offset + 135, $can_rsn_cd, value);
 	}
 
 
@@ -4795,7 +4076,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String can_rsn_nm() {
-		return getConstString(offset + 139, $can_rsn_nm);
+		return getConstString(offset + 136, $can_rsn_nm);
 	}
 
 	/**
@@ -4803,7 +4084,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void can_rsn_nm(String value) {
-		setConstString(offset + 139, $can_rsn_nm, value);
+		setConstString(offset + 136, $can_rsn_nm, value);
 	}
 
 
@@ -4812,7 +4093,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String can_rmrks() {
-		return getConstString(offset + 140, $can_rmrks);
+		return getConstString(offset + 137, $can_rmrks);
 	}
 
 	/**
@@ -4820,7 +4101,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void can_rmrks(String value) {
-		setConstString(offset + 140, $can_rmrks, value);
+		setConstString(offset + 137, $can_rmrks, value);
 	}
 
 
@@ -4829,7 +4110,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean old_aprv_flg() {
-		return getConstBoolean(offset + 141, $old_aprv_flg);
+		return getConstBoolean(offset + 138, $old_aprv_flg);
 	}
 
 	/**
@@ -4837,7 +4118,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void old_aprv_flg(boolean value) {
-		setConstBoolean(offset + 141, $old_aprv_flg, value);
+		setConstBoolean(offset + 138, $old_aprv_flg, value);
 	}
 
 
@@ -4846,7 +4127,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String old_aprv_no() {
-		return getConstString(offset + 142, $old_aprv_no);
+		return getConstString(offset + 139, $old_aprv_no);
 	}
 
 	/**
@@ -4854,7 +4135,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void old_aprv_no(String value) {
-		setConstString(offset + 142, $old_aprv_no, value);
+		setConstString(offset + 139, $old_aprv_no, value);
 	}
 
 
@@ -4863,7 +4144,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String old_aprv_sts_typ() {
-		return getConstString(offset + 143, $old_aprv_sts_typ);
+		return getConstString(offset + 140, $old_aprv_sts_typ);
 	}
 
 	/**
@@ -4871,7 +4152,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void old_aprv_sts_typ(String value) {
-		setConstString(offset + 143, $old_aprv_sts_typ, value);
+		setConstString(offset + 140, $old_aprv_sts_typ, value);
 	}
 
 
@@ -4880,7 +4161,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean old_can_upd_flg() {
-		return getConstBoolean(offset + 144, $old_can_upd_flg);
+		return getConstBoolean(offset + 141, $old_can_upd_flg);
 	}
 
 	/**
@@ -4888,7 +4169,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void old_can_upd_flg(boolean value) {
-		setConstBoolean(offset + 144, $old_can_upd_flg, value);
+		setConstBoolean(offset + 141, $old_can_upd_flg, value);
 	}
 
 
@@ -4897,7 +4178,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public boolean old_can_del_flg() {
-		return getConstBoolean(offset + 145, $old_can_del_flg);
+		return getConstBoolean(offset + 142, $old_can_del_flg);
 	}
 
 	/**
@@ -4905,7 +4186,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void old_can_del_flg(boolean value) {
-		setConstBoolean(offset + 145, $old_can_del_flg, value);
+		setConstBoolean(offset + 142, $old_can_del_flg, value);
 	}
 
 
@@ -4914,7 +4195,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String ins_usr_id() {
-		return getConstString(offset + 146, $ins_usr_id);
+		return getConstString(offset + 143, $ins_usr_id);
 	}
 
 	/**
@@ -4922,7 +4203,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ins_usr_id(String value) {
-		setConstString(offset + 146, $ins_usr_id, value);
+		setConstString(offset + 143, $ins_usr_id, value);
 	}
 
 
@@ -4931,7 +4212,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String ins_usr_nm() {
-		return getConstString(offset + 147, $ins_usr_nm);
+		return getConstString(offset + 144, $ins_usr_nm);
 	}
 
 	/**
@@ -4939,7 +4220,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ins_usr_nm(String value) {
-		setConstString(offset + 147, $ins_usr_nm, value);
+		setConstString(offset + 144, $ins_usr_nm, value);
 	}
 
 
@@ -4948,7 +4229,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String ins_func_id() {
-		return getConstString(offset + 148, $ins_func_id);
+		return getConstString(offset + 145, $ins_func_id);
 	}
 
 	/**
@@ -4956,7 +4237,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ins_func_id(String value) {
-		setConstString(offset + 148, $ins_func_id, value);
+		setConstString(offset + 145, $ins_func_id, value);
 	}
 
 
@@ -4965,7 +4246,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String ins_func_nm() {
-		return getConstString(offset + 149, $ins_func_nm);
+		return getConstString(offset + 146, $ins_func_nm);
 	}
 
 	/**
@@ -4973,7 +4254,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ins_func_nm(String value) {
-		setConstString(offset + 149, $ins_func_nm, value);
+		setConstString(offset + 146, $ins_func_nm, value);
 	}
 
 
@@ -4982,7 +4263,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String upd_usr_id() {
-		return getConstString(offset + 150, $upd_usr_id);
+		return getConstString(offset + 147, $upd_usr_id);
 	}
 
 	/**
@@ -4990,7 +4271,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void upd_usr_id(String value) {
-		setConstString(offset + 150, $upd_usr_id, value);
+		setConstString(offset + 147, $upd_usr_id, value);
 	}
 
 
@@ -4999,7 +4280,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String upd_usr_nm() {
-		return getConstString(offset + 151, $upd_usr_nm);
+		return getConstString(offset + 148, $upd_usr_nm);
 	}
 
 	/**
@@ -5007,7 +4288,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void upd_usr_nm(String value) {
-		setConstString(offset + 151, $upd_usr_nm, value);
+		setConstString(offset + 148, $upd_usr_nm, value);
 	}
 
 
@@ -5016,7 +4297,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String upd_func_id() {
-		return getConstString(offset + 152, $upd_func_id);
+		return getConstString(offset + 149, $upd_func_id);
 	}
 
 	/**
@@ -5024,7 +4305,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void upd_func_id(String value) {
-		setConstString(offset + 152, $upd_func_id, value);
+		setConstString(offset + 149, $upd_func_id, value);
 	}
 
 
@@ -5033,7 +4314,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String upd_func_nm() {
-		return getConstString(offset + 153, $upd_func_nm);
+		return getConstString(offset + 150, $upd_func_nm);
 	}
 
 	/**
@@ -5041,7 +4322,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void upd_func_nm(String value) {
-		setConstString(offset + 153, $upd_func_nm, value);
+		setConstString(offset + 150, $upd_func_nm, value);
 	}
 
 
@@ -5050,7 +4331,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCTimestamp ins_ts() {
-		return getConstTimestamp(offset + 154, $ins_ts);
+		return getConstTimestamp(offset + 151, $ins_ts);
 	}
 
 	/**
@@ -5058,7 +4339,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void ins_ts(MCTimestamp value) {
-		setConstTimestamp(offset + 154, $ins_ts, value);
+		setConstTimestamp(offset + 151, $ins_ts, value);
 	}
 
 
@@ -5067,7 +4348,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCTimestamp upd_ts() {
-		return getConstTimestamp(offset + 155, $upd_ts);
+		return getConstTimestamp(offset + 152, $upd_ts);
 	}
 
 	/**
@@ -5075,7 +4356,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void upd_ts(MCTimestamp value) {
-		setConstTimestamp(offset + 155, $upd_ts, value);
+		setConstTimestamp(offset + 152, $upd_ts, value);
 	}
 
 
@@ -5084,7 +4365,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String upd_srv_req_no() {
-		return getConstString(offset + 156, $upd_srv_req_no);
+		return getConstString(offset + 153, $upd_srv_req_no);
 	}
 
 	/**
@@ -5092,7 +4373,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void upd_srv_req_no(String value) {
-		setConstString(offset + 156, $upd_srv_req_no, value);
+		setConstString(offset + 153, $upd_srv_req_no, value);
 	}
 
 
@@ -5101,7 +4382,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber slo_upd_cntr() {
-		return getConstNumber(offset + 157, $slo_upd_cntr);
+		return getConstNumber(offset + 154, $slo_upd_cntr);
 	}
 
 	/**
@@ -5109,7 +4390,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void slo_upd_cntr(MCNumber value) {
-		setConstNumber(offset + 157, $slo_upd_cntr, value);
+		setConstNumber(offset + 154, $slo_upd_cntr, value);
 	}
 
 	/**
@@ -5117,7 +4398,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void slo_upd_cntr(int value) {
-		setConstNumber(offset + 157, $slo_upd_cntr, value);
+		setConstNumber(offset + 154, $slo_upd_cntr, value);
 	}
 
 	/**
@@ -5125,7 +4406,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void slo_upd_cntr(long value) {
-		setConstNumber(offset + 157, $slo_upd_cntr, value);
+		setConstNumber(offset + 154, $slo_upd_cntr, value);
 	}
 
 	/**
@@ -5133,7 +4414,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void slo_upd_cntr(float value) {
-		setConstNumber(offset + 157, $slo_upd_cntr, value);
+		setConstNumber(offset + 154, $slo_upd_cntr, value);
 	}
 
 	/**
@@ -5141,7 +4422,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void slo_upd_cntr(double value) {
-		setConstNumber(offset + 157, $slo_upd_cntr, value);
+		setConstNumber(offset + 154, $slo_upd_cntr, value);
 	}
 
 
@@ -5150,7 +4431,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public MCNumber qtn_upd_cntr() {
-		return getConstNumber(offset + 158, $qtn_upd_cntr);
+		return getConstNumber(offset + 155, $qtn_upd_cntr);
 	}
 
 	/**
@@ -5158,7 +4439,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void qtn_upd_cntr(MCNumber value) {
-		setConstNumber(offset + 158, $qtn_upd_cntr, value);
+		setConstNumber(offset + 155, $qtn_upd_cntr, value);
 	}
 
 	/**
@@ -5166,7 +4447,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void qtn_upd_cntr(int value) {
-		setConstNumber(offset + 158, $qtn_upd_cntr, value);
+		setConstNumber(offset + 155, $qtn_upd_cntr, value);
 	}
 
 	/**
@@ -5174,7 +4455,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void qtn_upd_cntr(long value) {
-		setConstNumber(offset + 158, $qtn_upd_cntr, value);
+		setConstNumber(offset + 155, $qtn_upd_cntr, value);
 	}
 
 	/**
@@ -5182,7 +4463,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void qtn_upd_cntr(float value) {
-		setConstNumber(offset + 158, $qtn_upd_cntr, value);
+		setConstNumber(offset + 155, $qtn_upd_cntr, value);
 	}
 
 	/**
@@ -5190,25 +4471,25 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void qtn_upd_cntr(double value) {
-		setConstNumber(offset + 158, $qtn_upd_cntr, value);
+		setConstNumber(offset + 155, $qtn_upd_cntr, value);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0110.YmdHmR ship_rqst_p(){
-		return (mcframe.clientMAUB.MAUBP0110.YmdHmR) getConstInnerRow(offset + 159, $ship_rqst_p);
+		return (mcframe.clientMAUB.MAUBP0110.YmdHmR) getConstInnerRow(offset + 156, $ship_rqst_p);
 	}
 	
 	public void ship_rqst_p(mcframe.clientMAUB.MAUBP0110.YmdHmR row){
-		setConstInnerRow(offset + 159, $ship_rqst_p, row);
+		setConstInnerRow(offset + 156, $ship_rqst_p, row);
 	}
 
 
 	public mcframe.clientMAUB.MAUBP0110.YmdHmR dlv_rqst_p(){
-		return (mcframe.clientMAUB.MAUBP0110.YmdHmR) getConstInnerRow(offset + 160, $dlv_rqst_p);
+		return (mcframe.clientMAUB.MAUBP0110.YmdHmR) getConstInnerRow(offset + 157, $dlv_rqst_p);
 	}
 	
 	public void dlv_rqst_p(mcframe.clientMAUB.MAUBP0110.YmdHmR row){
-		setConstInnerRow(offset + 160, $dlv_rqst_p, row);
+		setConstInnerRow(offset + 157, $dlv_rqst_p, row);
 	}
 
 
@@ -5217,7 +4498,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String dlv_day_week_typ() {
-		return getConstString(offset + 161, $dlv_day_week_typ);
+		return getConstString(offset + 158, $dlv_day_week_typ);
 	}
 
 	/**
@@ -5225,7 +4506,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void dlv_day_week_typ(String value) {
-		setConstString(offset + 161, $dlv_day_week_typ, value);
+		setConstString(offset + 158, $dlv_day_week_typ, value);
 	}
 
 
@@ -5234,7 +4515,7 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public String dlv_day_week_typ_nm() {
-		return getConstString(offset + 162, $dlv_day_week_typ_nm);
+		return getConstString(offset + 159, $dlv_day_week_typ_nm);
 	}
 
 	/**
@@ -5242,1725 +4523,11 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 *
 	 */
 	public void dlv_day_week_typ_nm(String value) {
-		setConstString(offset + 162, $dlv_day_week_typ_nm, value);
-	}
-
-
-	/**
-	 * Free reason 無償理由ＣＤ.<p>
-	 *
-	 */
-	public String frc_rsn_cd() {
-		return getConstString(offset + 163, $frc_rsn_cd);
-	}
-
-	/**
-	 * Free reason 無償理由ＣＤ.<p>
-	 *
-	 */
-	public void frc_rsn_cd(String value) {
-		setConstString(offset + 163, $frc_rsn_cd, value);
-	}
-
-
-	/**
-	 * Free reason name 無償理由.<p>
-	 *
-	 */
-	public String frc_rsn_cd_nm() {
-		return getConstString(offset + 164, $frc_rsn_cd_nm);
-	}
-
-	/**
-	 * Free reason name 無償理由.<p>
-	 *
-	 */
-	public void frc_rsn_cd_nm(String value) {
-		setConstString(offset + 164, $frc_rsn_cd_nm, value);
-	}
-
-
-	/**
-	 * Sales condition cd. 売上条件区分ＣＤ.<p>
-	 *
-	 */
-	public String sls_cond_typ() {
-		return getConstString(offset + 165, $sls_cond_typ);
-	}
-
-	/**
-	 * Sales condition cd. 売上条件区分ＣＤ.<p>
-	 *
-	 */
-	public void sls_cond_typ(String value) {
-		setConstString(offset + 165, $sls_cond_typ, value);
-	}
-
-
-	/**
-	 * Sales condition name 売上条件区分名.<p>
-	 *
-	 */
-	public String sales_cond_nm() {
-		return getConstString(offset + 166, $sales_cond_nm);
-	}
-
-	/**
-	 * Sales condition name 売上条件区分名.<p>
-	 *
-	 */
-	public void sales_cond_nm(String value) {
-		setConstString(offset + 166, $sales_cond_nm, value);
-	}
-
-
-	/**
-	 * Sales date 売上日.<p>
-	 *
-	 */
-	public MCDate sls_dt() {
-		return getConstDate(offset + 167, $sls_dt);
-	}
-
-	/**
-	 * Sales date 売上日.<p>
-	 *
-	 */
-	public void sls_dt(MCDate value) {
-		setConstDate(offset + 167, $sls_dt, value);
-	}
-
-
-	/**
-	 *  出荷帳票得意先名印字しない.<p>
-	 *
-	 */
-	public boolean ship_prnt_no_cst_nm_flg() {
-		return getConstBoolean(offset + 168, $ship_prnt_no_cst_nm_flg);
-	}
-
-	/**
-	 *  出荷帳票得意先名印字しない.<p>
-	 *
-	 */
-	public void ship_prnt_no_cst_nm_flg(boolean value) {
-		setConstBoolean(offset + 168, $ship_prnt_no_cst_nm_flg, value);
-	}
-
-
-	/**
-	 *  元案件ＮＯ.<p>
-	 *
-	 */
-	public String src_wrk_no() {
-		return getConstString(offset + 169, $src_wrk_no);
-	}
-
-	/**
-	 *  元案件ＮＯ.<p>
-	 *
-	 */
-	public void src_wrk_no(String value) {
-		setConstString(offset + 169, $src_wrk_no, value);
-	}
-
-
-	/**
-	 *  ＺＯＨＯ販売予定ＮＯ.<p>
-	 *
-	 */
-	public String zoho_sls_schd_no() {
-		return getConstString(offset + 170, $zoho_sls_schd_no);
-	}
-
-	/**
-	 *  ＺＯＨＯ販売予定ＮＯ.<p>
-	 *
-	 */
-	public void zoho_sls_schd_no(String value) {
-		setConstString(offset + 170, $zoho_sls_schd_no, value);
-	}
-
-
-	/**
-	 *  受注最終出荷売上.<p>
-	 *
-	 */
-	public boolean slo_last_sls_flg() {
-		return getConstBoolean(offset + 171, $slo_last_sls_flg);
-	}
-
-	/**
-	 *  受注最終出荷売上.<p>
-	 *
-	 */
-	public void slo_last_sls_flg(boolean value) {
-		setConstBoolean(offset + 171, $slo_last_sls_flg, value);
-	}
-
-
-	public mcframe.clientMAUB.MAUBP0030.ItmR par_itm_p(){
-		return (mcframe.clientMAUB.MAUBP0030.ItmR) getConstInnerRow(offset + 172, $par_itm_p);
-	}
-	
-	public void par_itm_p(mcframe.clientMAUB.MAUBP0030.ItmR row){
-		setConstInnerRow(offset + 172, $par_itm_p, row);
-	}
-
-
-	/**
-	 *  コメント１.<p>
-	 *
-	 */
-	public String mst_memo1() {
-		return getConstString(offset + 173, $mst_memo1);
-	}
-
-	/**
-	 *  コメント１.<p>
-	 *
-	 */
-	public void mst_memo1(String value) {
-		setConstString(offset + 173, $mst_memo1, value);
-	}
-
-
-	/**
-	 *  コメント２.<p>
-	 *
-	 */
-	public String mst_memo2() {
-		return getConstString(offset + 174, $mst_memo2);
-	}
-
-	/**
-	 *  コメント２.<p>
-	 *
-	 */
-	public void mst_memo2(String value) {
-		setConstString(offset + 174, $mst_memo2, value);
-	}
-
-
-	/**
-	 *  コメント３.<p>
-	 *
-	 */
-	public String mst_memo3() {
-		return getConstString(offset + 175, $mst_memo3);
-	}
-
-	/**
-	 *  コメント３.<p>
-	 *
-	 */
-	public void mst_memo3(String value) {
-		setConstString(offset + 175, $mst_memo3, value);
-	}
-
-
-	/**
-	 *  コメント４.<p>
-	 *
-	 */
-	public String mst_memo4() {
-		return getConstString(offset + 176, $mst_memo4);
-	}
-
-	/**
-	 *  コメント４.<p>
-	 *
-	 */
-	public void mst_memo4(String value) {
-		setConstString(offset + 176, $mst_memo4, value);
-	}
-
-
-	/**
-	 *  コメント５.<p>
-	 *
-	 */
-	public String mst_memo5() {
-		return getConstString(offset + 177, $mst_memo5);
-	}
-
-	/**
-	 *  コメント５.<p>
-	 *
-	 */
-	public void mst_memo5(String value) {
-		setConstString(offset + 177, $mst_memo5, value);
-	}
-
-
-	/**
-	 *  数量（ヘッダ）.<p>
-	 *
-	 */
-	public MCNumber hdr_qty() {
-		return getConstNumber(offset + 178, $hdr_qty);
-	}
-
-	/**
-	 *  数量（ヘッダ）.<p>
-	 *
-	 */
-	public void hdr_qty(MCNumber value) {
-		setConstNumber(offset + 178, $hdr_qty, value);
-	}
-
-	/**
-	 *  数量（ヘッダ）.<p>
-	 *
-	 */
-	public void hdr_qty(int value) {
-		setConstNumber(offset + 178, $hdr_qty, value);
-	}
-
-	/**
-	 *  数量（ヘッダ）.<p>
-	 *
-	 */
-	public void hdr_qty(long value) {
-		setConstNumber(offset + 178, $hdr_qty, value);
-	}
-
-	/**
-	 *  数量（ヘッダ）.<p>
-	 *
-	 */
-	public void hdr_qty(float value) {
-		setConstNumber(offset + 178, $hdr_qty, value);
-	}
-
-	/**
-	 *  数量（ヘッダ）.<p>
-	 *
-	 */
-	public void hdr_qty(double value) {
-		setConstNumber(offset + 178, $hdr_qty, value);
-	}
-
-
-	/**
-	 *  測線数.<p>
-	 *
-	 */
-	public String surv_line_qty() {
-		return getConstString(offset + 179, $surv_line_qty);
-	}
-
-	/**
-	 *  測線数.<p>
-	 *
-	 */
-	public void surv_line_qty(String value) {
-		setConstString(offset + 179, $surv_line_qty, value);
-	}
-
-
-	/**
-	 *  口径.<p>
-	 *
-	 */
-	public String diameter() {
-		return getConstString(offset + 180, $diameter);
-	}
-
-	/**
-	 *  口径.<p>
-	 *
-	 */
-	public void diameter(String value) {
-		setConstString(offset + 180, $diameter, value);
-	}
-
-
-	/**
-	 *  照合キー.<p>
-	 *
-	 */
-	public String match_key() {
-		return getConstString(offset + 181, $match_key);
-	}
-
-	/**
-	 *  照合キー.<p>
-	 *
-	 */
-	public void match_key(String value) {
-		setConstString(offset + 181, $match_key, value);
-	}
-
-
-	/**
-	 *  更新日.<p>
-	 *
-	 */
-	public MCDate aprv_dt() {
-		return getConstDate(offset + 182, $aprv_dt);
-	}
-
-	/**
-	 *  更新日.<p>
-	 *
-	 */
-	public void aprv_dt(MCDate value) {
-		setConstDate(offset + 182, $aprv_dt, value);
-	}
-
-
-	/**
-	 *  受付番号.<p>
-	 *
-	 */
-	public String rcpt_no() {
-		return getConstString(offset + 183, $rcpt_no);
-	}
-
-	/**
-	 *  受付番号.<p>
-	 *
-	 */
-	public void rcpt_no(String value) {
-		setConstString(offset + 183, $rcpt_no, value);
-	}
-
-
-	/**
-	 *  申請書番号.<p>
-	 *
-	 */
-	public String appl_doc_no() {
-		return getConstString(offset + 184, $appl_doc_no);
-	}
-
-	/**
-	 *  申請書番号.<p>
-	 *
-	 */
-	public void appl_doc_no(String value) {
-		setConstString(offset + 184, $appl_doc_no, value);
-	}
-
-
-	/**
-	 *  納入図番号.<p>
-	 *
-	 */
-	public String dlv_draw_no() {
-		return getConstString(offset + 185, $dlv_draw_no);
-	}
-
-	/**
-	 *  納入図番号.<p>
-	 *
-	 */
-	public void dlv_draw_no(String value) {
-		setConstString(offset + 185, $dlv_draw_no, value);
-	}
-
-
-	/**
-	 *  注番区分.<p>
-	 *
-	 */
-	public String slo_num_typ() {
-		return getConstString(offset + 186, $slo_num_typ);
-	}
-
-	/**
-	 *  注番区分.<p>
-	 *
-	 */
-	public void slo_num_typ(String value) {
-		setConstString(offset + 186, $slo_num_typ, value);
-	}
-
-
-	/**
-	 *  注番区分名.<p>
-	 *
-	 */
-	public String slo_num_typ_nm() {
-		return getConstString(offset + 187, $slo_num_typ_nm);
-	}
-
-	/**
-	 *  注番区分名.<p>
-	 *
-	 */
-	public void slo_num_typ_nm(String value) {
-		setConstString(offset + 187, $slo_num_typ_nm, value);
-	}
-
-
-	/**
-	 *  注文番号.<p>
-	 *
-	 */
-	public String slo_num() {
-		return getConstString(offset + 188, $slo_num);
-	}
-
-	/**
-	 *  注文番号.<p>
-	 *
-	 */
-	public void slo_num(String value) {
-		setConstString(offset + 188, $slo_num, value);
-	}
-
-
-	/**
-	 *  塗色.<p>
-	 *
-	 */
-	public String paint_clr() {
-		return getConstString(offset + 189, $paint_clr);
-	}
-
-	/**
-	 *  塗色.<p>
-	 *
-	 */
-	public void paint_clr(String value) {
-		setConstString(offset + 189, $paint_clr, value);
-	}
-
-
-	/**
-	 *  出荷特別指示区分.<p>
-	 *
-	 */
-	public String ship_sp_instr_typ() {
-		return getConstString(offset + 190, $ship_sp_instr_typ);
-	}
-
-	/**
-	 *  出荷特別指示区分.<p>
-	 *
-	 */
-	public void ship_sp_instr_typ(String value) {
-		setConstString(offset + 190, $ship_sp_instr_typ, value);
-	}
-
-
-	/**
-	 *  出荷特別指示区分名.<p>
-	 *
-	 */
-	public String ship_sp_instr_typ_nm() {
-		return getConstString(offset + 191, $ship_sp_instr_typ_nm);
-	}
-
-	/**
-	 *  出荷特別指示区分名.<p>
-	 *
-	 */
-	public void ship_sp_instr_typ_nm(String value) {
-		setConstString(offset + 191, $ship_sp_instr_typ_nm, value);
-	}
-
-
-	/**
-	 *  指定納品書区分.<p>
-	 *
-	 */
-	public String spec_dlv_note_typ() {
-		return getConstString(offset + 192, $spec_dlv_note_typ);
-	}
-
-	/**
-	 *  指定納品書区分.<p>
-	 *
-	 */
-	public void spec_dlv_note_typ(String value) {
-		setConstString(offset + 192, $spec_dlv_note_typ, value);
-	}
-
-
-	/**
-	 *  指定納品書区分名.<p>
-	 *
-	 */
-	public String spec_dlv_note_typ_nm() {
-		return getConstString(offset + 193, $spec_dlv_note_typ_nm);
-	}
-
-	/**
-	 *  指定納品書区分名.<p>
-	 *
-	 */
-	public void spec_dlv_note_typ_nm(String value) {
-		setConstString(offset + 193, $spec_dlv_note_typ_nm, value);
-	}
-
-
-	/**
-	 *  注文書納期.<p>
-	 *
-	 */
-	public MCDate ord_dlv_dt() {
-		return getConstDate(offset + 194, $ord_dlv_dt);
-	}
-
-	/**
-	 *  注文書納期.<p>
-	 *
-	 */
-	public void ord_dlv_dt(MCDate value) {
-		setConstDate(offset + 194, $ord_dlv_dt, value);
-	}
-
-
-	/**
-	 *  市場ＣＤ.<p>
-	 *
-	 */
-	public String mrkt_cd() {
-		return getConstString(offset + 195, $mrkt_cd);
-	}
-
-	/**
-	 *  市場ＣＤ.<p>
-	 *
-	 */
-	public void mrkt_cd(String value) {
-		setConstString(offset + 195, $mrkt_cd, value);
-	}
-
-
-	/**
-	 *  市場名.<p>
-	 *
-	 */
-	public String mrkt_nm() {
-		return getConstString(offset + 196, $mrkt_nm);
-	}
-
-	/**
-	 *  市場名.<p>
-	 *
-	 */
-	public void mrkt_nm(String value) {
-		setConstString(offset + 196, $mrkt_nm, value);
-	}
-
-
-	/**
-	 *  国別符号ＣＤ.<p>
-	 *
-	 */
-	public String cntry_sign() {
-		return getConstString(offset + 197, $cntry_sign);
-	}
-
-	/**
-	 *  国別符号ＣＤ.<p>
-	 *
-	 */
-	public void cntry_sign(String value) {
-		setConstString(offset + 197, $cntry_sign, value);
-	}
-
-
-	/**
-	 *  国別符号名.<p>
-	 *
-	 */
-	public String cntry_sign_nm() {
-		return getConstString(offset + 198, $cntry_sign_nm);
-	}
-
-	/**
-	 *  国別符号名.<p>
-	 *
-	 */
-	public void cntry_sign_nm(String value) {
-		setConstString(offset + 198, $cntry_sign_nm, value);
-	}
-
-
-	/**
-	 *  船籍CD.<p>
-	 *
-	 */
-	public String ves_natl() {
-		return getConstString(offset + 199, $ves_natl);
-	}
-
-	/**
-	 *  船籍CD.<p>
-	 *
-	 */
-	public void ves_natl(String value) {
-		setConstString(offset + 199, $ves_natl, value);
-	}
-
-
-	/**
-	 *  船籍名.<p>
-	 *
-	 */
-	public String ves_natl_nm() {
-		return getConstString(offset + 200, $ves_natl_nm);
-	}
-
-	/**
-	 *  船籍名.<p>
-	 *
-	 */
-	public void ves_natl_nm(String value) {
-		setConstString(offset + 200, $ves_natl_nm, value);
-	}
-
-
-	/**
-	 *  造船所CD.<p>
-	 *
-	 */
-	public String shipyard_cd() {
-		return getConstString(offset + 201, $shipyard_cd);
-	}
-
-	/**
-	 *  造船所CD.<p>
-	 *
-	 */
-	public void shipyard_cd(String value) {
-		setConstString(offset + 201, $shipyard_cd, value);
-	}
-
-
-	/**
-	 *  造船所名.<p>
-	 *
-	 */
-	public String shipyard_nm() {
-		return getConstString(offset + 202, $shipyard_nm);
-	}
-
-	/**
-	 *  造船所名.<p>
-	 *
-	 */
-	public void shipyard_nm(String value) {
-		setConstString(offset + 202, $shipyard_nm, value);
-	}
-
-
-	/**
-	 *  船番.<p>
-	 *
-	 */
-	public String ves_no() {
-		return getConstString(offset + 203, $ves_no);
-	}
-
-	/**
-	 *  船番.<p>
-	 *
-	 */
-	public void ves_no(String value) {
-		setConstString(offset + 203, $ves_no, value);
-	}
-
-
-	/**
-	 *  船名.<p>
-	 *
-	 */
-	public String ves_nm() {
-		return getConstString(offset + 204, $ves_nm);
-	}
-
-	/**
-	 *  船名.<p>
-	 *
-	 */
-	public void ves_nm(String value) {
-		setConstString(offset + 204, $ves_nm, value);
-	}
-
-
-	/**
-	 *  屯数.<p>
-	 *
-	 */
-	public String tonnage() {
-		return getConstString(offset + 205, $tonnage);
-	}
-
-	/**
-	 *  屯数.<p>
-	 *
-	 */
-	public void tonnage(String value) {
-		setConstString(offset + 205, $tonnage, value);
-	}
-
-
-	/**
-	 *  船種.<p>
-	 *
-	 */
-	public String ves_typ() {
-		return getConstString(offset + 206, $ves_typ);
-	}
-
-	/**
-	 *  船種.<p>
-	 *
-	 */
-	public void ves_typ(String value) {
-		setConstString(offset + 206, $ves_typ, value);
-	}
-
-
-	/**
-	 *  検査規格.<p>
-	 *
-	 */
-	public String insp_std() {
-		return getConstString(offset + 207, $insp_std);
-	}
-
-	/**
-	 *  検査規格.<p>
-	 *
-	 */
-	public void insp_std(String value) {
-		setConstString(offset + 207, $insp_std, value);
-	}
-
-
-	/**
-	 *  ロイヤリティ対象金額.<p>
-	 *
-	 */
-	public MCNumber royalty_trg_amt() {
-		return getConstNumber(offset + 208, $royalty_trg_amt);
-	}
-
-	/**
-	 *  ロイヤリティ対象金額.<p>
-	 *
-	 */
-	public void royalty_trg_amt(MCNumber value) {
-		setConstNumber(offset + 208, $royalty_trg_amt, value);
-	}
-
-	/**
-	 *  ロイヤリティ対象金額.<p>
-	 *
-	 */
-	public void royalty_trg_amt(int value) {
-		setConstNumber(offset + 208, $royalty_trg_amt, value);
-	}
-
-	/**
-	 *  ロイヤリティ対象金額.<p>
-	 *
-	 */
-	public void royalty_trg_amt(long value) {
-		setConstNumber(offset + 208, $royalty_trg_amt, value);
-	}
-
-	/**
-	 *  ロイヤリティ対象金額.<p>
-	 *
-	 */
-	public void royalty_trg_amt(float value) {
-		setConstNumber(offset + 208, $royalty_trg_amt, value);
-	}
-
-	/**
-	 *  ロイヤリティ対象金額.<p>
-	 *
-	 */
-	public void royalty_trg_amt(double value) {
-		setConstNumber(offset + 208, $royalty_trg_amt, value);
-	}
-
-
-	/**
-	 *  ロイヤリティ支払先.<p>
-	 *
-	 */
-	public String royalty_psppl() {
-		return getConstString(offset + 209, $royalty_psppl);
-	}
-
-	/**
-	 *  ロイヤリティ支払先.<p>
-	 *
-	 */
-	public void royalty_psppl(String value) {
-		setConstString(offset + 209, $royalty_psppl, value);
-	}
-
-
-	/**
-	 *  設置場所1.<p>
-	 *
-	 */
-	public String ins_loc_1() {
-		return getConstString(offset + 210, $ins_loc_1);
-	}
-
-	/**
-	 *  設置場所1.<p>
-	 *
-	 */
-	public void ins_loc_1(String value) {
-		setConstString(offset + 210, $ins_loc_1, value);
-	}
-
-
-	/**
-	 *  設置場所2.<p>
-	 *
-	 */
-	public String ins_loc_2() {
-		return getConstString(offset + 211, $ins_loc_2);
-	}
-
-	/**
-	 *  設置場所2.<p>
-	 *
-	 */
-	public void ins_loc_2(String value) {
-		setConstString(offset + 211, $ins_loc_2, value);
-	}
-
-
-	/**
-	 *  SFI番号.<p>
-	 *
-	 */
-	public String sfi_no() {
-		return getConstString(offset + 212, $sfi_no);
-	}
-
-	/**
-	 *  SFI番号.<p>
-	 *
-	 */
-	public void sfi_no(String value) {
-		setConstString(offset + 212, $sfi_no, value);
-	}
-
-
-	/**
-	 *  装備後売上日.<p>
-	 *
-	 */
-	public MCDate ps_sal_aft_dt() {
-		return getConstDate(offset + 213, $ps_sal_aft_dt);
-	}
-
-	/**
-	 *  装備後売上日.<p>
-	 *
-	 */
-	public void ps_sal_aft_dt(MCDate value) {
-		setConstDate(offset + 213, $ps_sal_aft_dt, value);
-	}
-
-
-	/**
-	 *  立会検査有無区分.<p>
-	 *
-	 */
-	public String wit_insp_typ() {
-		return getConstString(offset + 214, $wit_insp_typ);
-	}
-
-	/**
-	 *  立会検査有無区分.<p>
-	 *
-	 */
-	public void wit_insp_typ(String value) {
-		setConstString(offset + 214, $wit_insp_typ, value);
-	}
-
-
-	/**
-	 *  立会検査有無区分名.<p>
-	 *
-	 */
-	public String wit_insp_typ_nm() {
-		return getConstString(offset + 215, $wit_insp_typ_nm);
-	}
-
-	/**
-	 *  立会検査有無区分名.<p>
-	 *
-	 */
-	public void wit_insp_typ_nm(String value) {
-		setConstString(offset + 215, $wit_insp_typ_nm, value);
-	}
-
-
-	/**
-	 *  装備要否区分.<p>
-	 *
-	 */
-	public String equip_typ() {
-		return getConstString(offset + 216, $equip_typ);
-	}
-
-	/**
-	 *  装備要否区分.<p>
-	 *
-	 */
-	public void equip_typ(String value) {
-		setConstString(offset + 216, $equip_typ, value);
-	}
-
-
-	/**
-	 *  装備要否区分名.<p>
-	 *
-	 */
-	public String equip_typ_nm() {
-		return getConstString(offset + 217, $equip_typ_nm);
-	}
-
-	/**
-	 *  装備要否区分名.<p>
-	 *
-	 */
-	public void equip_typ_nm(String value) {
-		setConstString(offset + 217, $equip_typ_nm, value);
-	}
-
-
-	/**
-	 *  仕様書区分.<p>
-	 *
-	 */
-	public String spec_doc_typ() {
-		return getConstString(offset + 218, $spec_doc_typ);
-	}
-
-	/**
-	 *  仕様書区分.<p>
-	 *
-	 */
-	public void spec_doc_typ(String value) {
-		setConstString(offset + 218, $spec_doc_typ, value);
-	}
-
-
-	/**
-	 *  仕様書区分名.<p>
-	 *
-	 */
-	public String spec_doc_typ_nm() {
-		return getConstString(offset + 219, $spec_doc_typ_nm);
-	}
-
-	/**
-	 *  仕様書区分名.<p>
-	 *
-	 */
-	public void spec_doc_typ_nm(String value) {
-		setConstString(offset + 219, $spec_doc_typ_nm, value);
-	}
-
-
-	/**
-	 *  型式和英区分.<p>
-	 *
-	 */
-	public String model_jp_en_typ() {
-		return getConstString(offset + 220, $model_jp_en_typ);
-	}
-
-	/**
-	 *  型式和英区分.<p>
-	 *
-	 */
-	public void model_jp_en_typ(String value) {
-		setConstString(offset + 220, $model_jp_en_typ, value);
-	}
-
-
-	/**
-	 *  型式和英区分名.<p>
-	 *
-	 */
-	public String model_jp_en_typ_nm() {
-		return getConstString(offset + 221, $model_jp_en_typ_nm);
-	}
-
-	/**
-	 *  型式和英区分名.<p>
-	 *
-	 */
-	public void model_jp_en_typ_nm(String value) {
-		setConstString(offset + 221, $model_jp_en_typ_nm, value);
-	}
-
-
-	/**
-	 *  検査成績書区分.<p>
-	 *
-	 */
-	public String insp_rep_typ() {
-		return getConstString(offset + 222, $insp_rep_typ);
-	}
-
-	/**
-	 *  検査成績書区分.<p>
-	 *
-	 */
-	public void insp_rep_typ(String value) {
-		setConstString(offset + 222, $insp_rep_typ, value);
-	}
-
-
-	/**
-	 *  検査成績書区分名.<p>
-	 *
-	 */
-	public String insp_rep_typ_nm() {
-		return getConstString(offset + 223, $insp_rep_typ_nm);
-	}
-
-	/**
-	 *  検査成績書区分名.<p>
-	 *
-	 */
-	public void insp_rep_typ_nm(String value) {
-		setConstString(offset + 223, $insp_rep_typ_nm, value);
-	}
-
-
-	/**
-	 *  検査成績書部数.<p>
-	 *
-	 */
-	public MCNumber insp_rep_qty() {
-		return getConstNumber(offset + 224, $insp_rep_qty);
-	}
-
-	/**
-	 *  検査成績書部数.<p>
-	 *
-	 */
-	public void insp_rep_qty(MCNumber value) {
-		setConstNumber(offset + 224, $insp_rep_qty, value);
-	}
-
-	/**
-	 *  検査成績書部数.<p>
-	 *
-	 */
-	public void insp_rep_qty(int value) {
-		setConstNumber(offset + 224, $insp_rep_qty, value);
-	}
-
-	/**
-	 *  検査成績書部数.<p>
-	 *
-	 */
-	public void insp_rep_qty(long value) {
-		setConstNumber(offset + 224, $insp_rep_qty, value);
-	}
-
-	/**
-	 *  検査成績書部数.<p>
-	 *
-	 */
-	public void insp_rep_qty(float value) {
-		setConstNumber(offset + 224, $insp_rep_qty, value);
-	}
-
-	/**
-	 *  検査成績書部数.<p>
-	 *
-	 */
-	public void insp_rep_qty(double value) {
-		setConstNumber(offset + 224, $insp_rep_qty, value);
-	}
-
-
-	/**
-	 *  協議図区分.<p>
-	 *
-	 */
-	public String cons_draw_typ() {
-		return getConstString(offset + 225, $cons_draw_typ);
-	}
-
-	/**
-	 *  協議図区分.<p>
-	 *
-	 */
-	public void cons_draw_typ(String value) {
-		setConstString(offset + 225, $cons_draw_typ, value);
-	}
-
-
-	/**
-	 *  協議図区分名.<p>
-	 *
-	 */
-	public String cons_draw_typ_nm() {
-		return getConstString(offset + 226, $cons_draw_typ_nm);
-	}
-
-	/**
-	 *  協議図区分名.<p>
-	 *
-	 */
-	public void cons_draw_typ_nm(String value) {
-		setConstString(offset + 226, $cons_draw_typ_nm, value);
-	}
-
-
-	/**
-	 *  協議図部数.<p>
-	 *
-	 */
-	public MCNumber cons_draw_qty() {
-		return getConstNumber(offset + 227, $cons_draw_qty);
-	}
-
-	/**
-	 *  協議図部数.<p>
-	 *
-	 */
-	public void cons_draw_qty(MCNumber value) {
-		setConstNumber(offset + 227, $cons_draw_qty, value);
-	}
-
-	/**
-	 *  協議図部数.<p>
-	 *
-	 */
-	public void cons_draw_qty(int value) {
-		setConstNumber(offset + 227, $cons_draw_qty, value);
-	}
-
-	/**
-	 *  協議図部数.<p>
-	 *
-	 */
-	public void cons_draw_qty(long value) {
-		setConstNumber(offset + 227, $cons_draw_qty, value);
-	}
-
-	/**
-	 *  協議図部数.<p>
-	 *
-	 */
-	public void cons_draw_qty(float value) {
-		setConstNumber(offset + 227, $cons_draw_qty, value);
-	}
-
-	/**
-	 *  協議図部数.<p>
-	 *
-	 */
-	public void cons_draw_qty(double value) {
-		setConstNumber(offset + 227, $cons_draw_qty, value);
-	}
-
-
-	/**
-	 *  工事図区分.<p>
-	 *
-	 */
-	public String const_draw_typ() {
-		return getConstString(offset + 228, $const_draw_typ);
-	}
-
-	/**
-	 *  工事図区分.<p>
-	 *
-	 */
-	public void const_draw_typ(String value) {
-		setConstString(offset + 228, $const_draw_typ, value);
-	}
-
-
-	/**
-	 *  工事図区分名.<p>
-	 *
-	 */
-	public String const_draw_typ_nm() {
-		return getConstString(offset + 229, $const_draw_typ_nm);
-	}
-
-	/**
-	 *  工事図区分名.<p>
-	 *
-	 */
-	public void const_draw_typ_nm(String value) {
-		setConstString(offset + 229, $const_draw_typ_nm, value);
-	}
-
-
-	/**
-	 *  工事図部数.<p>
-	 *
-	 */
-	public MCNumber const_draw_qty() {
-		return getConstNumber(offset + 230, $const_draw_qty);
-	}
-
-	/**
-	 *  工事図部数.<p>
-	 *
-	 */
-	public void const_draw_qty(MCNumber value) {
-		setConstNumber(offset + 230, $const_draw_qty, value);
-	}
-
-	/**
-	 *  工事図部数.<p>
-	 *
-	 */
-	public void const_draw_qty(int value) {
-		setConstNumber(offset + 230, $const_draw_qty, value);
-	}
-
-	/**
-	 *  工事図部数.<p>
-	 *
-	 */
-	public void const_draw_qty(long value) {
-		setConstNumber(offset + 230, $const_draw_qty, value);
-	}
-
-	/**
-	 *  工事図部数.<p>
-	 *
-	 */
-	public void const_draw_qty(float value) {
-		setConstNumber(offset + 230, $const_draw_qty, value);
-	}
-
-	/**
-	 *  工事図部数.<p>
-	 *
-	 */
-	public void const_draw_qty(double value) {
-		setConstNumber(offset + 230, $const_draw_qty, value);
-	}
-
-
-	/**
-	 *  完成図区分.<p>
-	 *
-	 */
-	public String comp_draw_typ() {
-		return getConstString(offset + 231, $comp_draw_typ);
-	}
-
-	/**
-	 *  完成図区分.<p>
-	 *
-	 */
-	public void comp_draw_typ(String value) {
-		setConstString(offset + 231, $comp_draw_typ, value);
-	}
-
-
-	/**
-	 *  完成図区分名.<p>
-	 *
-	 */
-	public String comp_draw_typ_nm() {
-		return getConstString(offset + 232, $comp_draw_typ_nm);
-	}
-
-	/**
-	 *  完成図区分名.<p>
-	 *
-	 */
-	public void comp_draw_typ_nm(String value) {
-		setConstString(offset + 232, $comp_draw_typ_nm, value);
-	}
-
-
-	/**
-	 *  完成図部数.<p>
-	 *
-	 */
-	public MCNumber comp_draw_qty() {
-		return getConstNumber(offset + 233, $comp_draw_qty);
-	}
-
-	/**
-	 *  完成図部数.<p>
-	 *
-	 */
-	public void comp_draw_qty(MCNumber value) {
-		setConstNumber(offset + 233, $comp_draw_qty, value);
-	}
-
-	/**
-	 *  完成図部数.<p>
-	 *
-	 */
-	public void comp_draw_qty(int value) {
-		setConstNumber(offset + 233, $comp_draw_qty, value);
-	}
-
-	/**
-	 *  完成図部数.<p>
-	 *
-	 */
-	public void comp_draw_qty(long value) {
-		setConstNumber(offset + 233, $comp_draw_qty, value);
-	}
-
-	/**
-	 *  完成図部数.<p>
-	 *
-	 */
-	public void comp_draw_qty(float value) {
-		setConstNumber(offset + 233, $comp_draw_qty, value);
-	}
-
-	/**
-	 *  完成図部数.<p>
-	 *
-	 */
-	public void comp_draw_qty(double value) {
-		setConstNumber(offset + 233, $comp_draw_qty, value);
-	}
-
-
-	/**
-	 *  取扱説明書区分.<p>
-	 *
-	 */
-	public String inst_manual_typ() {
-		return getConstString(offset + 234, $inst_manual_typ);
-	}
-
-	/**
-	 *  取扱説明書区分.<p>
-	 *
-	 */
-	public void inst_manual_typ(String value) {
-		setConstString(offset + 234, $inst_manual_typ, value);
-	}
-
-
-	/**
-	 *  取扱説明書区分名.<p>
-	 *
-	 */
-	public String inst_manual_typ_nm() {
-		return getConstString(offset + 235, $inst_manual_typ_nm);
-	}
-
-	/**
-	 *  取扱説明書区分名.<p>
-	 *
-	 */
-	public void inst_manual_typ_nm(String value) {
-		setConstString(offset + 235, $inst_manual_typ_nm, value);
-	}
-
-
-	/**
-	 *  取扱説明書部数.<p>
-	 *
-	 */
-	public MCNumber inst_manual_qty() {
-		return getConstNumber(offset + 236, $inst_manual_qty);
-	}
-
-	/**
-	 *  取扱説明書部数.<p>
-	 *
-	 */
-	public void inst_manual_qty(MCNumber value) {
-		setConstNumber(offset + 236, $inst_manual_qty, value);
-	}
-
-	/**
-	 *  取扱説明書部数.<p>
-	 *
-	 */
-	public void inst_manual_qty(int value) {
-		setConstNumber(offset + 236, $inst_manual_qty, value);
-	}
-
-	/**
-	 *  取扱説明書部数.<p>
-	 *
-	 */
-	public void inst_manual_qty(long value) {
-		setConstNumber(offset + 236, $inst_manual_qty, value);
-	}
-
-	/**
-	 *  取扱説明書部数.<p>
-	 *
-	 */
-	public void inst_manual_qty(float value) {
-		setConstNumber(offset + 236, $inst_manual_qty, value);
-	}
-
-	/**
-	 *  取扱説明書部数.<p>
-	 *
-	 */
-	public void inst_manual_qty(double value) {
-		setConstNumber(offset + 236, $inst_manual_qty, value);
-	}
-
-
-	/**
-	 *  承認図区分.<p>
-	 *
-	 */
-	public String aprv_draw_typ() {
-		return getConstString(offset + 237, $aprv_draw_typ);
-	}
-
-	/**
-	 *  承認図区分.<p>
-	 *
-	 */
-	public void aprv_draw_typ(String value) {
-		setConstString(offset + 237, $aprv_draw_typ, value);
-	}
-
-
-	/**
-	 *  承認図区分名.<p>
-	 *
-	 */
-	public String aprv_draw_typ_nm() {
-		return getConstString(offset + 238, $aprv_draw_typ_nm);
-	}
-
-	/**
-	 *  承認図区分名.<p>
-	 *
-	 */
-	public void aprv_draw_typ_nm(String value) {
-		setConstString(offset + 238, $aprv_draw_typ_nm, value);
-	}
-
-
-	/**
-	 *  承認図部数.<p>
-	 *
-	 */
-	public MCNumber aprv_draw_qty() {
-		return getConstNumber(offset + 239, $aprv_draw_qty);
-	}
-
-	/**
-	 *  承認図部数.<p>
-	 *
-	 */
-	public void aprv_draw_qty(MCNumber value) {
-		setConstNumber(offset + 239, $aprv_draw_qty, value);
-	}
-
-	/**
-	 *  承認図部数.<p>
-	 *
-	 */
-	public void aprv_draw_qty(int value) {
-		setConstNumber(offset + 239, $aprv_draw_qty, value);
-	}
-
-	/**
-	 *  承認図部数.<p>
-	 *
-	 */
-	public void aprv_draw_qty(long value) {
-		setConstNumber(offset + 239, $aprv_draw_qty, value);
-	}
-
-	/**
-	 *  承認図部数.<p>
-	 *
-	 */
-	public void aprv_draw_qty(float value) {
-		setConstNumber(offset + 239, $aprv_draw_qty, value);
-	}
-
-	/**
-	 *  承認図部数.<p>
-	 *
-	 */
-	public void aprv_draw_qty(double value) {
-		setConstNumber(offset + 239, $aprv_draw_qty, value);
-	}
-
-
-	/**
-	 *  受注変更理由.<p>
-	 *
-	 */
-	public String slo_cng_rsn() {
-		return getConstString(offset + 240, $slo_cng_rsn);
-	}
-
-	/**
-	 *  受注変更理由.<p>
-	 *
-	 */
-	public void slo_cng_rsn(String value) {
-		setConstString(offset + 240, $slo_cng_rsn, value);
-	}
-
-
-	/**
-	 *  代表図番.<p>
-	 *
-	 */
-	public String main_draw_no() {
-		return getConstString(offset + 241, $main_draw_no);
-	}
-
-	/**
-	 *  代表図番.<p>
-	 *
-	 */
-	public void main_draw_no(String value) {
-		setConstString(offset + 241, $main_draw_no, value);
-	}
-
-
-	/**
-	 *  受注種別.<p>
-	 *
-	 */
-	public String jip_slo_typ() {
-		return getConstString(offset + 242, $jip_slo_typ);
-	}
-
-	/**
-	 *  受注種別.<p>
-	 *
-	 */
-	public void jip_slo_typ(String value) {
-		setConstString(offset + 242, $jip_slo_typ, value);
-	}
-
-
-	/**
-	 *  受注種別名.<p>
-	 *
-	 */
-	public String jip_slo_typ_nm() {
-		return getConstString(offset + 243, $jip_slo_typ_nm);
-	}
-
-	/**
-	 *  受注種別名.<p>
-	 *
-	 */
-	public void jip_slo_typ_nm(String value) {
-		setConstString(offset + 243, $jip_slo_typ_nm, value);
-	}
-
-
-	/**
-	 *  工事完了金額.<p>
-	 *
-	 */
-	public MCNumber const_fnsh_amt() {
-		return getConstNumber(offset + 244, $const_fnsh_amt);
-	}
-
-	/**
-	 *  工事完了金額.<p>
-	 *
-	 */
-	public void const_fnsh_amt(MCNumber value) {
-		setConstNumber(offset + 244, $const_fnsh_amt, value);
-	}
-
-	/**
-	 *  工事完了金額.<p>
-	 *
-	 */
-	public void const_fnsh_amt(int value) {
-		setConstNumber(offset + 244, $const_fnsh_amt, value);
-	}
-
-	/**
-	 *  工事完了金額.<p>
-	 *
-	 */
-	public void const_fnsh_amt(long value) {
-		setConstNumber(offset + 244, $const_fnsh_amt, value);
-	}
-
-	/**
-	 *  工事完了金額.<p>
-	 *
-	 */
-	public void const_fnsh_amt(float value) {
-		setConstNumber(offset + 244, $const_fnsh_amt, value);
-	}
-
-	/**
-	 *  工事完了金額.<p>
-	 *
-	 */
-	public void const_fnsh_amt(double value) {
-		setConstNumber(offset + 244, $const_fnsh_amt, value);
-	}
-
-
-	/**
-	 *  工事要領書番号.<p>
-	 *
-	 */
-	public String const_recv_no() {
-		return getConstString(offset + 245, $const_recv_no);
-	}
-
-	/**
-	 *  工事要領書番号.<p>
-	 *
-	 */
-	public void const_recv_no(String value) {
-		setConstString(offset + 245, $const_recv_no, value);
-	}
-
-
-	/**
-	 *  案件名.<p>
-	 *
-	 */
-	public String wrk_pj_nm() {
-		return getConstString(offset + 246, $wrk_pj_nm);
-	}
-
-	/**
-	 *  案件名.<p>
-	 *
-	 */
-	public void wrk_pj_nm(String value) {
-		setConstString(offset + 246, $wrk_pj_nm, value);
+		setConstString(offset + 159, $dlv_day_week_typ_nm, value);
 	}
 
 
 	public String getString(String name) {
-		if ($addon_wrk_no.equalsIgnoreCase(name)) {
-			return addon_wrk_no();
-		}
-		if ($slo_no.equalsIgnoreCase(name)) {
-			return slo_no();
-		}
 		if ($trd_cd.equalsIgnoreCase(name)) {
 			return trd_cd();
 		}
@@ -6972,6 +4539,9 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($srch_tgt_no.equalsIgnoreCase(name)) {
 			return srch_tgt_no();
+		}
+		if ($slo_no.equalsIgnoreCase(name)) {
+			return slo_no();
 		}
 		if ($slo_typ.equalsIgnoreCase(name)) {
 			return slo_typ();
@@ -7264,210 +4834,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		if ($dlv_day_week_typ_nm.equalsIgnoreCase(name)) {
 			return dlv_day_week_typ_nm();
 		}
-		if ($frc_rsn_cd.equalsIgnoreCase(name)) {
-			return frc_rsn_cd();
-		}
-		if ($frc_rsn_cd_nm.equalsIgnoreCase(name)) {
-			return frc_rsn_cd_nm();
-		}
-		if ($sls_cond_typ.equalsIgnoreCase(name)) {
-			return sls_cond_typ();
-		}
-		if ($sales_cond_nm.equalsIgnoreCase(name)) {
-			return sales_cond_nm();
-		}
-		if ($src_wrk_no.equalsIgnoreCase(name)) {
-			return src_wrk_no();
-		}
-		if ($zoho_sls_schd_no.equalsIgnoreCase(name)) {
-			return zoho_sls_schd_no();
-		}
-		if ($mst_memo1.equalsIgnoreCase(name)) {
-			return mst_memo1();
-		}
-		if ($mst_memo2.equalsIgnoreCase(name)) {
-			return mst_memo2();
-		}
-		if ($mst_memo3.equalsIgnoreCase(name)) {
-			return mst_memo3();
-		}
-		if ($mst_memo4.equalsIgnoreCase(name)) {
-			return mst_memo4();
-		}
-		if ($mst_memo5.equalsIgnoreCase(name)) {
-			return mst_memo5();
-		}
-		if ($surv_line_qty.equalsIgnoreCase(name)) {
-			return surv_line_qty();
-		}
-		if ($diameter.equalsIgnoreCase(name)) {
-			return diameter();
-		}
-		if ($match_key.equalsIgnoreCase(name)) {
-			return match_key();
-		}
-		if ($rcpt_no.equalsIgnoreCase(name)) {
-			return rcpt_no();
-		}
-		if ($appl_doc_no.equalsIgnoreCase(name)) {
-			return appl_doc_no();
-		}
-		if ($dlv_draw_no.equalsIgnoreCase(name)) {
-			return dlv_draw_no();
-		}
-		if ($slo_num_typ.equalsIgnoreCase(name)) {
-			return slo_num_typ();
-		}
-		if ($slo_num_typ_nm.equalsIgnoreCase(name)) {
-			return slo_num_typ_nm();
-		}
-		if ($slo_num.equalsIgnoreCase(name)) {
-			return slo_num();
-		}
-		if ($paint_clr.equalsIgnoreCase(name)) {
-			return paint_clr();
-		}
-		if ($ship_sp_instr_typ.equalsIgnoreCase(name)) {
-			return ship_sp_instr_typ();
-		}
-		if ($ship_sp_instr_typ_nm.equalsIgnoreCase(name)) {
-			return ship_sp_instr_typ_nm();
-		}
-		if ($spec_dlv_note_typ.equalsIgnoreCase(name)) {
-			return spec_dlv_note_typ();
-		}
-		if ($spec_dlv_note_typ_nm.equalsIgnoreCase(name)) {
-			return spec_dlv_note_typ_nm();
-		}
-		if ($mrkt_cd.equalsIgnoreCase(name)) {
-			return mrkt_cd();
-		}
-		if ($mrkt_nm.equalsIgnoreCase(name)) {
-			return mrkt_nm();
-		}
-		if ($cntry_sign.equalsIgnoreCase(name)) {
-			return cntry_sign();
-		}
-		if ($cntry_sign_nm.equalsIgnoreCase(name)) {
-			return cntry_sign_nm();
-		}
-		if ($ves_natl.equalsIgnoreCase(name)) {
-			return ves_natl();
-		}
-		if ($ves_natl_nm.equalsIgnoreCase(name)) {
-			return ves_natl_nm();
-		}
-		if ($shipyard_cd.equalsIgnoreCase(name)) {
-			return shipyard_cd();
-		}
-		if ($shipyard_nm.equalsIgnoreCase(name)) {
-			return shipyard_nm();
-		}
-		if ($ves_no.equalsIgnoreCase(name)) {
-			return ves_no();
-		}
-		if ($ves_nm.equalsIgnoreCase(name)) {
-			return ves_nm();
-		}
-		if ($tonnage.equalsIgnoreCase(name)) {
-			return tonnage();
-		}
-		if ($ves_typ.equalsIgnoreCase(name)) {
-			return ves_typ();
-		}
-		if ($insp_std.equalsIgnoreCase(name)) {
-			return insp_std();
-		}
-		if ($royalty_psppl.equalsIgnoreCase(name)) {
-			return royalty_psppl();
-		}
-		if ($ins_loc_1.equalsIgnoreCase(name)) {
-			return ins_loc_1();
-		}
-		if ($ins_loc_2.equalsIgnoreCase(name)) {
-			return ins_loc_2();
-		}
-		if ($sfi_no.equalsIgnoreCase(name)) {
-			return sfi_no();
-		}
-		if ($wit_insp_typ.equalsIgnoreCase(name)) {
-			return wit_insp_typ();
-		}
-		if ($wit_insp_typ_nm.equalsIgnoreCase(name)) {
-			return wit_insp_typ_nm();
-		}
-		if ($equip_typ.equalsIgnoreCase(name)) {
-			return equip_typ();
-		}
-		if ($equip_typ_nm.equalsIgnoreCase(name)) {
-			return equip_typ_nm();
-		}
-		if ($spec_doc_typ.equalsIgnoreCase(name)) {
-			return spec_doc_typ();
-		}
-		if ($spec_doc_typ_nm.equalsIgnoreCase(name)) {
-			return spec_doc_typ_nm();
-		}
-		if ($model_jp_en_typ.equalsIgnoreCase(name)) {
-			return model_jp_en_typ();
-		}
-		if ($model_jp_en_typ_nm.equalsIgnoreCase(name)) {
-			return model_jp_en_typ_nm();
-		}
-		if ($insp_rep_typ.equalsIgnoreCase(name)) {
-			return insp_rep_typ();
-		}
-		if ($insp_rep_typ_nm.equalsIgnoreCase(name)) {
-			return insp_rep_typ_nm();
-		}
-		if ($cons_draw_typ.equalsIgnoreCase(name)) {
-			return cons_draw_typ();
-		}
-		if ($cons_draw_typ_nm.equalsIgnoreCase(name)) {
-			return cons_draw_typ_nm();
-		}
-		if ($const_draw_typ.equalsIgnoreCase(name)) {
-			return const_draw_typ();
-		}
-		if ($const_draw_typ_nm.equalsIgnoreCase(name)) {
-			return const_draw_typ_nm();
-		}
-		if ($comp_draw_typ.equalsIgnoreCase(name)) {
-			return comp_draw_typ();
-		}
-		if ($comp_draw_typ_nm.equalsIgnoreCase(name)) {
-			return comp_draw_typ_nm();
-		}
-		if ($inst_manual_typ.equalsIgnoreCase(name)) {
-			return inst_manual_typ();
-		}
-		if ($inst_manual_typ_nm.equalsIgnoreCase(name)) {
-			return inst_manual_typ_nm();
-		}
-		if ($aprv_draw_typ.equalsIgnoreCase(name)) {
-			return aprv_draw_typ();
-		}
-		if ($aprv_draw_typ_nm.equalsIgnoreCase(name)) {
-			return aprv_draw_typ_nm();
-		}
-		if ($slo_cng_rsn.equalsIgnoreCase(name)) {
-			return slo_cng_rsn();
-		}
-		if ($main_draw_no.equalsIgnoreCase(name)) {
-			return main_draw_no();
-		}
-		if ($jip_slo_typ.equalsIgnoreCase(name)) {
-			return jip_slo_typ();
-		}
-		if ($jip_slo_typ_nm.equalsIgnoreCase(name)) {
-			return jip_slo_typ_nm();
-		}
-		if ($const_recv_no.equalsIgnoreCase(name)) {
-			return const_recv_no();
-		}
-		if ($wrk_pj_nm.equalsIgnoreCase(name)) {
-			return wrk_pj_nm();
-		}
 		return super.getString(name);
 	}
 	public MCNumber getNumber(String name) {
@@ -7507,9 +4873,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		if ($ttl_cost_amt.equalsIgnoreCase(name)) {
 			return ttl_cost_amt();
 		}
-		if ($trd_cur_amt_no_dscnt.equalsIgnoreCase(name)) {
-			return trd_cur_amt_no_dscnt();
-		}
 		if ($cst_po_rev.equalsIgnoreCase(name)) {
 			return cst_po_rev();
 		}
@@ -7522,39 +4885,9 @@ abstract class HdrR_MC_A extends MCConstRow {
 		if ($qtn_upd_cntr.equalsIgnoreCase(name)) {
 			return qtn_upd_cntr();
 		}
-		if ($hdr_qty.equalsIgnoreCase(name)) {
-			return hdr_qty();
-		}
-		if ($royalty_trg_amt.equalsIgnoreCase(name)) {
-			return royalty_trg_amt();
-		}
-		if ($insp_rep_qty.equalsIgnoreCase(name)) {
-			return insp_rep_qty();
-		}
-		if ($cons_draw_qty.equalsIgnoreCase(name)) {
-			return cons_draw_qty();
-		}
-		if ($const_draw_qty.equalsIgnoreCase(name)) {
-			return const_draw_qty();
-		}
-		if ($comp_draw_qty.equalsIgnoreCase(name)) {
-			return comp_draw_qty();
-		}
-		if ($inst_manual_qty.equalsIgnoreCase(name)) {
-			return inst_manual_qty();
-		}
-		if ($aprv_draw_qty.equalsIgnoreCase(name)) {
-			return aprv_draw_qty();
-		}
-		if ($const_fnsh_amt.equalsIgnoreCase(name)) {
-			return const_fnsh_amt();
-		}
 		return super.getNumber(name);
 	}
 	public MCDate getDate(String name) {
-		if ($slo_aprv_dt.equalsIgnoreCase(name)) {
-			return slo_aprv_dt();
-		}
 		if ($slo_dt.equalsIgnoreCase(name)) {
 			return slo_dt();
 		}
@@ -7575,18 +4908,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($edi_sub_dt1.equalsIgnoreCase(name)) {
 			return edi_sub_dt1();
-		}
-		if ($sls_dt.equalsIgnoreCase(name)) {
-			return sls_dt();
-		}
-		if ($aprv_dt.equalsIgnoreCase(name)) {
-			return aprv_dt();
-		}
-		if ($ord_dlv_dt.equalsIgnoreCase(name)) {
-			return ord_dlv_dt();
-		}
-		if ($ps_sal_aft_dt.equalsIgnoreCase(name)) {
-			return ps_sal_aft_dt();
 		}
 		return super.getDate(name);
 	}
@@ -7654,22 +4975,10 @@ abstract class HdrR_MC_A extends MCConstRow {
 		if ($old_can_del_flg.equalsIgnoreCase(name)) {
 			return old_can_del_flg();
 		}
-		if ($ship_prnt_no_cst_nm_flg.equalsIgnoreCase(name)) {
-			return ship_prnt_no_cst_nm_flg();
-		}
-		if ($slo_last_sls_flg.equalsIgnoreCase(name)) {
-			return slo_last_sls_flg();
-		}
 		return super.getBoolean(name);
 	}
 
 	public String getStringNE(String name) {
-		if ($addon_wrk_no.equalsIgnoreCase(name)) {
-			return addon_wrk_no();
-		}
-		if ($slo_no.equalsIgnoreCase(name)) {
-			return slo_no();
-		}
 		if ($trd_cd.equalsIgnoreCase(name)) {
 			return trd_cd();
 		}
@@ -7681,6 +4990,9 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($srch_tgt_no.equalsIgnoreCase(name)) {
 			return srch_tgt_no();
+		}
+		if ($slo_no.equalsIgnoreCase(name)) {
+			return slo_no();
 		}
 		if ($slo_typ.equalsIgnoreCase(name)) {
 			return slo_typ();
@@ -7973,210 +5285,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		if ($dlv_day_week_typ_nm.equalsIgnoreCase(name)) {
 			return dlv_day_week_typ_nm();
 		}
-		if ($frc_rsn_cd.equalsIgnoreCase(name)) {
-			return frc_rsn_cd();
-		}
-		if ($frc_rsn_cd_nm.equalsIgnoreCase(name)) {
-			return frc_rsn_cd_nm();
-		}
-		if ($sls_cond_typ.equalsIgnoreCase(name)) {
-			return sls_cond_typ();
-		}
-		if ($sales_cond_nm.equalsIgnoreCase(name)) {
-			return sales_cond_nm();
-		}
-		if ($src_wrk_no.equalsIgnoreCase(name)) {
-			return src_wrk_no();
-		}
-		if ($zoho_sls_schd_no.equalsIgnoreCase(name)) {
-			return zoho_sls_schd_no();
-		}
-		if ($mst_memo1.equalsIgnoreCase(name)) {
-			return mst_memo1();
-		}
-		if ($mst_memo2.equalsIgnoreCase(name)) {
-			return mst_memo2();
-		}
-		if ($mst_memo3.equalsIgnoreCase(name)) {
-			return mst_memo3();
-		}
-		if ($mst_memo4.equalsIgnoreCase(name)) {
-			return mst_memo4();
-		}
-		if ($mst_memo5.equalsIgnoreCase(name)) {
-			return mst_memo5();
-		}
-		if ($surv_line_qty.equalsIgnoreCase(name)) {
-			return surv_line_qty();
-		}
-		if ($diameter.equalsIgnoreCase(name)) {
-			return diameter();
-		}
-		if ($match_key.equalsIgnoreCase(name)) {
-			return match_key();
-		}
-		if ($rcpt_no.equalsIgnoreCase(name)) {
-			return rcpt_no();
-		}
-		if ($appl_doc_no.equalsIgnoreCase(name)) {
-			return appl_doc_no();
-		}
-		if ($dlv_draw_no.equalsIgnoreCase(name)) {
-			return dlv_draw_no();
-		}
-		if ($slo_num_typ.equalsIgnoreCase(name)) {
-			return slo_num_typ();
-		}
-		if ($slo_num_typ_nm.equalsIgnoreCase(name)) {
-			return slo_num_typ_nm();
-		}
-		if ($slo_num.equalsIgnoreCase(name)) {
-			return slo_num();
-		}
-		if ($paint_clr.equalsIgnoreCase(name)) {
-			return paint_clr();
-		}
-		if ($ship_sp_instr_typ.equalsIgnoreCase(name)) {
-			return ship_sp_instr_typ();
-		}
-		if ($ship_sp_instr_typ_nm.equalsIgnoreCase(name)) {
-			return ship_sp_instr_typ_nm();
-		}
-		if ($spec_dlv_note_typ.equalsIgnoreCase(name)) {
-			return spec_dlv_note_typ();
-		}
-		if ($spec_dlv_note_typ_nm.equalsIgnoreCase(name)) {
-			return spec_dlv_note_typ_nm();
-		}
-		if ($mrkt_cd.equalsIgnoreCase(name)) {
-			return mrkt_cd();
-		}
-		if ($mrkt_nm.equalsIgnoreCase(name)) {
-			return mrkt_nm();
-		}
-		if ($cntry_sign.equalsIgnoreCase(name)) {
-			return cntry_sign();
-		}
-		if ($cntry_sign_nm.equalsIgnoreCase(name)) {
-			return cntry_sign_nm();
-		}
-		if ($ves_natl.equalsIgnoreCase(name)) {
-			return ves_natl();
-		}
-		if ($ves_natl_nm.equalsIgnoreCase(name)) {
-			return ves_natl_nm();
-		}
-		if ($shipyard_cd.equalsIgnoreCase(name)) {
-			return shipyard_cd();
-		}
-		if ($shipyard_nm.equalsIgnoreCase(name)) {
-			return shipyard_nm();
-		}
-		if ($ves_no.equalsIgnoreCase(name)) {
-			return ves_no();
-		}
-		if ($ves_nm.equalsIgnoreCase(name)) {
-			return ves_nm();
-		}
-		if ($tonnage.equalsIgnoreCase(name)) {
-			return tonnage();
-		}
-		if ($ves_typ.equalsIgnoreCase(name)) {
-			return ves_typ();
-		}
-		if ($insp_std.equalsIgnoreCase(name)) {
-			return insp_std();
-		}
-		if ($royalty_psppl.equalsIgnoreCase(name)) {
-			return royalty_psppl();
-		}
-		if ($ins_loc_1.equalsIgnoreCase(name)) {
-			return ins_loc_1();
-		}
-		if ($ins_loc_2.equalsIgnoreCase(name)) {
-			return ins_loc_2();
-		}
-		if ($sfi_no.equalsIgnoreCase(name)) {
-			return sfi_no();
-		}
-		if ($wit_insp_typ.equalsIgnoreCase(name)) {
-			return wit_insp_typ();
-		}
-		if ($wit_insp_typ_nm.equalsIgnoreCase(name)) {
-			return wit_insp_typ_nm();
-		}
-		if ($equip_typ.equalsIgnoreCase(name)) {
-			return equip_typ();
-		}
-		if ($equip_typ_nm.equalsIgnoreCase(name)) {
-			return equip_typ_nm();
-		}
-		if ($spec_doc_typ.equalsIgnoreCase(name)) {
-			return spec_doc_typ();
-		}
-		if ($spec_doc_typ_nm.equalsIgnoreCase(name)) {
-			return spec_doc_typ_nm();
-		}
-		if ($model_jp_en_typ.equalsIgnoreCase(name)) {
-			return model_jp_en_typ();
-		}
-		if ($model_jp_en_typ_nm.equalsIgnoreCase(name)) {
-			return model_jp_en_typ_nm();
-		}
-		if ($insp_rep_typ.equalsIgnoreCase(name)) {
-			return insp_rep_typ();
-		}
-		if ($insp_rep_typ_nm.equalsIgnoreCase(name)) {
-			return insp_rep_typ_nm();
-		}
-		if ($cons_draw_typ.equalsIgnoreCase(name)) {
-			return cons_draw_typ();
-		}
-		if ($cons_draw_typ_nm.equalsIgnoreCase(name)) {
-			return cons_draw_typ_nm();
-		}
-		if ($const_draw_typ.equalsIgnoreCase(name)) {
-			return const_draw_typ();
-		}
-		if ($const_draw_typ_nm.equalsIgnoreCase(name)) {
-			return const_draw_typ_nm();
-		}
-		if ($comp_draw_typ.equalsIgnoreCase(name)) {
-			return comp_draw_typ();
-		}
-		if ($comp_draw_typ_nm.equalsIgnoreCase(name)) {
-			return comp_draw_typ_nm();
-		}
-		if ($inst_manual_typ.equalsIgnoreCase(name)) {
-			return inst_manual_typ();
-		}
-		if ($inst_manual_typ_nm.equalsIgnoreCase(name)) {
-			return inst_manual_typ_nm();
-		}
-		if ($aprv_draw_typ.equalsIgnoreCase(name)) {
-			return aprv_draw_typ();
-		}
-		if ($aprv_draw_typ_nm.equalsIgnoreCase(name)) {
-			return aprv_draw_typ_nm();
-		}
-		if ($slo_cng_rsn.equalsIgnoreCase(name)) {
-			return slo_cng_rsn();
-		}
-		if ($main_draw_no.equalsIgnoreCase(name)) {
-			return main_draw_no();
-		}
-		if ($jip_slo_typ.equalsIgnoreCase(name)) {
-			return jip_slo_typ();
-		}
-		if ($jip_slo_typ_nm.equalsIgnoreCase(name)) {
-			return jip_slo_typ_nm();
-		}
-		if ($const_recv_no.equalsIgnoreCase(name)) {
-			return const_recv_no();
-		}
-		if ($wrk_pj_nm.equalsIgnoreCase(name)) {
-			return wrk_pj_nm();
-		}
 		return super.getStringNE(name);
 	}
 	public MCNumber getNumberNE(String name) {
@@ -8216,9 +5324,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		if ($ttl_cost_amt.equalsIgnoreCase(name)) {
 			return ttl_cost_amt();
 		}
-		if ($trd_cur_amt_no_dscnt.equalsIgnoreCase(name)) {
-			return trd_cur_amt_no_dscnt();
-		}
 		if ($cst_po_rev.equalsIgnoreCase(name)) {
 			return cst_po_rev();
 		}
@@ -8231,39 +5336,9 @@ abstract class HdrR_MC_A extends MCConstRow {
 		if ($qtn_upd_cntr.equalsIgnoreCase(name)) {
 			return qtn_upd_cntr();
 		}
-		if ($hdr_qty.equalsIgnoreCase(name)) {
-			return hdr_qty();
-		}
-		if ($royalty_trg_amt.equalsIgnoreCase(name)) {
-			return royalty_trg_amt();
-		}
-		if ($insp_rep_qty.equalsIgnoreCase(name)) {
-			return insp_rep_qty();
-		}
-		if ($cons_draw_qty.equalsIgnoreCase(name)) {
-			return cons_draw_qty();
-		}
-		if ($const_draw_qty.equalsIgnoreCase(name)) {
-			return const_draw_qty();
-		}
-		if ($comp_draw_qty.equalsIgnoreCase(name)) {
-			return comp_draw_qty();
-		}
-		if ($inst_manual_qty.equalsIgnoreCase(name)) {
-			return inst_manual_qty();
-		}
-		if ($aprv_draw_qty.equalsIgnoreCase(name)) {
-			return aprv_draw_qty();
-		}
-		if ($const_fnsh_amt.equalsIgnoreCase(name)) {
-			return const_fnsh_amt();
-		}
 		return super.getNumberNE(name);
 	}
 	public MCDate getDateNE(String name) {
-		if ($slo_aprv_dt.equalsIgnoreCase(name)) {
-			return slo_aprv_dt();
-		}
 		if ($slo_dt.equalsIgnoreCase(name)) {
 			return slo_dt();
 		}
@@ -8284,18 +5359,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($edi_sub_dt1.equalsIgnoreCase(name)) {
 			return edi_sub_dt1();
-		}
-		if ($sls_dt.equalsIgnoreCase(name)) {
-			return sls_dt();
-		}
-		if ($aprv_dt.equalsIgnoreCase(name)) {
-			return aprv_dt();
-		}
-		if ($ord_dlv_dt.equalsIgnoreCase(name)) {
-			return ord_dlv_dt();
-		}
-		if ($ps_sal_aft_dt.equalsIgnoreCase(name)) {
-			return ps_sal_aft_dt();
 		}
 		return super.getDateNE(name);
 	}
@@ -8363,24 +5426,10 @@ abstract class HdrR_MC_A extends MCConstRow {
 		if ($old_can_del_flg.equalsIgnoreCase(name)) {
 			return old_can_del_flg();
 		}
-		if ($ship_prnt_no_cst_nm_flg.equalsIgnoreCase(name)) {
-			return ship_prnt_no_cst_nm_flg();
-		}
-		if ($slo_last_sls_flg.equalsIgnoreCase(name)) {
-			return slo_last_sls_flg();
-		}
 		return super.getBooleanNE(name);
 	}
 
 	public void setString(String name, String value) {
-		if ($addon_wrk_no.equalsIgnoreCase(name)) {
-			addon_wrk_no(value);
-			return;
-		}
-		if ($slo_no.equalsIgnoreCase(name)) {
-			slo_no(value);
-			return;
-		}
 		if ($trd_cd.equalsIgnoreCase(name)) {
 			trd_cd(value);
 			return;
@@ -8395,6 +5444,10 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($srch_tgt_no.equalsIgnoreCase(name)) {
 			srch_tgt_no(value);
+			return;
+		}
+		if ($slo_no.equalsIgnoreCase(name)) {
+			slo_no(value);
 			return;
 		}
 		if ($slo_typ.equalsIgnoreCase(name)) {
@@ -8785,278 +5838,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			dlv_day_week_typ_nm(value);
 			return;
 		}
-		if ($frc_rsn_cd.equalsIgnoreCase(name)) {
-			frc_rsn_cd(value);
-			return;
-		}
-		if ($frc_rsn_cd_nm.equalsIgnoreCase(name)) {
-			frc_rsn_cd_nm(value);
-			return;
-		}
-		if ($sls_cond_typ.equalsIgnoreCase(name)) {
-			sls_cond_typ(value);
-			return;
-		}
-		if ($sales_cond_nm.equalsIgnoreCase(name)) {
-			sales_cond_nm(value);
-			return;
-		}
-		if ($src_wrk_no.equalsIgnoreCase(name)) {
-			src_wrk_no(value);
-			return;
-		}
-		if ($zoho_sls_schd_no.equalsIgnoreCase(name)) {
-			zoho_sls_schd_no(value);
-			return;
-		}
-		if ($mst_memo1.equalsIgnoreCase(name)) {
-			mst_memo1(value);
-			return;
-		}
-		if ($mst_memo2.equalsIgnoreCase(name)) {
-			mst_memo2(value);
-			return;
-		}
-		if ($mst_memo3.equalsIgnoreCase(name)) {
-			mst_memo3(value);
-			return;
-		}
-		if ($mst_memo4.equalsIgnoreCase(name)) {
-			mst_memo4(value);
-			return;
-		}
-		if ($mst_memo5.equalsIgnoreCase(name)) {
-			mst_memo5(value);
-			return;
-		}
-		if ($surv_line_qty.equalsIgnoreCase(name)) {
-			surv_line_qty(value);
-			return;
-		}
-		if ($diameter.equalsIgnoreCase(name)) {
-			diameter(value);
-			return;
-		}
-		if ($match_key.equalsIgnoreCase(name)) {
-			match_key(value);
-			return;
-		}
-		if ($rcpt_no.equalsIgnoreCase(name)) {
-			rcpt_no(value);
-			return;
-		}
-		if ($appl_doc_no.equalsIgnoreCase(name)) {
-			appl_doc_no(value);
-			return;
-		}
-		if ($dlv_draw_no.equalsIgnoreCase(name)) {
-			dlv_draw_no(value);
-			return;
-		}
-		if ($slo_num_typ.equalsIgnoreCase(name)) {
-			slo_num_typ(value);
-			return;
-		}
-		if ($slo_num_typ_nm.equalsIgnoreCase(name)) {
-			slo_num_typ_nm(value);
-			return;
-		}
-		if ($slo_num.equalsIgnoreCase(name)) {
-			slo_num(value);
-			return;
-		}
-		if ($paint_clr.equalsIgnoreCase(name)) {
-			paint_clr(value);
-			return;
-		}
-		if ($ship_sp_instr_typ.equalsIgnoreCase(name)) {
-			ship_sp_instr_typ(value);
-			return;
-		}
-		if ($ship_sp_instr_typ_nm.equalsIgnoreCase(name)) {
-			ship_sp_instr_typ_nm(value);
-			return;
-		}
-		if ($spec_dlv_note_typ.equalsIgnoreCase(name)) {
-			spec_dlv_note_typ(value);
-			return;
-		}
-		if ($spec_dlv_note_typ_nm.equalsIgnoreCase(name)) {
-			spec_dlv_note_typ_nm(value);
-			return;
-		}
-		if ($mrkt_cd.equalsIgnoreCase(name)) {
-			mrkt_cd(value);
-			return;
-		}
-		if ($mrkt_nm.equalsIgnoreCase(name)) {
-			mrkt_nm(value);
-			return;
-		}
-		if ($cntry_sign.equalsIgnoreCase(name)) {
-			cntry_sign(value);
-			return;
-		}
-		if ($cntry_sign_nm.equalsIgnoreCase(name)) {
-			cntry_sign_nm(value);
-			return;
-		}
-		if ($ves_natl.equalsIgnoreCase(name)) {
-			ves_natl(value);
-			return;
-		}
-		if ($ves_natl_nm.equalsIgnoreCase(name)) {
-			ves_natl_nm(value);
-			return;
-		}
-		if ($shipyard_cd.equalsIgnoreCase(name)) {
-			shipyard_cd(value);
-			return;
-		}
-		if ($shipyard_nm.equalsIgnoreCase(name)) {
-			shipyard_nm(value);
-			return;
-		}
-		if ($ves_no.equalsIgnoreCase(name)) {
-			ves_no(value);
-			return;
-		}
-		if ($ves_nm.equalsIgnoreCase(name)) {
-			ves_nm(value);
-			return;
-		}
-		if ($tonnage.equalsIgnoreCase(name)) {
-			tonnage(value);
-			return;
-		}
-		if ($ves_typ.equalsIgnoreCase(name)) {
-			ves_typ(value);
-			return;
-		}
-		if ($insp_std.equalsIgnoreCase(name)) {
-			insp_std(value);
-			return;
-		}
-		if ($royalty_psppl.equalsIgnoreCase(name)) {
-			royalty_psppl(value);
-			return;
-		}
-		if ($ins_loc_1.equalsIgnoreCase(name)) {
-			ins_loc_1(value);
-			return;
-		}
-		if ($ins_loc_2.equalsIgnoreCase(name)) {
-			ins_loc_2(value);
-			return;
-		}
-		if ($sfi_no.equalsIgnoreCase(name)) {
-			sfi_no(value);
-			return;
-		}
-		if ($wit_insp_typ.equalsIgnoreCase(name)) {
-			wit_insp_typ(value);
-			return;
-		}
-		if ($wit_insp_typ_nm.equalsIgnoreCase(name)) {
-			wit_insp_typ_nm(value);
-			return;
-		}
-		if ($equip_typ.equalsIgnoreCase(name)) {
-			equip_typ(value);
-			return;
-		}
-		if ($equip_typ_nm.equalsIgnoreCase(name)) {
-			equip_typ_nm(value);
-			return;
-		}
-		if ($spec_doc_typ.equalsIgnoreCase(name)) {
-			spec_doc_typ(value);
-			return;
-		}
-		if ($spec_doc_typ_nm.equalsIgnoreCase(name)) {
-			spec_doc_typ_nm(value);
-			return;
-		}
-		if ($model_jp_en_typ.equalsIgnoreCase(name)) {
-			model_jp_en_typ(value);
-			return;
-		}
-		if ($model_jp_en_typ_nm.equalsIgnoreCase(name)) {
-			model_jp_en_typ_nm(value);
-			return;
-		}
-		if ($insp_rep_typ.equalsIgnoreCase(name)) {
-			insp_rep_typ(value);
-			return;
-		}
-		if ($insp_rep_typ_nm.equalsIgnoreCase(name)) {
-			insp_rep_typ_nm(value);
-			return;
-		}
-		if ($cons_draw_typ.equalsIgnoreCase(name)) {
-			cons_draw_typ(value);
-			return;
-		}
-		if ($cons_draw_typ_nm.equalsIgnoreCase(name)) {
-			cons_draw_typ_nm(value);
-			return;
-		}
-		if ($const_draw_typ.equalsIgnoreCase(name)) {
-			const_draw_typ(value);
-			return;
-		}
-		if ($const_draw_typ_nm.equalsIgnoreCase(name)) {
-			const_draw_typ_nm(value);
-			return;
-		}
-		if ($comp_draw_typ.equalsIgnoreCase(name)) {
-			comp_draw_typ(value);
-			return;
-		}
-		if ($comp_draw_typ_nm.equalsIgnoreCase(name)) {
-			comp_draw_typ_nm(value);
-			return;
-		}
-		if ($inst_manual_typ.equalsIgnoreCase(name)) {
-			inst_manual_typ(value);
-			return;
-		}
-		if ($inst_manual_typ_nm.equalsIgnoreCase(name)) {
-			inst_manual_typ_nm(value);
-			return;
-		}
-		if ($aprv_draw_typ.equalsIgnoreCase(name)) {
-			aprv_draw_typ(value);
-			return;
-		}
-		if ($aprv_draw_typ_nm.equalsIgnoreCase(name)) {
-			aprv_draw_typ_nm(value);
-			return;
-		}
-		if ($slo_cng_rsn.equalsIgnoreCase(name)) {
-			slo_cng_rsn(value);
-			return;
-		}
-		if ($main_draw_no.equalsIgnoreCase(name)) {
-			main_draw_no(value);
-			return;
-		}
-		if ($jip_slo_typ.equalsIgnoreCase(name)) {
-			jip_slo_typ(value);
-			return;
-		}
-		if ($jip_slo_typ_nm.equalsIgnoreCase(name)) {
-			jip_slo_typ_nm(value);
-			return;
-		}
-		if ($const_recv_no.equalsIgnoreCase(name)) {
-			const_recv_no(value);
-			return;
-		}
-		if ($wrk_pj_nm.equalsIgnoreCase(name)) {
-			wrk_pj_nm(value);
-			return;
-		}
 		super.setString(name, value);
 	}
 	public void setNumber(String name, MCNumber value) {
@@ -9108,10 +5889,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			ttl_cost_amt(value);
 			return;
 		}
-		if ($trd_cur_amt_no_dscnt.equalsIgnoreCase(name)) {
-			trd_cur_amt_no_dscnt(value);
-			return;
-		}
 		if ($cst_po_rev.equalsIgnoreCase(name)) {
 			cst_po_rev(value);
 			return;
@@ -9126,42 +5903,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($qtn_upd_cntr.equalsIgnoreCase(name)) {
 			qtn_upd_cntr(value);
-			return;
-		}
-		if ($hdr_qty.equalsIgnoreCase(name)) {
-			hdr_qty(value);
-			return;
-		}
-		if ($royalty_trg_amt.equalsIgnoreCase(name)) {
-			royalty_trg_amt(value);
-			return;
-		}
-		if ($insp_rep_qty.equalsIgnoreCase(name)) {
-			insp_rep_qty(value);
-			return;
-		}
-		if ($cons_draw_qty.equalsIgnoreCase(name)) {
-			cons_draw_qty(value);
-			return;
-		}
-		if ($const_draw_qty.equalsIgnoreCase(name)) {
-			const_draw_qty(value);
-			return;
-		}
-		if ($comp_draw_qty.equalsIgnoreCase(name)) {
-			comp_draw_qty(value);
-			return;
-		}
-		if ($inst_manual_qty.equalsIgnoreCase(name)) {
-			inst_manual_qty(value);
-			return;
-		}
-		if ($aprv_draw_qty.equalsIgnoreCase(name)) {
-			aprv_draw_qty(value);
-			return;
-		}
-		if ($const_fnsh_amt.equalsIgnoreCase(name)) {
-			const_fnsh_amt(value);
 			return;
 		}
 		super.setNumber(name, value);
@@ -9215,10 +5956,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			ttl_cost_amt(value);
 			return;
 		}
-		if ($trd_cur_amt_no_dscnt.equalsIgnoreCase(name)) {
-			trd_cur_amt_no_dscnt(value);
-			return;
-		}
 		if ($cst_po_rev.equalsIgnoreCase(name)) {
 			cst_po_rev(value);
 			return;
@@ -9233,42 +5970,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($qtn_upd_cntr.equalsIgnoreCase(name)) {
 			qtn_upd_cntr(value);
-			return;
-		}
-		if ($hdr_qty.equalsIgnoreCase(name)) {
-			hdr_qty(value);
-			return;
-		}
-		if ($royalty_trg_amt.equalsIgnoreCase(name)) {
-			royalty_trg_amt(value);
-			return;
-		}
-		if ($insp_rep_qty.equalsIgnoreCase(name)) {
-			insp_rep_qty(value);
-			return;
-		}
-		if ($cons_draw_qty.equalsIgnoreCase(name)) {
-			cons_draw_qty(value);
-			return;
-		}
-		if ($const_draw_qty.equalsIgnoreCase(name)) {
-			const_draw_qty(value);
-			return;
-		}
-		if ($comp_draw_qty.equalsIgnoreCase(name)) {
-			comp_draw_qty(value);
-			return;
-		}
-		if ($inst_manual_qty.equalsIgnoreCase(name)) {
-			inst_manual_qty(value);
-			return;
-		}
-		if ($aprv_draw_qty.equalsIgnoreCase(name)) {
-			aprv_draw_qty(value);
-			return;
-		}
-		if ($const_fnsh_amt.equalsIgnoreCase(name)) {
-			const_fnsh_amt(value);
 			return;
 		}
 		super.setNumber(name, value);
@@ -9322,10 +6023,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			ttl_cost_amt(value);
 			return;
 		}
-		if ($trd_cur_amt_no_dscnt.equalsIgnoreCase(name)) {
-			trd_cur_amt_no_dscnt(value);
-			return;
-		}
 		if ($cst_po_rev.equalsIgnoreCase(name)) {
 			cst_po_rev(value);
 			return;
@@ -9340,42 +6037,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($qtn_upd_cntr.equalsIgnoreCase(name)) {
 			qtn_upd_cntr(value);
-			return;
-		}
-		if ($hdr_qty.equalsIgnoreCase(name)) {
-			hdr_qty(value);
-			return;
-		}
-		if ($royalty_trg_amt.equalsIgnoreCase(name)) {
-			royalty_trg_amt(value);
-			return;
-		}
-		if ($insp_rep_qty.equalsIgnoreCase(name)) {
-			insp_rep_qty(value);
-			return;
-		}
-		if ($cons_draw_qty.equalsIgnoreCase(name)) {
-			cons_draw_qty(value);
-			return;
-		}
-		if ($const_draw_qty.equalsIgnoreCase(name)) {
-			const_draw_qty(value);
-			return;
-		}
-		if ($comp_draw_qty.equalsIgnoreCase(name)) {
-			comp_draw_qty(value);
-			return;
-		}
-		if ($inst_manual_qty.equalsIgnoreCase(name)) {
-			inst_manual_qty(value);
-			return;
-		}
-		if ($aprv_draw_qty.equalsIgnoreCase(name)) {
-			aprv_draw_qty(value);
-			return;
-		}
-		if ($const_fnsh_amt.equalsIgnoreCase(name)) {
-			const_fnsh_amt(value);
 			return;
 		}
 		super.setNumber(name, value);
@@ -9429,10 +6090,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			ttl_cost_amt(value);
 			return;
 		}
-		if ($trd_cur_amt_no_dscnt.equalsIgnoreCase(name)) {
-			trd_cur_amt_no_dscnt(value);
-			return;
-		}
 		if ($cst_po_rev.equalsIgnoreCase(name)) {
 			cst_po_rev(value);
 			return;
@@ -9447,42 +6104,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($qtn_upd_cntr.equalsIgnoreCase(name)) {
 			qtn_upd_cntr(value);
-			return;
-		}
-		if ($hdr_qty.equalsIgnoreCase(name)) {
-			hdr_qty(value);
-			return;
-		}
-		if ($royalty_trg_amt.equalsIgnoreCase(name)) {
-			royalty_trg_amt(value);
-			return;
-		}
-		if ($insp_rep_qty.equalsIgnoreCase(name)) {
-			insp_rep_qty(value);
-			return;
-		}
-		if ($cons_draw_qty.equalsIgnoreCase(name)) {
-			cons_draw_qty(value);
-			return;
-		}
-		if ($const_draw_qty.equalsIgnoreCase(name)) {
-			const_draw_qty(value);
-			return;
-		}
-		if ($comp_draw_qty.equalsIgnoreCase(name)) {
-			comp_draw_qty(value);
-			return;
-		}
-		if ($inst_manual_qty.equalsIgnoreCase(name)) {
-			inst_manual_qty(value);
-			return;
-		}
-		if ($aprv_draw_qty.equalsIgnoreCase(name)) {
-			aprv_draw_qty(value);
-			return;
-		}
-		if ($const_fnsh_amt.equalsIgnoreCase(name)) {
-			const_fnsh_amt(value);
 			return;
 		}
 		super.setNumber(name, value);
@@ -9536,10 +6157,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			ttl_cost_amt(value);
 			return;
 		}
-		if ($trd_cur_amt_no_dscnt.equalsIgnoreCase(name)) {
-			trd_cur_amt_no_dscnt(value);
-			return;
-		}
 		if ($cst_po_rev.equalsIgnoreCase(name)) {
 			cst_po_rev(value);
 			return;
@@ -9556,49 +6173,9 @@ abstract class HdrR_MC_A extends MCConstRow {
 			qtn_upd_cntr(value);
 			return;
 		}
-		if ($hdr_qty.equalsIgnoreCase(name)) {
-			hdr_qty(value);
-			return;
-		}
-		if ($royalty_trg_amt.equalsIgnoreCase(name)) {
-			royalty_trg_amt(value);
-			return;
-		}
-		if ($insp_rep_qty.equalsIgnoreCase(name)) {
-			insp_rep_qty(value);
-			return;
-		}
-		if ($cons_draw_qty.equalsIgnoreCase(name)) {
-			cons_draw_qty(value);
-			return;
-		}
-		if ($const_draw_qty.equalsIgnoreCase(name)) {
-			const_draw_qty(value);
-			return;
-		}
-		if ($comp_draw_qty.equalsIgnoreCase(name)) {
-			comp_draw_qty(value);
-			return;
-		}
-		if ($inst_manual_qty.equalsIgnoreCase(name)) {
-			inst_manual_qty(value);
-			return;
-		}
-		if ($aprv_draw_qty.equalsIgnoreCase(name)) {
-			aprv_draw_qty(value);
-			return;
-		}
-		if ($const_fnsh_amt.equalsIgnoreCase(name)) {
-			const_fnsh_amt(value);
-			return;
-		}
 		super.setNumber(name, value);
 	}
 	public void setDate(String name, MCDate value) {
-		if ($slo_aprv_dt.equalsIgnoreCase(name)) {
-			slo_aprv_dt(value);
-			return;
-		}
 		if ($slo_dt.equalsIgnoreCase(name)) {
 			slo_dt(value);
 			return;
@@ -9625,22 +6202,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($edi_sub_dt1.equalsIgnoreCase(name)) {
 			edi_sub_dt1(value);
-			return;
-		}
-		if ($sls_dt.equalsIgnoreCase(name)) {
-			sls_dt(value);
-			return;
-		}
-		if ($aprv_dt.equalsIgnoreCase(name)) {
-			aprv_dt(value);
-			return;
-		}
-		if ($ord_dlv_dt.equalsIgnoreCase(name)) {
-			ord_dlv_dt(value);
-			return;
-		}
-		if ($ps_sal_aft_dt.equalsIgnoreCase(name)) {
-			ps_sal_aft_dt(value);
 			return;
 		}
 		super.setDate(name, value);
@@ -9729,26 +6290,10 @@ abstract class HdrR_MC_A extends MCConstRow {
 			old_can_del_flg(value);
 			return;
 		}
-		if ($ship_prnt_no_cst_nm_flg.equalsIgnoreCase(name)) {
-			ship_prnt_no_cst_nm_flg(value);
-			return;
-		}
-		if ($slo_last_sls_flg.equalsIgnoreCase(name)) {
-			slo_last_sls_flg(value);
-			return;
-		}
 		super.setBoolean(name, value);
 	}
 
 	public void setStringNE(String name, String value) {
-		if ($addon_wrk_no.equalsIgnoreCase(name)) {
-			addon_wrk_no(value);
-			return;
-		}
-		if ($slo_no.equalsIgnoreCase(name)) {
-			slo_no(value);
-			return;
-		}
 		if ($trd_cd.equalsIgnoreCase(name)) {
 			trd_cd(value);
 			return;
@@ -9763,6 +6308,10 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($srch_tgt_no.equalsIgnoreCase(name)) {
 			srch_tgt_no(value);
+			return;
+		}
+		if ($slo_no.equalsIgnoreCase(name)) {
+			slo_no(value);
 			return;
 		}
 		if ($slo_typ.equalsIgnoreCase(name)) {
@@ -10153,278 +6702,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			dlv_day_week_typ_nm(value);
 			return;
 		}
-		if ($frc_rsn_cd.equalsIgnoreCase(name)) {
-			frc_rsn_cd(value);
-			return;
-		}
-		if ($frc_rsn_cd_nm.equalsIgnoreCase(name)) {
-			frc_rsn_cd_nm(value);
-			return;
-		}
-		if ($sls_cond_typ.equalsIgnoreCase(name)) {
-			sls_cond_typ(value);
-			return;
-		}
-		if ($sales_cond_nm.equalsIgnoreCase(name)) {
-			sales_cond_nm(value);
-			return;
-		}
-		if ($src_wrk_no.equalsIgnoreCase(name)) {
-			src_wrk_no(value);
-			return;
-		}
-		if ($zoho_sls_schd_no.equalsIgnoreCase(name)) {
-			zoho_sls_schd_no(value);
-			return;
-		}
-		if ($mst_memo1.equalsIgnoreCase(name)) {
-			mst_memo1(value);
-			return;
-		}
-		if ($mst_memo2.equalsIgnoreCase(name)) {
-			mst_memo2(value);
-			return;
-		}
-		if ($mst_memo3.equalsIgnoreCase(name)) {
-			mst_memo3(value);
-			return;
-		}
-		if ($mst_memo4.equalsIgnoreCase(name)) {
-			mst_memo4(value);
-			return;
-		}
-		if ($mst_memo5.equalsIgnoreCase(name)) {
-			mst_memo5(value);
-			return;
-		}
-		if ($surv_line_qty.equalsIgnoreCase(name)) {
-			surv_line_qty(value);
-			return;
-		}
-		if ($diameter.equalsIgnoreCase(name)) {
-			diameter(value);
-			return;
-		}
-		if ($match_key.equalsIgnoreCase(name)) {
-			match_key(value);
-			return;
-		}
-		if ($rcpt_no.equalsIgnoreCase(name)) {
-			rcpt_no(value);
-			return;
-		}
-		if ($appl_doc_no.equalsIgnoreCase(name)) {
-			appl_doc_no(value);
-			return;
-		}
-		if ($dlv_draw_no.equalsIgnoreCase(name)) {
-			dlv_draw_no(value);
-			return;
-		}
-		if ($slo_num_typ.equalsIgnoreCase(name)) {
-			slo_num_typ(value);
-			return;
-		}
-		if ($slo_num_typ_nm.equalsIgnoreCase(name)) {
-			slo_num_typ_nm(value);
-			return;
-		}
-		if ($slo_num.equalsIgnoreCase(name)) {
-			slo_num(value);
-			return;
-		}
-		if ($paint_clr.equalsIgnoreCase(name)) {
-			paint_clr(value);
-			return;
-		}
-		if ($ship_sp_instr_typ.equalsIgnoreCase(name)) {
-			ship_sp_instr_typ(value);
-			return;
-		}
-		if ($ship_sp_instr_typ_nm.equalsIgnoreCase(name)) {
-			ship_sp_instr_typ_nm(value);
-			return;
-		}
-		if ($spec_dlv_note_typ.equalsIgnoreCase(name)) {
-			spec_dlv_note_typ(value);
-			return;
-		}
-		if ($spec_dlv_note_typ_nm.equalsIgnoreCase(name)) {
-			spec_dlv_note_typ_nm(value);
-			return;
-		}
-		if ($mrkt_cd.equalsIgnoreCase(name)) {
-			mrkt_cd(value);
-			return;
-		}
-		if ($mrkt_nm.equalsIgnoreCase(name)) {
-			mrkt_nm(value);
-			return;
-		}
-		if ($cntry_sign.equalsIgnoreCase(name)) {
-			cntry_sign(value);
-			return;
-		}
-		if ($cntry_sign_nm.equalsIgnoreCase(name)) {
-			cntry_sign_nm(value);
-			return;
-		}
-		if ($ves_natl.equalsIgnoreCase(name)) {
-			ves_natl(value);
-			return;
-		}
-		if ($ves_natl_nm.equalsIgnoreCase(name)) {
-			ves_natl_nm(value);
-			return;
-		}
-		if ($shipyard_cd.equalsIgnoreCase(name)) {
-			shipyard_cd(value);
-			return;
-		}
-		if ($shipyard_nm.equalsIgnoreCase(name)) {
-			shipyard_nm(value);
-			return;
-		}
-		if ($ves_no.equalsIgnoreCase(name)) {
-			ves_no(value);
-			return;
-		}
-		if ($ves_nm.equalsIgnoreCase(name)) {
-			ves_nm(value);
-			return;
-		}
-		if ($tonnage.equalsIgnoreCase(name)) {
-			tonnage(value);
-			return;
-		}
-		if ($ves_typ.equalsIgnoreCase(name)) {
-			ves_typ(value);
-			return;
-		}
-		if ($insp_std.equalsIgnoreCase(name)) {
-			insp_std(value);
-			return;
-		}
-		if ($royalty_psppl.equalsIgnoreCase(name)) {
-			royalty_psppl(value);
-			return;
-		}
-		if ($ins_loc_1.equalsIgnoreCase(name)) {
-			ins_loc_1(value);
-			return;
-		}
-		if ($ins_loc_2.equalsIgnoreCase(name)) {
-			ins_loc_2(value);
-			return;
-		}
-		if ($sfi_no.equalsIgnoreCase(name)) {
-			sfi_no(value);
-			return;
-		}
-		if ($wit_insp_typ.equalsIgnoreCase(name)) {
-			wit_insp_typ(value);
-			return;
-		}
-		if ($wit_insp_typ_nm.equalsIgnoreCase(name)) {
-			wit_insp_typ_nm(value);
-			return;
-		}
-		if ($equip_typ.equalsIgnoreCase(name)) {
-			equip_typ(value);
-			return;
-		}
-		if ($equip_typ_nm.equalsIgnoreCase(name)) {
-			equip_typ_nm(value);
-			return;
-		}
-		if ($spec_doc_typ.equalsIgnoreCase(name)) {
-			spec_doc_typ(value);
-			return;
-		}
-		if ($spec_doc_typ_nm.equalsIgnoreCase(name)) {
-			spec_doc_typ_nm(value);
-			return;
-		}
-		if ($model_jp_en_typ.equalsIgnoreCase(name)) {
-			model_jp_en_typ(value);
-			return;
-		}
-		if ($model_jp_en_typ_nm.equalsIgnoreCase(name)) {
-			model_jp_en_typ_nm(value);
-			return;
-		}
-		if ($insp_rep_typ.equalsIgnoreCase(name)) {
-			insp_rep_typ(value);
-			return;
-		}
-		if ($insp_rep_typ_nm.equalsIgnoreCase(name)) {
-			insp_rep_typ_nm(value);
-			return;
-		}
-		if ($cons_draw_typ.equalsIgnoreCase(name)) {
-			cons_draw_typ(value);
-			return;
-		}
-		if ($cons_draw_typ_nm.equalsIgnoreCase(name)) {
-			cons_draw_typ_nm(value);
-			return;
-		}
-		if ($const_draw_typ.equalsIgnoreCase(name)) {
-			const_draw_typ(value);
-			return;
-		}
-		if ($const_draw_typ_nm.equalsIgnoreCase(name)) {
-			const_draw_typ_nm(value);
-			return;
-		}
-		if ($comp_draw_typ.equalsIgnoreCase(name)) {
-			comp_draw_typ(value);
-			return;
-		}
-		if ($comp_draw_typ_nm.equalsIgnoreCase(name)) {
-			comp_draw_typ_nm(value);
-			return;
-		}
-		if ($inst_manual_typ.equalsIgnoreCase(name)) {
-			inst_manual_typ(value);
-			return;
-		}
-		if ($inst_manual_typ_nm.equalsIgnoreCase(name)) {
-			inst_manual_typ_nm(value);
-			return;
-		}
-		if ($aprv_draw_typ.equalsIgnoreCase(name)) {
-			aprv_draw_typ(value);
-			return;
-		}
-		if ($aprv_draw_typ_nm.equalsIgnoreCase(name)) {
-			aprv_draw_typ_nm(value);
-			return;
-		}
-		if ($slo_cng_rsn.equalsIgnoreCase(name)) {
-			slo_cng_rsn(value);
-			return;
-		}
-		if ($main_draw_no.equalsIgnoreCase(name)) {
-			main_draw_no(value);
-			return;
-		}
-		if ($jip_slo_typ.equalsIgnoreCase(name)) {
-			jip_slo_typ(value);
-			return;
-		}
-		if ($jip_slo_typ_nm.equalsIgnoreCase(name)) {
-			jip_slo_typ_nm(value);
-			return;
-		}
-		if ($const_recv_no.equalsIgnoreCase(name)) {
-			const_recv_no(value);
-			return;
-		}
-		if ($wrk_pj_nm.equalsIgnoreCase(name)) {
-			wrk_pj_nm(value);
-			return;
-		}
 		super.setStringNE(name, value);
 	}
 	public void setNumberNE(String name, MCNumber value) {
@@ -10476,10 +6753,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			ttl_cost_amt(value);
 			return;
 		}
-		if ($trd_cur_amt_no_dscnt.equalsIgnoreCase(name)) {
-			trd_cur_amt_no_dscnt(value);
-			return;
-		}
 		if ($cst_po_rev.equalsIgnoreCase(name)) {
 			cst_po_rev(value);
 			return;
@@ -10494,42 +6767,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($qtn_upd_cntr.equalsIgnoreCase(name)) {
 			qtn_upd_cntr(value);
-			return;
-		}
-		if ($hdr_qty.equalsIgnoreCase(name)) {
-			hdr_qty(value);
-			return;
-		}
-		if ($royalty_trg_amt.equalsIgnoreCase(name)) {
-			royalty_trg_amt(value);
-			return;
-		}
-		if ($insp_rep_qty.equalsIgnoreCase(name)) {
-			insp_rep_qty(value);
-			return;
-		}
-		if ($cons_draw_qty.equalsIgnoreCase(name)) {
-			cons_draw_qty(value);
-			return;
-		}
-		if ($const_draw_qty.equalsIgnoreCase(name)) {
-			const_draw_qty(value);
-			return;
-		}
-		if ($comp_draw_qty.equalsIgnoreCase(name)) {
-			comp_draw_qty(value);
-			return;
-		}
-		if ($inst_manual_qty.equalsIgnoreCase(name)) {
-			inst_manual_qty(value);
-			return;
-		}
-		if ($aprv_draw_qty.equalsIgnoreCase(name)) {
-			aprv_draw_qty(value);
-			return;
-		}
-		if ($const_fnsh_amt.equalsIgnoreCase(name)) {
-			const_fnsh_amt(value);
 			return;
 		}
 		super.setNumberNE(name, value);
@@ -10583,10 +6820,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			ttl_cost_amt(value);
 			return;
 		}
-		if ($trd_cur_amt_no_dscnt.equalsIgnoreCase(name)) {
-			trd_cur_amt_no_dscnt(value);
-			return;
-		}
 		if ($cst_po_rev.equalsIgnoreCase(name)) {
 			cst_po_rev(value);
 			return;
@@ -10601,42 +6834,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($qtn_upd_cntr.equalsIgnoreCase(name)) {
 			qtn_upd_cntr(value);
-			return;
-		}
-		if ($hdr_qty.equalsIgnoreCase(name)) {
-			hdr_qty(value);
-			return;
-		}
-		if ($royalty_trg_amt.equalsIgnoreCase(name)) {
-			royalty_trg_amt(value);
-			return;
-		}
-		if ($insp_rep_qty.equalsIgnoreCase(name)) {
-			insp_rep_qty(value);
-			return;
-		}
-		if ($cons_draw_qty.equalsIgnoreCase(name)) {
-			cons_draw_qty(value);
-			return;
-		}
-		if ($const_draw_qty.equalsIgnoreCase(name)) {
-			const_draw_qty(value);
-			return;
-		}
-		if ($comp_draw_qty.equalsIgnoreCase(name)) {
-			comp_draw_qty(value);
-			return;
-		}
-		if ($inst_manual_qty.equalsIgnoreCase(name)) {
-			inst_manual_qty(value);
-			return;
-		}
-		if ($aprv_draw_qty.equalsIgnoreCase(name)) {
-			aprv_draw_qty(value);
-			return;
-		}
-		if ($const_fnsh_amt.equalsIgnoreCase(name)) {
-			const_fnsh_amt(value);
 			return;
 		}
 		super.setNumberNE(name, value);
@@ -10690,10 +6887,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			ttl_cost_amt(value);
 			return;
 		}
-		if ($trd_cur_amt_no_dscnt.equalsIgnoreCase(name)) {
-			trd_cur_amt_no_dscnt(value);
-			return;
-		}
 		if ($cst_po_rev.equalsIgnoreCase(name)) {
 			cst_po_rev(value);
 			return;
@@ -10708,42 +6901,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($qtn_upd_cntr.equalsIgnoreCase(name)) {
 			qtn_upd_cntr(value);
-			return;
-		}
-		if ($hdr_qty.equalsIgnoreCase(name)) {
-			hdr_qty(value);
-			return;
-		}
-		if ($royalty_trg_amt.equalsIgnoreCase(name)) {
-			royalty_trg_amt(value);
-			return;
-		}
-		if ($insp_rep_qty.equalsIgnoreCase(name)) {
-			insp_rep_qty(value);
-			return;
-		}
-		if ($cons_draw_qty.equalsIgnoreCase(name)) {
-			cons_draw_qty(value);
-			return;
-		}
-		if ($const_draw_qty.equalsIgnoreCase(name)) {
-			const_draw_qty(value);
-			return;
-		}
-		if ($comp_draw_qty.equalsIgnoreCase(name)) {
-			comp_draw_qty(value);
-			return;
-		}
-		if ($inst_manual_qty.equalsIgnoreCase(name)) {
-			inst_manual_qty(value);
-			return;
-		}
-		if ($aprv_draw_qty.equalsIgnoreCase(name)) {
-			aprv_draw_qty(value);
-			return;
-		}
-		if ($const_fnsh_amt.equalsIgnoreCase(name)) {
-			const_fnsh_amt(value);
 			return;
 		}
 		super.setNumberNE(name, value);
@@ -10797,10 +6954,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			ttl_cost_amt(value);
 			return;
 		}
-		if ($trd_cur_amt_no_dscnt.equalsIgnoreCase(name)) {
-			trd_cur_amt_no_dscnt(value);
-			return;
-		}
 		if ($cst_po_rev.equalsIgnoreCase(name)) {
 			cst_po_rev(value);
 			return;
@@ -10815,42 +6968,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($qtn_upd_cntr.equalsIgnoreCase(name)) {
 			qtn_upd_cntr(value);
-			return;
-		}
-		if ($hdr_qty.equalsIgnoreCase(name)) {
-			hdr_qty(value);
-			return;
-		}
-		if ($royalty_trg_amt.equalsIgnoreCase(name)) {
-			royalty_trg_amt(value);
-			return;
-		}
-		if ($insp_rep_qty.equalsIgnoreCase(name)) {
-			insp_rep_qty(value);
-			return;
-		}
-		if ($cons_draw_qty.equalsIgnoreCase(name)) {
-			cons_draw_qty(value);
-			return;
-		}
-		if ($const_draw_qty.equalsIgnoreCase(name)) {
-			const_draw_qty(value);
-			return;
-		}
-		if ($comp_draw_qty.equalsIgnoreCase(name)) {
-			comp_draw_qty(value);
-			return;
-		}
-		if ($inst_manual_qty.equalsIgnoreCase(name)) {
-			inst_manual_qty(value);
-			return;
-		}
-		if ($aprv_draw_qty.equalsIgnoreCase(name)) {
-			aprv_draw_qty(value);
-			return;
-		}
-		if ($const_fnsh_amt.equalsIgnoreCase(name)) {
-			const_fnsh_amt(value);
 			return;
 		}
 		super.setNumberNE(name, value);
@@ -10904,10 +7021,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			ttl_cost_amt(value);
 			return;
 		}
-		if ($trd_cur_amt_no_dscnt.equalsIgnoreCase(name)) {
-			trd_cur_amt_no_dscnt(value);
-			return;
-		}
 		if ($cst_po_rev.equalsIgnoreCase(name)) {
 			cst_po_rev(value);
 			return;
@@ -10924,49 +7037,9 @@ abstract class HdrR_MC_A extends MCConstRow {
 			qtn_upd_cntr(value);
 			return;
 		}
-		if ($hdr_qty.equalsIgnoreCase(name)) {
-			hdr_qty(value);
-			return;
-		}
-		if ($royalty_trg_amt.equalsIgnoreCase(name)) {
-			royalty_trg_amt(value);
-			return;
-		}
-		if ($insp_rep_qty.equalsIgnoreCase(name)) {
-			insp_rep_qty(value);
-			return;
-		}
-		if ($cons_draw_qty.equalsIgnoreCase(name)) {
-			cons_draw_qty(value);
-			return;
-		}
-		if ($const_draw_qty.equalsIgnoreCase(name)) {
-			const_draw_qty(value);
-			return;
-		}
-		if ($comp_draw_qty.equalsIgnoreCase(name)) {
-			comp_draw_qty(value);
-			return;
-		}
-		if ($inst_manual_qty.equalsIgnoreCase(name)) {
-			inst_manual_qty(value);
-			return;
-		}
-		if ($aprv_draw_qty.equalsIgnoreCase(name)) {
-			aprv_draw_qty(value);
-			return;
-		}
-		if ($const_fnsh_amt.equalsIgnoreCase(name)) {
-			const_fnsh_amt(value);
-			return;
-		}
 		super.setNumberNE(name, value);
 	}
 	public void setDateNE(String name, MCDate value) {
-		if ($slo_aprv_dt.equalsIgnoreCase(name)) {
-			slo_aprv_dt(value);
-			return;
-		}
 		if ($slo_dt.equalsIgnoreCase(name)) {
 			slo_dt(value);
 			return;
@@ -10993,22 +7066,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		}
 		if ($edi_sub_dt1.equalsIgnoreCase(name)) {
 			edi_sub_dt1(value);
-			return;
-		}
-		if ($sls_dt.equalsIgnoreCase(name)) {
-			sls_dt(value);
-			return;
-		}
-		if ($aprv_dt.equalsIgnoreCase(name)) {
-			aprv_dt(value);
-			return;
-		}
-		if ($ord_dlv_dt.equalsIgnoreCase(name)) {
-			ord_dlv_dt(value);
-			return;
-		}
-		if ($ps_sal_aft_dt.equalsIgnoreCase(name)) {
-			ps_sal_aft_dt(value);
 			return;
 		}
 		super.setDateNE(name, value);
@@ -11097,14 +7154,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 			old_can_del_flg(value);
 			return;
 		}
-		if ($ship_prnt_no_cst_nm_flg.equalsIgnoreCase(name)) {
-			ship_prnt_no_cst_nm_flg(value);
-			return;
-		}
-		if ($slo_last_sls_flg.equalsIgnoreCase(name)) {
-			slo_last_sls_flg(value);
-			return;
-		}
 		super.setBooleanNE(name, value);
 	}
 
@@ -11154,16 +7203,13 @@ abstract class HdrR_MC_A extends MCConstRow {
 		if ($dlv_rqst_p.equalsIgnoreCase(name)) {
 			return dlv_rqst_p();
 		}
-		if ($par_itm_p.equalsIgnoreCase(name)) {
-			return par_itm_p();
-		}
 		return super.getInnerRow(name);
 	}
 
 	public void setInnerRow(String name, MCRow value) {
 		if ($dlv_p.equalsIgnoreCase(name)) {
 			dlv_p(
-				((MCContainerMeta) dlv_p_META).castInnerRow(mcframe.clientMSBB.MSBBPA0030.SloDlvR.class, value)
+				((MCContainerMeta) dlv_p_META).castInnerRow(mcframe.clientMAUB.MAUBP0210.DlvR.class, value)
 			);
 			return;
 		}
@@ -11248,12 +7294,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 		if ($dlv_rqst_p.equalsIgnoreCase(name)) {
 			dlv_rqst_p(
 				((MCContainerMeta) dlv_rqst_p_META).castInnerRow(mcframe.clientMAUB.MAUBP0110.YmdHmR.class, value)
-			);
-			return;
-		}
-		if ($par_itm_p.equalsIgnoreCase(name)) {
-			par_itm_p(
-				((MCContainerMeta) par_itm_p_META).castInnerRow(mcframe.clientMAUB.MAUBP0030.ItmR.class, value)
 			);
 			return;
 		}
@@ -11837,34 +7877,18 @@ abstract class HdrR_MC_A extends MCConstRow {
 		ptax_xrate_p().xrate(value);
 	}
 
-	/**
-	 * Work no. 案件NO.<p>
-	 *
-	 */
 	public String wrk_no() {
 		return wrk_no_p().wrk_no();
 	}
 
-	/**
-	 * Work no. 案件NO.<p>
-	 *
-	 */
 	public void wrk_no(String value) {
 		wrk_no_p().wrk_no(value);
 	}
 
-	/**
-	 * Work name 案件名.<p>
-	 *
-	 */
 	public String wrk_nm() {
 		return wrk_no_p().wrk_nm();
 	}
 
-	/**
-	 * Work name 案件名.<p>
-	 *
-	 */
 	public void wrk_nm(String value) {
 		wrk_no_p().wrk_nm(value);
 	}
@@ -12219,86 +8243,6 @@ abstract class HdrR_MC_A extends MCConstRow {
 	 */
 	public void dlv_rqst_hm(MCDate value) {
 		dlv_rqst_p().hm(value);
-	}
-
-	/**
-	 *  製品.<p>
-	 *
-	 */
-	public String par_itm_cd() {
-		return par_itm_p().itm_cd();
-	}
-
-	/**
-	 *  製品.<p>
-	 *
-	 */
-	public void par_itm_cd(String value) {
-		par_itm_p().itm_cd(value);
-	}
-
-	/**
-	 *  製品枝番１.<p>
-	 *
-	 */
-	public String par_itm_sub1() {
-		return par_itm_p().itm_sub1();
-	}
-
-	/**
-	 *  製品枝番１.<p>
-	 *
-	 */
-	public void par_itm_sub1(String value) {
-		par_itm_p().itm_sub1(value);
-	}
-
-	/**
-	 *  製品枝番２.<p>
-	 *
-	 */
-	public String par_itm_sub2() {
-		return par_itm_p().itm_sub2();
-	}
-
-	/**
-	 *  製品枝番２.<p>
-	 *
-	 */
-	public void par_itm_sub2(String value) {
-		par_itm_p().itm_sub2(value);
-	}
-
-	/**
-	 *  製品枝番３.<p>
-	 *
-	 */
-	public String par_itm_sub3() {
-		return par_itm_p().itm_sub3();
-	}
-
-	/**
-	 *  製品枝番３.<p>
-	 *
-	 */
-	public void par_itm_sub3(String value) {
-		par_itm_p().itm_sub3(value);
-	}
-
-	/**
-	 *  製品名.<p>
-	 *
-	 */
-	public String par_itm_nm() {
-		return par_itm_p().itm_nm();
-	}
-
-	/**
-	 *  製品名.<p>
-	 *
-	 */
-	public void par_itm_nm(String value) {
-		par_itm_p().itm_nm(value);
 	}
 
 }

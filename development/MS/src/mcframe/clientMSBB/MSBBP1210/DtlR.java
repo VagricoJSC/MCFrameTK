@@ -319,54 +319,6 @@ import mcframe.commonCore.annotation.EI;
  *  </tr>
  *  <tr >
  *  	<td><br></td>
- *  	<td>list_pri</td>
- *  	<td>List price</td>
- *  	<td>Number</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#MONEY MONEY}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>wl_sale_upri</td>
- *  	<td>Wholesale unit price</td>
- *  	<td>Number</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#MONEY MONEY}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>upri_typ</td>
- *  	<td>Unit price type</td>
- *  	<td>String</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#UPRI_TYP UPRI_TYP}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>upri_typ_nm</td>
- *  	<td>Unit price type name</td>
- *  	<td>String</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#UPRI_TYP_NM UPRI_TYP_NM}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>upri_rate</td>
- *  	<td>Ratio (%)</td>
- *  	<td>Number</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#PER PER}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>dscnt_amt</td>
- *  	<td>Wholesale unit price</td>
- *  	<td>Number</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#MONEY MONEY}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
  *  	<td>trd_unit_cd</td>
  *  	<td>Transaction unit cd.</td>
  *  	<td>String</td>
@@ -447,6 +399,182 @@ import mcframe.commonCore.annotation.EI;
  *  </tr>
  *  <tr >
  *  	<td><br></td>
+ *  	<td>cost_upri_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5060.UpriR}</td>
+ *  </tr>
+ *  <tr bgcolor="Moccasin">
+ *  	<td><br></td>
+ *  	<td>cost_amt_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
+ *  </tr>
+ *  <tr >
+ *  	<td><br></td>
+ *  	<td>iv_upri_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5060.UpriR}</td>
+ *  </tr>
+ *  <tr bgcolor="Moccasin">
+ *  	<td><br></td>
+ *  	<td>iv_amt_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
+ *  </tr>
+ *  <tr >
+ *  	<td><br></td>
+ *  	<td>prof_rate</td>
+ *  	<td>Gross profit rate</td>
+ *  	<td>Number</td>
+ *  	<td>[{@link mcframe.commonMA.meta.MA_META#PER PER}]</td>
+ *  	<td><br></td>
+ *  </tr>
+ *  <tr bgcolor="Moccasin">
+ *  	<td><br></td>
+ *  	<td>wtax_rate</td>
+ *  	<td>Withholding tax rate</td>
+ *  	<td>Number</td>
+ *  	<td>[{@link mcframe.commonMA.meta.MA_META#WTAX_RATE WTAX_RATE}]</td>
+ *  	<td><br></td>
+ *  </tr>
+ *  <tr >
+ *  	<td><br></td>
+ *  	<td>wtax_amt_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
+ *  </tr>
+ *  <tr bgcolor="Moccasin">
+ *  	<td><br></td>
+ *  	<td>base_cur_upri_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5060.UpriR}</td>
+ *  </tr>
+ *  <tr >
+ *  	<td><br></td>
+ *  	<td>base_cur_amt_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
+ *  </tr>
+ *  <tr bgcolor="Moccasin">
+ *  	<td><br></td>
+ *  	<td>base_cur_inc_tax_amt_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
+ *  </tr>
+ *  <tr >
+ *  	<td><br></td>
+ *  	<td>base_cur_tax_amt_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
+ *  </tr>
+ *  <tr bgcolor="Moccasin">
+ *  	<td><br></td>
+ *  	<td>ptax_cur_upri_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5060.UpriR}</td>
+ *  </tr>
+ *  <tr >
+ *  	<td><br></td>
+ *  	<td>ptax_cur_amt_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
+ *  </tr>
+ *  <tr bgcolor="Moccasin">
+ *  	<td><br></td>
+ *  	<td>ptax_cur_inc_tax_amt_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
+ *  </tr>
+ *  <tr >
+ *  	<td><br></td>
+ *  	<td>ptax_cur_tax_amt_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
+ *  </tr>
+ *  <tr bgcolor="Moccasin">
+ *  	<td><br></td>
+ *  	<td>bill_crryovr_times</td>
+ *  	<td>Billing carry-over count</td>
+ *  	<td>Number</td>
+ *  	<td>[{@link mcframe.commonMA.meta.MA_META#CRRYOVR_TIMES CRRYOVR_TIMES}]</td>
+ *  	<td><br></td>
+ *  </tr>
+ *  <tr >
+ *  	<td><br></td>
+ *  	<td>gd_cd</td>
+ *  	<td>Grading cd.</td>
+ *  	<td>String</td>
+ *  	<td>[{@link mcframe.commonMA.meta.MA_META#STK_GD_CD STK_GD_CD}]</td>
+ *  	<td><br></td>
+ *  </tr>
+ *  <tr bgcolor="Moccasin">
+ *  	<td><br></td>
+ *  	<td>gd_nm</td>
+ *  	<td>Grading name</td>
+ *  	<td>String</td>
+ *  	<td>[{@link mcframe.commonMA.meta.MA_META#STK_GD_NM STK_GD_NM}]</td>
+ *  	<td><br></td>
+ *  </tr>
+ *  <tr >
+ *  	<td><br></td>
+ *  	<td>sno_num_flg</td>
+ *  	<td>Numbering SEIBAN No.</td>
+ *  	<td>Boolean</td>
+ *  	<td>[{@link mcframe.commonMA.meta.MA_META#FLG FLG}]</td>
+ *  	<td><br></td>
+ *  </tr>
+ *  <tr bgcolor="Moccasin">
+ *  	<td><br></td>
+ *  	<td>sno_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5070.SnoR}</td>
+ *  </tr>
+ *  <tr >
+ *  	<td><br></td>
+ *  	<td>set_itm_grp_no</td>
+ *  	<td>Assortment group No.</td>
+ *  	<td>Number</td>
+ *  	<td>[{@link mcframe.commonMA.meta.MA_META#SET_ITM_GRP_NO SET_ITM_GRP_NO}]</td>
+ *  	<td><br></td>
+ *  </tr>
+ *  <tr bgcolor="Moccasin">
+ *  	<td><br></td>
+ *  	<td>ship_rqst_dt_p</td>
+ *  	<td><br></td>
+ *  	<td>InnerRow</td>
+ *  	<td><br></td>
+ *  	<td>{@link mcframe.clientMAUB.MAUBP5320.YmdHmR}</td>
+ *  </tr>
+ *  <tr >
+ *  	<td><br></td>
  *  	<td>dlv_rqst_dt_p</td>
  *  	<td><br></td>
  *  	<td>InnerRow</td>
@@ -468,182 +596,6 @@ import mcframe.commonCore.annotation.EI;
  *  	<td>String</td>
  *  	<td>[{@link mcframe.commonMA.meta.MA_META#DAY_WEEK_TYP_NM DAY_WEEK_TYP_NM}]</td>
  *  	<td><br></td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>cost_upri_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5060.UpriR}</td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>cost_amt_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>iv_upri_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5060.UpriR}</td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>iv_amt_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>prof_rate</td>
- *  	<td>Gross profit rate</td>
- *  	<td>Number</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#PER PER}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>wtax_rate</td>
- *  	<td>Withholding tax rate</td>
- *  	<td>Number</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#WTAX_RATE WTAX_RATE}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>wtax_amt_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>base_cur_upri_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5060.UpriR}</td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>base_cur_amt_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>base_cur_inc_tax_amt_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>base_cur_tax_amt_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>ptax_cur_upri_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5060.UpriR}</td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>ptax_cur_amt_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>ptax_cur_inc_tax_amt_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>ptax_cur_tax_amt_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5050.AmtR}</td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>bill_crryovr_times</td>
- *  	<td>Billing carry-over count</td>
- *  	<td>Number</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#CRRYOVR_TIMES CRRYOVR_TIMES}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>gd_cd</td>
- *  	<td>Grading cd.</td>
- *  	<td>String</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#STK_GD_CD STK_GD_CD}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>gd_nm</td>
- *  	<td>Grading name</td>
- *  	<td>String</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#STK_GD_NM STK_GD_NM}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>sno_num_flg</td>
- *  	<td>Numbering SEIBAN No.</td>
- *  	<td>Boolean</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#FLG FLG}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>sno_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5070.SnoR}</td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>set_itm_grp_no</td>
- *  	<td>Assortment group No.</td>
- *  	<td>Number</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#SET_ITM_GRP_NO SET_ITM_GRP_NO}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>ship_rqst_dt_p</td>
- *  	<td><br></td>
- *  	<td>InnerRow</td>
- *  	<td><br></td>
- *  	<td>{@link mcframe.clientMAUB.MAUBP5320.YmdHmR}</td>
  *  </tr>
  *  <tr bgcolor="Moccasin">
  *  	<td><br></td>
@@ -1541,46 +1493,6 @@ import mcframe.commonCore.annotation.EI;
  *  	<td>[{@link mcframe.commonMA.meta.MA_META#FLG FLG}]</td>
  *  	<td><br></td>
  *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>mst_memo1</td>
- *  	<td><br></td>
- *  	<td>String</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#MST_MEMO1 MST_MEMO1}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>mst_memo2</td>
- *  	<td><br></td>
- *  	<td>String</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#MST_MEMO2 MST_MEMO2}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>mst_memo3</td>
- *  	<td><br></td>
- *  	<td>String</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#MST_MEMO3 MST_MEMO3}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr >
- *  	<td><br></td>
- *  	<td>mst_memo4</td>
- *  	<td><br></td>
- *  	<td>String</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#MST_MEMO4 MST_MEMO4}]</td>
- *  	<td><br></td>
- *  </tr>
- *  <tr bgcolor="Moccasin">
- *  	<td><br></td>
- *  	<td>mst_memo5</td>
- *  	<td><br></td>
- *  	<td>String</td>
- *  	<td>[{@link mcframe.commonMA.meta.MA_META#MST_MEMO5 MST_MEMO5}]</td>
- *  	<td><br></td>
- *  </tr>
  * </table>
  *
  * <br>
@@ -1611,13 +1523,13 @@ public class DtlR extends DtlR_MC_A {
 		return row;
 	}
 
-//FMCB CUSTOM START
 	/**
 	 * コンストラクタです。
 	 */
 	public DtlR(ConstMetaList<? extends DtlR> metas) {
 		super(metas);
-		tax_fix_flg(true);
 	}
+//FMCB CUSTOM START
+
 //FMCB CUSTOM END
 }

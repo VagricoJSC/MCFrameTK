@@ -103,8 +103,8 @@ public class MSBBPA_ShipItmCompSrch extends MSBBPA_ShipItmCompSrch_MC {
 		}
 		
 		// 受注登録の明細一覧を更新
-		MCTable<?> sloDtlTable = sloRegPanel.getDtlTable();
-		updateSloDtlTable(sloDtlTable);
+		// MCTable<?> sloDtlTable = sloRegPanel.getDtlTable();
+		// updateSloDtlTable(sloDtlTable);
 		
 		// 画面をクローズ
 		statusClear();

@@ -25,7 +25,6 @@ import mcframe.clientMSBB.MSBBP1210.MSBBP_SloReg.MS_MSBBL1210_Ins01Caller;
 import mcframe.clientMSBB.MSBBP1210.MSBBP_SloReg.MS_MSBBL1210_Upd01Caller;
 import mcframe.clientMSBB.MSBBP1210.MSBBP_SloReg.MS_MSBBL1210_Del01Caller;
 import mcframe.clientMSBB.MSBBP1210.MSBBP_SloReg.MS_MSBBL1210_Sprt01Caller;
-import mcframe.clientMSBB.MSBBP1210.MSBBP_SloReg.MS_MSBBL1210_ExpByKey01Caller;
 
 /**
  * 画面"MSBBP_SloReg"パネルクラスです。<p>
@@ -121,28 +120,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	// [Hdr]ブロック関連のField定義
 	public MCPanel HdrPanel = null;
 	// [Hdr]ブロックの項目のField定義
-	public MCLabel Hdr_addon_wrk_no_Label = null;
-	/**
-	 * Work no. 案件NO.<p>
-	 *
-	 */
-	public MCTextField Hdr_addon_wrk_no = null;
-	public MCLabel Hdr_slo_no_Label = null;
-	/**
-	 * Sales order No. 受注ＮＯ.<p>
-	 *
-	 */
-	public MCTextField Hdr_slo_no = null;
-	/**
-	 * Sales order rev. number 受注改訂番号.<p>
-	 *
-	 */
-	public MCNumberField Hdr_slo_rev = null;
-	/**
-	 * Latest 最新.<p>
-	 *
-	 */
-	public MCCheckBox Hdr_latest_flg = null;
 	public MCLabel Hdr_trd_cd_Label = null;
 	/**
 	 * Transaction cd. 取引ＣＤ.<p>
@@ -164,15 +141,25 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 *
 	 */
 	public MCTextField Hdr_srch_tgt_no = null;
-	public MCLabel Hdr_slo_aprv_dt_Label = null;
+	public MCLabel Hdr_slo_no_Label = null;
 	/**
-	 * Sales order date 受注日（承認した日）.<p>
+	 * Sales order No. 受注ＮＯ.<p>
 	 *
 	 */
-	public MCDateField Hdr_slo_aprv_dt = null;
+	public MCTextField Hdr_slo_no = null;
+	/**
+	 * Sales order rev. number 受注改訂番号.<p>
+	 *
+	 */
+	public MCNumberField Hdr_slo_rev = null;
+	/**
+	 * Latest 最新.<p>
+	 *
+	 */
+	public MCCheckBox Hdr_latest_flg = null;
 	public MCLabel Hdr_slo_dt_Label = null;
 	/**
-	 * Sales order date 受注登録日.<p>
+	 * Sales order date 受注日.<p>
 	 *
 	 */
 	public MCDateField Hdr_slo_dt = null;
@@ -229,8 +216,8 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 *
 	 */
 	public MCCheckBox Hdr_edi_flg = null;
-	public mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H Hdr_dlv_p_PPanel;
-	public MCTextComboBox Hdr_dlv_cd;	// [Hdr]の[dlv_p.bp_cd]を[Hdr_dlv_cd]としてエイリアス定義。
+	public mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H Hdr_dlv_p_PPanel;
+	public MCTextField Hdr_dlv_cd;	// [Hdr]の[dlv_p.bp_cd]を[Hdr_dlv_cd]としてエイリアス定義。
 	public MCTextField Hdr_dlv_nm;	// [Hdr]の[dlv_p.bp_nm]を[Hdr_dlv_nm]としてエイリアス定義。
 	public MCCheckBox Hdr_dlv_sundry_flg;	// [Hdr]の[dlv_p.dlv_sundry_flg]を[Hdr_dlv_sundry_flg]としてエイリアス定義。
 	public MCCheckBox Hdr_pri_prnt_flg;	// [Hdr]の[dlv_p.pri_prnt_flg]を[Hdr_pri_prnt_flg]としてエイリアス定義。
@@ -542,12 +529,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	public MCNumberField Hdr_ttl_amt;	// [Hdr]の[ttl_amt_p.amt]を[Hdr_ttl_amt]としてエイリアス定義。
 	public mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H Hdr_ttl_amt_no_cost_p_PPanel;
 	public MCNumberField Hdr_ttl_amt_no_cost;	// [Hdr]の[ttl_amt_no_cost_p.amt]を[Hdr_ttl_amt_no_cost]としてエイリアス定義。
-	public MCLabel Hdr_trd_cur_amt_no_dscnt_Label = null;
-	/**
-	 * Amount (Transaction currency) 取引通貨金額.<p>
-	 *
-	 */
-	public MCNumberField Hdr_trd_cur_amt_no_dscnt = null;
 	public mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H Hdr_trd_cur_amt_p_PPanel;
 	public MCNumberField Hdr_trd_cur_amt;	// [Hdr]の[trd_cur_amt_p.amt]を[Hdr_trd_cur_amt]としてエイリアス定義。
 	public mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H Hdr_trd_cur_inc_tax_amt_p_PPanel;
@@ -874,7 +855,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * Entry function name 登録機能名.<p>
 	 *
 	 */
-	public MCTextComboBox Hdr_ins_func_nm = null;
+	public MCTextField Hdr_ins_func_nm = null;
 	public MCLabel Hdr_upd_usr_id_Label = null;
 	/**
 	 * Update user ID 更新ユーザＩＤ.<p>
@@ -932,498 +913,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 *
 	 */
 	public MCTextComboBox Hdr_dlv_day_week_typ_nm = null;
-	public MCLabel Hdr_frc_rsn_cd_Label = null;
-	/**
-	 * Free reason 無償理由ＣＤ.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_frc_rsn_cd = null;
-	/**
-	 * Free reason name 無償理由.<p>
-	 *
-	 */
-	public MCTextField Hdr_frc_rsn_cd_nm = null;
-	public MCLabel Hdr_sls_cond_typ_Label = null;
-	/**
-	 * Sales condition cd. 売上条件区分ＣＤ.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_sls_cond_typ = null;
-	/**
-	 * Sales condition name 売上条件区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_sales_cond_nm = null;
-	public MCLabel Hdr_sls_dt_Label = null;
-	/**
-	 * Sales date 売上日.<p>
-	 *
-	 */
-	public MCDateField Hdr_sls_dt = null;
-	/**
-	 *  出荷帳票得意先名印字しない.<p>
-	 *
-	 */
-	public MCCheckBox Hdr_ship_prnt_no_cst_nm_flg = null;
-	public MCLabel Hdr_src_wrk_no_Label = null;
-	/**
-	 *  元案件ＮＯ.<p>
-	 *
-	 */
-	public MCTextField Hdr_src_wrk_no = null;
-	public MCLabel Hdr_zoho_sls_schd_no_Label = null;
-	/**
-	 *  ＺＯＨＯ販売予定ＮＯ.<p>
-	 *
-	 */
-	public MCTextField Hdr_zoho_sls_schd_no = null;
-	/**
-	 *  受注最終出荷売上.<p>
-	 *
-	 */
-	public MCCheckBox Hdr_slo_last_sls_flg = null;
-	public mcframe.clientMAUB.MAUBP0030.MAUBP_Itm_H Hdr_par_itm_p_PPanel;
-	public MCTextField Hdr_par_itm_cd;	// [Hdr]の[par_itm_p.itm_cd]を[Hdr_par_itm_cd]としてエイリアス定義。
-	public MCTextComboBox Hdr_par_itm_sub1;	// [Hdr]の[par_itm_p.itm_sub1]を[Hdr_par_itm_sub1]としてエイリアス定義。
-	public MCTextComboBox Hdr_par_itm_sub2;	// [Hdr]の[par_itm_p.itm_sub2]を[Hdr_par_itm_sub2]としてエイリアス定義。
-	public MCTextComboBox Hdr_par_itm_sub3;	// [Hdr]の[par_itm_p.itm_sub3]を[Hdr_par_itm_sub3]としてエイリアス定義。
-	public MCTextField Hdr_par_itm_nm;	// [Hdr]の[par_itm_p.itm_nm]を[Hdr_par_itm_nm]としてエイリアス定義。
-	public MCLabel Hdr_mst_memo1_Label = null;
-	/**
-	 *  コメント１.<p>
-	 *
-	 */
-	public MCTextField Hdr_mst_memo1 = null;
-	public MCLabel Hdr_mst_memo2_Label = null;
-	/**
-	 *  コメント２.<p>
-	 *
-	 */
-	public MCTextField Hdr_mst_memo2 = null;
-	public MCLabel Hdr_mst_memo3_Label = null;
-	/**
-	 *  コメント３.<p>
-	 *
-	 */
-	public MCTextField Hdr_mst_memo3 = null;
-	public MCLabel Hdr_mst_memo4_Label = null;
-	/**
-	 *  コメント４.<p>
-	 *
-	 */
-	public MCTextField Hdr_mst_memo4 = null;
-	public MCLabel Hdr_mst_memo5_Label = null;
-	/**
-	 *  コメント５.<p>
-	 *
-	 */
-	public MCTextField Hdr_mst_memo5 = null;
-	public MCLabel Hdr_hdr_qty_Label = null;
-	/**
-	 *  数量（ヘッダ）.<p>
-	 *
-	 */
-	public MCNumberField Hdr_hdr_qty = null;
-	public MCLabel Hdr_surv_line_qty_Label = null;
-	/**
-	 *  測線数.<p>
-	 *
-	 */
-	public MCTextField Hdr_surv_line_qty = null;
-	public MCLabel Hdr_diameter_Label = null;
-	/**
-	 *  口径.<p>
-	 *
-	 */
-	public MCTextField Hdr_diameter = null;
-	/**
-	 * BOM explosion 構成展開.<p>
-	 *
-	 */
-	public MCButton Hdr_bom_exp_btn = null;
-	public MCLabel Hdr_match_key_Label = null;
-	/**
-	 *  照合キー.<p>
-	 *
-	 */
-	public MCTextField Hdr_match_key = null;
-	/**
-	 * Matching Expansion 照合展開.<p>
-	 *
-	 */
-	public MCButton Hdr_exp_match_btn = null;
-	public MCLabel Hdr_aprv_dt_Label = null;
-	/**
-	 *  更新日.<p>
-	 *
-	 */
-	public MCDateField Hdr_aprv_dt = null;
-	public MCLabel Hdr_rcpt_no_Label = null;
-	/**
-	 *  受付番号.<p>
-	 *
-	 */
-	public MCTextField Hdr_rcpt_no = null;
-	public MCLabel Hdr_appl_doc_no_Label = null;
-	/**
-	 *  申請書番号.<p>
-	 *
-	 */
-	public MCTextField Hdr_appl_doc_no = null;
-	public MCLabel Hdr_dlv_draw_no_Label = null;
-	/**
-	 *  納入図番号.<p>
-	 *
-	 */
-	public MCTextField Hdr_dlv_draw_no = null;
-	public MCLabel Hdr_slo_num_typ_Label = null;
-	/**
-	 *  注番区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_slo_num_typ = null;
-	/**
-	 *  注番区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_slo_num_typ_nm = null;
-	public MCLabel Hdr_slo_num_Label = null;
-	/**
-	 *  注文番号.<p>
-	 *
-	 */
-	public MCTextField Hdr_slo_num = null;
-	public MCLabel Hdr_paint_clr_Label = null;
-	/**
-	 *  塗色.<p>
-	 *
-	 */
-	public MCTextField Hdr_paint_clr = null;
-	public MCLabel Hdr_ship_sp_instr_typ_Label = null;
-	/**
-	 *  出荷特別指示区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_ship_sp_instr_typ = null;
-	/**
-	 *  出荷特別指示区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_ship_sp_instr_typ_nm = null;
-	public MCLabel Hdr_spec_dlv_note_typ_Label = null;
-	/**
-	 *  指定納品書区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_spec_dlv_note_typ = null;
-	/**
-	 *  指定納品書区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_spec_dlv_note_typ_nm = null;
-	public MCLabel Hdr_ord_dlv_dt_Label = null;
-	/**
-	 *  注文書納期.<p>
-	 *
-	 */
-	public MCDateField Hdr_ord_dlv_dt = null;
-	public MCLabel Hdr_mrkt_cd_Label = null;
-	/**
-	 *  市場ＣＤ.<p>
-	 *
-	 */
-	public MCTextField Hdr_mrkt_cd = null;
-	/**
-	 *  市場名.<p>
-	 *
-	 */
-	public MCTextField Hdr_mrkt_nm = null;
-	public MCLabel Hdr_cntry_sign_Label = null;
-	/**
-	 *  国別符号ＣＤ.<p>
-	 *
-	 */
-	public MCTextField Hdr_cntry_sign = null;
-	/**
-	 *  国別符号名.<p>
-	 *
-	 */
-	public MCTextField Hdr_cntry_sign_nm = null;
-	public MCLabel Hdr_ves_natl_Label = null;
-	/**
-	 *  船籍CD.<p>
-	 *
-	 */
-	public MCTextField Hdr_ves_natl = null;
-	/**
-	 *  船籍名.<p>
-	 *
-	 */
-	public MCTextField Hdr_ves_natl_nm = null;
-	public MCLabel Hdr_shipyard_cd_Label = null;
-	/**
-	 *  造船所CD.<p>
-	 *
-	 */
-	public MCTextField Hdr_shipyard_cd = null;
-	/**
-	 *  造船所名.<p>
-	 *
-	 */
-	public MCTextField Hdr_shipyard_nm = null;
-	public MCLabel Hdr_ves_no_Label = null;
-	/**
-	 *  船番.<p>
-	 *
-	 */
-	public MCTextField Hdr_ves_no = null;
-	public MCLabel Hdr_ves_nm_Label = null;
-	/**
-	 *  船名.<p>
-	 *
-	 */
-	public MCTextField Hdr_ves_nm = null;
-	public MCLabel Hdr_tonnage_Label = null;
-	/**
-	 *  屯数.<p>
-	 *
-	 */
-	public MCTextField Hdr_tonnage = null;
-	public MCLabel Hdr_ves_typ_Label = null;
-	/**
-	 *  船種.<p>
-	 *
-	 */
-	public MCTextField Hdr_ves_typ = null;
-	public MCLabel Hdr_insp_std_Label = null;
-	/**
-	 *  検査規格.<p>
-	 *
-	 */
-	public MCTextField Hdr_insp_std = null;
-	public MCLabel Hdr_royalty_trg_amt_Label = null;
-	/**
-	 *  ロイヤリティ対象金額.<p>
-	 *
-	 */
-	public MCNumberField Hdr_royalty_trg_amt = null;
-	public MCLabel Hdr_royalty_psppl_Label = null;
-	/**
-	 *  ロイヤリティ支払先.<p>
-	 *
-	 */
-	public MCTextField Hdr_royalty_psppl = null;
-	public MCLabel Hdr_ins_loc_1_Label = null;
-	/**
-	 *  設置場所1.<p>
-	 *
-	 */
-	public MCTextField Hdr_ins_loc_1 = null;
-	public MCLabel Hdr_ins_loc_2_Label = null;
-	/**
-	 *  設置場所2.<p>
-	 *
-	 */
-	public MCTextField Hdr_ins_loc_2 = null;
-	public MCLabel Hdr_sfi_no_Label = null;
-	/**
-	 *  SFI番号.<p>
-	 *
-	 */
-	public MCTextField Hdr_sfi_no = null;
-	public MCLabel Hdr_ps_sal_aft_dt_Label = null;
-	/**
-	 *  装備後売上日.<p>
-	 *
-	 */
-	public MCDateField Hdr_ps_sal_aft_dt = null;
-	public MCLabel Hdr_wit_insp_typ_Label = null;
-	/**
-	 *  立会検査有無区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_wit_insp_typ = null;
-	/**
-	 *  立会検査有無区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_wit_insp_typ_nm = null;
-	public MCLabel Hdr_equip_typ_Label = null;
-	/**
-	 *  装備要否区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_equip_typ = null;
-	/**
-	 *  装備要否区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_equip_typ_nm = null;
-	public MCLabel Hdr_spec_doc_typ_Label = null;
-	/**
-	 *  仕様書区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_spec_doc_typ = null;
-	/**
-	 *  仕様書区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_spec_doc_typ_nm = null;
-	public MCLabel Hdr_model_jp_en_typ_Label = null;
-	/**
-	 *  型式和英区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_model_jp_en_typ = null;
-	/**
-	 *  型式和英区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_model_jp_en_typ_nm = null;
-	public MCLabel Hdr_insp_rep_typ_Label = null;
-	/**
-	 *  検査成績書区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_insp_rep_typ = null;
-	/**
-	 *  検査成績書区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_insp_rep_typ_nm = null;
-	public MCLabel Hdr_insp_rep_qty_Label = null;
-	/**
-	 *  検査成績書部数.<p>
-	 *
-	 */
-	public MCNumberField Hdr_insp_rep_qty = null;
-	public MCLabel Hdr_cons_draw_typ_Label = null;
-	/**
-	 *  協議図区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_cons_draw_typ = null;
-	/**
-	 *  協議図区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_cons_draw_typ_nm = null;
-	public MCLabel Hdr_cons_draw_qty_Label = null;
-	/**
-	 *  協議図部数.<p>
-	 *
-	 */
-	public MCNumberField Hdr_cons_draw_qty = null;
-	public MCLabel Hdr_const_draw_typ_Label = null;
-	/**
-	 *  工事図区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_const_draw_typ = null;
-	/**
-	 *  工事図区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_const_draw_typ_nm = null;
-	public MCLabel Hdr_const_draw_qty_Label = null;
-	/**
-	 *  工事図部数.<p>
-	 *
-	 */
-	public MCNumberField Hdr_const_draw_qty = null;
-	public MCLabel Hdr_comp_draw_typ_Label = null;
-	/**
-	 *  完成図区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_comp_draw_typ = null;
-	/**
-	 *  完成図区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_comp_draw_typ_nm = null;
-	public MCLabel Hdr_comp_draw_qty_Label = null;
-	/**
-	 *  完成図部数.<p>
-	 *
-	 */
-	public MCNumberField Hdr_comp_draw_qty = null;
-	public MCLabel Hdr_inst_manual_typ_Label = null;
-	/**
-	 *  取扱説明書区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_inst_manual_typ = null;
-	/**
-	 *  取扱説明書区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_inst_manual_typ_nm = null;
-	public MCLabel Hdr_inst_manual_qty_Label = null;
-	/**
-	 *  取扱説明書部数.<p>
-	 *
-	 */
-	public MCNumberField Hdr_inst_manual_qty = null;
-	public MCLabel Hdr_aprv_draw_typ_Label = null;
-	/**
-	 *  承認図区分.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_aprv_draw_typ = null;
-	/**
-	 *  承認図区分名.<p>
-	 *
-	 */
-	public MCTextField Hdr_aprv_draw_typ_nm = null;
-	public MCLabel Hdr_aprv_draw_qty_Label = null;
-	/**
-	 *  承認図部数.<p>
-	 *
-	 */
-	public MCNumberField Hdr_aprv_draw_qty = null;
-	public MCLabel Hdr_slo_cng_rsn_Label = null;
-	/**
-	 *  受注変更理由.<p>
-	 *
-	 */
-	public MCTextField Hdr_slo_cng_rsn = null;
-	public MCLabel Hdr_main_draw_no_Label = null;
-	/**
-	 *  代表図番.<p>
-	 *
-	 */
-	public MCTextField Hdr_main_draw_no = null;
-	public MCLabel Hdr_jip_slo_typ_Label = null;
-	/**
-	 *  受注種別.<p>
-	 *
-	 */
-	public MCTextComboBox Hdr_jip_slo_typ = null;
-	/**
-	 *  受注種別名.<p>
-	 *
-	 */
-	public MCTextField Hdr_jip_slo_typ_nm = null;
-	public MCLabel Hdr_const_fnsh_amt_Label = null;
-	/**
-	 *  工事完了金額.<p>
-	 *
-	 */
-	public MCNumberField Hdr_const_fnsh_amt = null;
-	public MCLabel Hdr_const_recv_no_Label = null;
-	/**
-	 *  工事要領書番号.<p>
-	 *
-	 */
-	public MCTextField Hdr_const_recv_no = null;
-	public MCLabel Hdr_wrk_pj_nm_Label = null;
-	/**
-	 *  案件名.<p>
-	 *
-	 */
-	public MCTextField Hdr_wrk_pj_nm = null;
 	// [Hdr2]ブロック関連のField定義
 	public MCPanel Hdr2Panel = null;
 	// [Hdr2]ブロックの項目のField定義
@@ -1617,36 +1106,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 */
 	public MCColumnConfig columnDtl_vmi_flg = null;
 	/**
-	 * List price 定価.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_list_pri = null;
-	/**
-	 * Wholesale unit price 仕切単価.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_wl_sale_upri = null;
-	/**
-	 * Unit price type 単価区分.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_upri_typ = null;
-	/**
-	 * Unit price type name 単価区分名.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_upri_typ_nm = null;
-	/**
-	 * Ratio (%) 掛率（％）.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_upri_rate = null;
-	/**
-	 * Wholesale unit price 値引額.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_dscnt_amt = null;
-	/**
 	 * Transaction unit cd. 取引単位ＣＤ.<p>
 	 *
 	 */
@@ -1704,19 +1163,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	public MCColumnConfig columnDtl_trd_cur_dscnt_amt;// [Dtl]の[trd_cur_upri_amt_p.trd_cur_dscnt_amt]を[columnDtl_trd_cur_dscnt_amt]としてエイリアス定義。
 	public MCColumnConfig columnDtl_dscnt_rsn_cd;// [Dtl]の[trd_cur_upri_amt_p.dscnt_rsn_cd]を[columnDtl_dscnt_rsn_cd]としてエイリアス定義。
 	public MCColumnConfig columnDtl_dscnt_rsn_nm;// [Dtl]の[trd_cur_upri_amt_p.dscnt_rsn_nm]を[columnDtl_dscnt_rsn_nm]としてエイリアス定義。
-	public mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D Dtl_dlv_rqst_dt_p_PPanel;
-	public MCColumnConfig columnDtl_dlv_rqst_dt;// [Dtl]の[dlv_rqst_dt_p.ymd]を[columnDtl_dlv_rqst_dt]としてエイリアス定義。
-	public MCColumnConfig columnDtl_dlv_rqst_hm;// [Dtl]の[dlv_rqst_dt_p.hm]を[columnDtl_dlv_rqst_hm]としてエイリアス定義。
-	/**
-	 * Day type 曜日区分.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_dlv_day_week_typ = null;
-	/**
-	 * Arrival day of week 着曜日.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_dlv_day_week_typ_nm = null;
 	public mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D Dtl_cost_upri_p_PPanel;
 	public MCColumnConfig columnDtl_cost_upri;// [Dtl]の[cost_upri_p.upri]を[columnDtl_cost_upri]としてエイリアス定義。
 	public mcframe.clientMAUB.MAUBP5050.MAUBP_Amt_D Dtl_cost_amt_p_PPanel;
@@ -1790,6 +1236,19 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	public mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D Dtl_ship_rqst_dt_p_PPanel;
 	public MCColumnConfig columnDtl_ship_rqst_dt;// [Dtl]の[ship_rqst_dt_p.ymd]を[columnDtl_ship_rqst_dt]としてエイリアス定義。
 	public MCColumnConfig columnDtl_ship_rqst_hm;// [Dtl]の[ship_rqst_dt_p.hm]を[columnDtl_ship_rqst_hm]としてエイリアス定義。
+	public mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D Dtl_dlv_rqst_dt_p_PPanel;
+	public MCColumnConfig columnDtl_dlv_rqst_dt;// [Dtl]の[dlv_rqst_dt_p.ymd]を[columnDtl_dlv_rqst_dt]としてエイリアス定義。
+	public MCColumnConfig columnDtl_dlv_rqst_hm;// [Dtl]の[dlv_rqst_dt_p.hm]を[columnDtl_dlv_rqst_hm]としてエイリアス定義。
+	/**
+	 * Day type 曜日区分.<p>
+	 *
+	 */
+	public MCColumnConfig columnDtl_dlv_day_week_typ = null;
+	/**
+	 * Arrival day of week 着曜日.<p>
+	 *
+	 */
+	public MCColumnConfig columnDtl_dlv_day_week_typ_nm = null;
 	/**
 	 * Scheduled sales date 売上予定日.<p>
 	 *
@@ -2293,31 +1752,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	public MCColumnConfig columnDtl_disp_seq = null;
 	public mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D Dtl_old_trd_cur_upri_p_PPanel;
 	public MCColumnConfig columnDtl_old_trd_cur_upri;// [Dtl]の[old_trd_cur_upri_p.upri]を[columnDtl_old_trd_cur_upri]としてエイリアス定義。
-	/**
-	 *  コメント１.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_mst_memo1 = null;
-	/**
-	 *  コメント２.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_mst_memo2 = null;
-	/**
-	 *  コメント３.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_mst_memo3 = null;
-	/**
-	 *  コメント４.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_mst_memo4 = null;
-	/**
-	 *  コメント５.<p>
-	 *
-	 */
-	public MCColumnConfig columnDtl_mst_memo5 = null;
 	// [Btn]ブロック関連のField定義
 	public MCPanel BtnPanel = null;
 	// [Btn]ブロックの項目のField定義
@@ -2348,11 +1782,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 *
 	 */
 	public MCButton Btn_rcopy = null;
-	/**
-	 * Partial Shipment 分納.<p>
-	 *
-	 */
-	public MCButton Btn_par_ship = null;
 	/**
 	 * Update 更新する.<p>
 	 *
@@ -2475,18 +1904,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MCCaller caller = createMS_MSBBL1210_Sprt01();
 		caller.exec();
 	}
-	/** [MS_MSBBL1210_ExpByKey01]のCallerの作成 */
-	protected MSBBP_SloReg.MS_MSBBL1210_ExpByKey01Caller createMS_MSBBL1210_ExpByKey01() {
-		MSBBP_SloReg.MS_MSBBL1210_ExpByKey01Caller<MSBBP_SloReg, MSBBP_SloReg.MS_MSBBL1210_ExpByKey01Bridge>
-		caller = ((MSBBP_SloReg)this).new MS_MSBBL1210_ExpByKey01Caller<MSBBP_SloReg, MSBBP_SloReg.MS_MSBBL1210_ExpByKey01Bridge>(
-					(MSBBP_SloReg)this, ((MSBBP_SloReg)this).new MS_MSBBL1210_ExpByKey01Bridge());
-		return caller;
-	}
-	/** [MS_MSBBL1210_ExpByKey01]の呼び出し */
-	protected void callMS_MSBBL1210_ExpByKey01() {
-		MCCaller caller = createMS_MSBBL1210_ExpByKey01();
-		caller.exec();
-	}
 	/** [Cnd]ブロックのコンテナField定義 */
 	private final mcframe.clientMSBB.MSBBP1210.CndR aCndR;
 	/** [Hdr]ブロックのコンテナField定義 */
@@ -2499,8 +1916,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	private final MCList<mcframe.clientMSBB.MSBBP1210.DtlSpecR> aDtlSpecL;
 	/** [UpriSrch]ブロックのコンテナField定義 */
 	private final MCList<mcframe.clientMSBB.MSBBP1210.UpriSrchR> aUpriSrchL;
-	/** [MatchKeySrch]ブロックのコンテナField定義 */
-	private final MCList<mcframe.clientMSBB.MSBBP1210.MatchKeySrchR> aMatchKeySrchL;
 
 	/**
 	 * 項目コピーによってaCndRを設定します。
@@ -2734,46 +2149,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * コピーによってaMatchKeySrchLを設定します。
-	 *
-	 * aMatchKeySrchLのインスタンスは変更されません。
-	 *
-	 * @param dataset MatchKeySrchL
-	 */
-	public void setMatchKeySrchL(MCList<mcframe.clientMSBB.MSBBP1210.MatchKeySrchR> aList) {
-		if (getMatchKeySrchL() != aList) {
-			getMatchKeySrchL().setAll(aList);
-		}
-	}
-
-	/**
-	 * [MatchKeySrch]ブロックのコンテナaMatchKeySrchLを返します。
-	 *
-	 * @return MatchKeySrchL
-	 */
-	public MCList<mcframe.clientMSBB.MSBBP1210.MatchKeySrchR> getMatchKeySrchL() {
-		return aMatchKeySrchL;
-	}
-
-	/**
-	 * aMatchKeySrchRを作成します。
-	 *
-	 * @return MatchKeySrchR
-	 */
-	public mcframe.clientMSBB.MSBBP1210.MatchKeySrchR createMatchKeySrchR() {
-		return mcframe.clientMSBB.MSBBP1210.MatchKeySrchR.create();
-	}
-
-	/**
-	 * aMatchKeySrchLを作成します。
-	 *
-	 * @return MatchKeySrchL
-	 */
-	public MCList<mcframe.clientMSBB.MSBBP1210.MatchKeySrchR> createMatchKeySrchL() {
-		return MCList.create(mcframe.clientMSBB.MSBBP1210.MatchKeySrchR.class);
-	}
-
-	/**
 	 * 保持するコンテナのListを返します。
 	 *
 	 * @return コンテナのList
@@ -2786,7 +2161,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if(!MCCollectionUtil.contains(ret, getDtlCompL())) ret.add(getDtlCompL());
 		if(!MCCollectionUtil.contains(ret, getDtlSpecL())) ret.add(getDtlSpecL());
 		if(!MCCollectionUtil.contains(ret, getUpriSrchL())) ret.add(getUpriSrchL());
-		if(!MCCollectionUtil.contains(ret, getMatchKeySrchL())) ret.add(getMatchKeySrchL());
 		return ret;
 	}
 
@@ -2806,7 +2180,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if(aCnt == getDtlCompL()) return "DtlComp";
 		if(aCnt == getDtlSpecL()) return "DtlSpec";
 		if(aCnt == getUpriSrchL()) return "UpriSrch";
-		if(aCnt == getMatchKeySrchL()) return "MatchKeySrch";
 		return super.getBlockId(aCnt);
 	}
 
@@ -2826,7 +2199,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if(bId.equals("DtlComp")) return getDtlCompL();
 		if(bId.equals("DtlSpec")) return getDtlSpecL();
 		if(bId.equals("UpriSrch")) return getUpriSrchL();
-		if(bId.equals("MatchKeySrch")) return getMatchKeySrchL();
 		return super.getContainer(bId);
 	}
 
@@ -2859,7 +2231,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		aDtlCompL = createDtlCompL();
 		aDtlSpecL = createDtlSpecL();
 		aUpriSrchL = createUpriSrchL();
-		aMatchKeySrchL = createMatchKeySrchL();
 
 	}
 
@@ -2877,7 +2248,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		aDtlCompL = createDtlCompL();
 		aDtlSpecL = createDtlSpecL();
 		aUpriSrchL = createUpriSrchL();
-		aMatchKeySrchL = createMatchKeySrchL();
 	}
 
 
@@ -2919,41 +2289,41 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [Hdr]ブロック関連の埋め込み画面Fieldとエイリアス定義されたGUI部品Fieldの初期化を行います。
 	 */
 	protected static void jbCreateHdr(MSBBP_SloReg p) {
-		p.Hdr_dlv_p_PPanel = mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.create(p.getHdrR().dlv_p());
+		p.Hdr_dlv_p_PPanel = mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.create(p.getHdrR().dlv_p());
 		p.Hdr_dlv_p_PPanel.setName("Hdr.dlv_p");
-		p.Hdr_dlv_cd = p.Hdr_dlv_p_PPanel.SloDlv_bp_cd;
+		p.Hdr_dlv_cd = p.Hdr_dlv_p_PPanel.Dlv_bp_cd;
 		p.Hdr_dlv_cd.addAliasName("Hdr.dlv_cd", p);
-		p.Hdr_dlv_nm = p.Hdr_dlv_p_PPanel.SloDlv_bp_nm;
+		p.Hdr_dlv_nm = p.Hdr_dlv_p_PPanel.Dlv_bp_nm;
 		p.Hdr_dlv_nm.addAliasName("Hdr.dlv_nm", p);
-		p.Hdr_dlv_sundry_flg = p.Hdr_dlv_p_PPanel.SloDlv_dlv_sundry_flg;
+		p.Hdr_dlv_sundry_flg = p.Hdr_dlv_p_PPanel.Dlv_dlv_sundry_flg;
 		p.Hdr_dlv_sundry_flg.addAliasName("Hdr.dlv_sundry_flg", p);
-		p.Hdr_pri_prnt_flg = p.Hdr_dlv_p_PPanel.SloDlv_pri_prnt_flg;
+		p.Hdr_pri_prnt_flg = p.Hdr_dlv_p_PPanel.Dlv_pri_prnt_flg;
 		p.Hdr_pri_prnt_flg.addAliasName("Hdr.pri_prnt_flg", p);
-		p.Hdr_dlv_lg_grp_cd = p.Hdr_dlv_p_PPanel.SloDlv_lg_grp_cd;
+		p.Hdr_dlv_lg_grp_cd = p.Hdr_dlv_p_PPanel.Dlv_lg_grp_cd;
 		p.Hdr_dlv_lg_grp_cd.addAliasName("Hdr.dlv_lg_grp_cd", p);
-		p.Hdr_dlv_lg_grp_nm = p.Hdr_dlv_p_PPanel.SloDlv_lg_grp_nm;
+		p.Hdr_dlv_lg_grp_nm = p.Hdr_dlv_p_PPanel.Dlv_lg_grp_nm;
 		p.Hdr_dlv_lg_grp_nm.addAliasName("Hdr.dlv_lg_grp_nm", p);
-		p.Hdr_dlv_cntry_cd = p.Hdr_dlv_p_PPanel.SloDlv_cntry_cd;
+		p.Hdr_dlv_cntry_cd = p.Hdr_dlv_p_PPanel.Dlv_cntry_cd;
 		p.Hdr_dlv_cntry_cd.addAliasName("Hdr.dlv_cntry_cd", p);
-		p.Hdr_dlv_cntry_nm = p.Hdr_dlv_p_PPanel.SloDlv_cntry_nm;
+		p.Hdr_dlv_cntry_nm = p.Hdr_dlv_p_PPanel.Dlv_cntry_nm;
 		p.Hdr_dlv_cntry_nm.addAliasName("Hdr.dlv_cntry_nm", p);
-		p.Hdr_dlv_zip_cd = p.Hdr_dlv_p_PPanel.SloDlv_zip_cd;
+		p.Hdr_dlv_zip_cd = p.Hdr_dlv_p_PPanel.Dlv_zip_cd;
 		p.Hdr_dlv_zip_cd.addAliasName("Hdr.dlv_zip_cd", p);
-		p.Hdr_dlv_addr1 = p.Hdr_dlv_p_PPanel.SloDlv_addr1;
+		p.Hdr_dlv_addr1 = p.Hdr_dlv_p_PPanel.Dlv_addr1;
 		p.Hdr_dlv_addr1.addAliasName("Hdr.dlv_addr1", p);
-		p.Hdr_dlv_addr2 = p.Hdr_dlv_p_PPanel.SloDlv_addr2;
+		p.Hdr_dlv_addr2 = p.Hdr_dlv_p_PPanel.Dlv_addr2;
 		p.Hdr_dlv_addr2.addAliasName("Hdr.dlv_addr2", p);
-		p.Hdr_dlv_addr3 = p.Hdr_dlv_p_PPanel.SloDlv_addr3;
+		p.Hdr_dlv_addr3 = p.Hdr_dlv_p_PPanel.Dlv_addr3;
 		p.Hdr_dlv_addr3.addAliasName("Hdr.dlv_addr3", p);
-		p.Hdr_dlv_addr4 = p.Hdr_dlv_p_PPanel.SloDlv_addr4;
+		p.Hdr_dlv_addr4 = p.Hdr_dlv_p_PPanel.Dlv_addr4;
 		p.Hdr_dlv_addr4.addAliasName("Hdr.dlv_addr4", p);
-		p.Hdr_dlv_tel = p.Hdr_dlv_p_PPanel.SloDlv_tel;
+		p.Hdr_dlv_tel = p.Hdr_dlv_p_PPanel.Dlv_tel;
 		p.Hdr_dlv_tel.addAliasName("Hdr.dlv_tel", p);
-		p.Hdr_dlv_fax = p.Hdr_dlv_p_PPanel.SloDlv_fax;
+		p.Hdr_dlv_fax = p.Hdr_dlv_p_PPanel.Dlv_fax;
 		p.Hdr_dlv_fax.addAliasName("Hdr.dlv_fax", p);
-		p.Hdr_dlv_cntct_dpt = p.Hdr_dlv_p_PPanel.SloDlv_dlv_cntct_dpt;
+		p.Hdr_dlv_cntct_dpt = p.Hdr_dlv_p_PPanel.Dlv_dlv_cntct_dpt;
 		p.Hdr_dlv_cntct_dpt.addAliasName("Hdr.dlv_cntct_dpt", p);
-		p.Hdr_dlv_cntct_psn = p.Hdr_dlv_p_PPanel.SloDlv_dlv_cntct_psn;
+		p.Hdr_dlv_cntct_psn = p.Hdr_dlv_p_PPanel.Dlv_dlv_cntct_psn;
 		p.Hdr_dlv_cntct_psn.addAliasName("Hdr.dlv_cntct_psn", p);
 		p.Hdr_tdlv_p_PPanel = mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.create(p.getHdrR().tdlv_p());
 		p.Hdr_tdlv_p_PPanel.setName("Hdr.tdlv_p");
@@ -3053,18 +2423,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_dt.addAliasName("Hdr.dlv_rqst_dt", p);
 		p.Hdr_dlv_rqst_hm = p.Hdr_dlv_rqst_p_PPanel.YmdHm_hm;
 		p.Hdr_dlv_rqst_hm.addAliasName("Hdr.dlv_rqst_hm", p);
-		p.Hdr_par_itm_p_PPanel = mcframe.clientMAUB.MAUBP0030.MAUBP_Itm_H.create(p.getHdrR().par_itm_p());
-		p.Hdr_par_itm_p_PPanel.setName("Hdr.par_itm_p");
-		p.Hdr_par_itm_cd = p.Hdr_par_itm_p_PPanel.Itm_itm_cd;
-		p.Hdr_par_itm_cd.addAliasName("Hdr.par_itm_cd", p);
-		p.Hdr_par_itm_sub1 = p.Hdr_par_itm_p_PPanel.Itm_itm_sub1;
-		p.Hdr_par_itm_sub1.addAliasName("Hdr.par_itm_sub1", p);
-		p.Hdr_par_itm_sub2 = p.Hdr_par_itm_p_PPanel.Itm_itm_sub2;
-		p.Hdr_par_itm_sub2.addAliasName("Hdr.par_itm_sub2", p);
-		p.Hdr_par_itm_sub3 = p.Hdr_par_itm_p_PPanel.Itm_itm_sub3;
-		p.Hdr_par_itm_sub3.addAliasName("Hdr.par_itm_sub3", p);
-		p.Hdr_par_itm_nm = p.Hdr_par_itm_p_PPanel.Itm_itm_nm;
-		p.Hdr_par_itm_nm.addAliasName("Hdr.par_itm_nm", p);
 	}
 
 	/**
@@ -3131,12 +2489,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_dscnt_rsn_cd.addAliasName("Dtl.dscnt_rsn_cd", p);
 		p.columnDtl_dscnt_rsn_nm = p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_dscnt_rsn_nm;
 		p.columnDtl_dscnt_rsn_nm.addAliasName("Dtl.dscnt_rsn_nm", p);
-		p.Dtl_dlv_rqst_dt_p_PPanel = mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.create(mcframe.clientMSBB.MSBBP1210.DtlR.$dlv_rqst_dt_p);
-		p.Dtl_dlv_rqst_dt_p_PPanel.setName("Dtl.dlv_rqst_dt_p");
-		p.columnDtl_dlv_rqst_dt = p.Dtl_dlv_rqst_dt_p_PPanel.columnYmdHm_ymd;
-		p.columnDtl_dlv_rqst_dt.addAliasName("Dtl.dlv_rqst_dt", p);
-		p.columnDtl_dlv_rqst_hm = p.Dtl_dlv_rqst_dt_p_PPanel.columnYmdHm_hm;
-		p.columnDtl_dlv_rqst_hm.addAliasName("Dtl.dlv_rqst_hm", p);
 		p.Dtl_cost_upri_p_PPanel = mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.create(mcframe.clientMSBB.MSBBP1210.DtlR.$cost_upri_p);
 		p.Dtl_cost_upri_p_PPanel.setName("Dtl.cost_upri_p");
 		p.columnDtl_cost_upri = p.Dtl_cost_upri_p_PPanel.columnUpri_upri;
@@ -3213,6 +2565,12 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_ship_rqst_dt.addAliasName("Dtl.ship_rqst_dt", p);
 		p.columnDtl_ship_rqst_hm = p.Dtl_ship_rqst_dt_p_PPanel.columnYmdHm_hm;
 		p.columnDtl_ship_rqst_hm.addAliasName("Dtl.ship_rqst_hm", p);
+		p.Dtl_dlv_rqst_dt_p_PPanel = mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.create(mcframe.clientMSBB.MSBBP1210.DtlR.$dlv_rqst_dt_p);
+		p.Dtl_dlv_rqst_dt_p_PPanel.setName("Dtl.dlv_rqst_dt_p");
+		p.columnDtl_dlv_rqst_dt = p.Dtl_dlv_rqst_dt_p_PPanel.columnYmdHm_ymd;
+		p.columnDtl_dlv_rqst_dt.addAliasName("Dtl.dlv_rqst_dt", p);
+		p.columnDtl_dlv_rqst_hm = p.Dtl_dlv_rqst_dt_p_PPanel.columnYmdHm_hm;
+		p.columnDtl_dlv_rqst_hm.addAliasName("Dtl.dlv_rqst_hm", p);
 		p.Dtl_ship_schd_dt_p_PPanel = mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.create(mcframe.clientMSBB.MSBBP1210.DtlR.$ship_schd_dt_p);
 		p.Dtl_ship_schd_dt_p_PPanel.setName("Dtl.ship_schd_dt_p");
 		p.columnDtl_ship_schd_dt = p.Dtl_ship_schd_dt_p_PPanel.columnYmdHm_ymd;
@@ -3445,17 +2803,17 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 	
 	
-	/** [Hdr_dlv_p_PPanel_SloDlv_bp_cd_ListPutter]の定義 */
-	private MCListPutter Hdr_dlv_p_PPanel_SloDlv_bp_cd_p = null;
+	/** [Hdr_dlv_p_PPanel_Dlv_bp_cd_ListPutter]の定義 */
+	private MCListPutter Hdr_dlv_p_PPanel_Dlv_bp_cd_p = null;
 
 	/**
-	 * [Hdr_dlv_p_PPanel_SloDlv_bp_cd_ListPutter]の取得
+	 * [Hdr_dlv_p_PPanel_Dlv_bp_cd_ListPutter]の取得
 	 */
-	protected MCListPutter getHdr_dlv_p_PPanel_SloDlv_bp_cd_ListPutter() {
-		if (Hdr_dlv_p_PPanel_SloDlv_bp_cd_p == null) {
-			Hdr_dlv_p_PPanel_SloDlv_bp_cd_p = createHdr_dlv_p_PPanel_SloDlv_bp_cd_ListPutter(Hdr_dlv_p_PPanel.SloDlv_bp_cd, "dlv_cd", "dlv_nm","dlv_sundry_flg","pri_prnt_flg","dlv_zip_cd","dlv_addr1","dlv_addr2","dlv_addr3","dlv_addr4","dlv_cntry_cd","dlv_cntry_nm","dlv_tel","dlv_fax","dlv_cntct_dpt","dlv_cntct_psn","dlv_lg_grp_cd","tdlv_req_flg","def_cst_cd","prnt_lcl_cd");
+	protected MCListPutter getHdr_dlv_p_PPanel_Dlv_bp_cd_ListPutter() {
+		if (Hdr_dlv_p_PPanel_Dlv_bp_cd_p == null) {
+			Hdr_dlv_p_PPanel_Dlv_bp_cd_p = createHdr_dlv_p_PPanel_Dlv_bp_cd_ListPutter(Hdr_dlv_p_PPanel.Dlv_bp_cd, "dlv_cd", "dlv_nm","dlv_sundry_flg","pri_prnt_flg","dlv_zip_cd","dlv_addr1","dlv_addr2","dlv_addr3","dlv_addr4","dlv_cntry_cd","dlv_cntry_nm","dlv_tel","dlv_fax","dlv_cntct_dpt","dlv_cntct_psn","dlv_lg_grp_cd","tdlv_req_flg","def_cst_cd","prnt_lcl_cd");
 		}
-		return Hdr_dlv_p_PPanel_SloDlv_bp_cd_p;
+		return Hdr_dlv_p_PPanel_Dlv_bp_cd_p;
 	}
 	
 	
@@ -3541,7 +2899,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 */
 	protected MCListPutter getHdr_cst_cd_ListPutter() {
 		if (Hdr_cst_cd_p == null) {
-			Hdr_cst_cd_p = createHdr_cst_cd_ListPutter(Hdr_cst_cd, "cst_cd", "cst_nm","sls_usr_cd","dlv_cd","trd_cur_cd");
+			Hdr_cst_cd_p = createHdr_cst_cd_ListPutter(Hdr_cst_cd, "cst_cd", "cst_nm","sls_basis_typ","bp_sls_basis_typ","trd_cur_cd","tterm_cd1","tterm_cd2","tterm_cd3","acst_cd","acst_nm","cst_iv_flg","sls_amt_rnd_typ","sls_tax_rnd_typ","sls_upri_cng_flg","cst_usr_cd","cst_dpt_cd","ar_dpt_typ","lnk_ar_dpt_cd","sls_upri_req_typ","ship_schd_split_typ","cst_bill_crryovr_times","hdr_not_lg_mix_flg","hdr_not_lot_mix_flg","hdr_not_sublot_mix_flg");
 
 		}
 		return Hdr_cst_cd_p;
@@ -3772,21 +3130,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 	
 	
-	/** [Hdr_ins_func_nm_ListPutter]の定義 */
-	private MCListPutter Hdr_ins_func_nm_p = null;
-
-	/**
-	 * [Hdr_ins_func_nm_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_ins_func_nm_ListPutter() {
-		if (Hdr_ins_func_nm_p == null) {
-			Hdr_ins_func_nm_p = createHdr_ins_func_nm_ListPutter(Hdr_ins_func_nm, "ins_func_nm");
-
-		}
-		return Hdr_ins_func_nm_p;
-	}
-	
-	
 	/** [Hdr_dlv_day_week_typ_nm_ListPutter]の定義 */
 	private MCListPutter Hdr_dlv_day_week_typ_nm_p = null;
 
@@ -3799,246 +3142,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 
 		}
 		return Hdr_dlv_day_week_typ_nm_p;
-	}
-	
-	
-	/** [Hdr_frc_rsn_cd_ListPutter]の定義 */
-	private MCListPutter Hdr_frc_rsn_cd_p = null;
-
-	/**
-	 * [Hdr_frc_rsn_cd_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_frc_rsn_cd_ListPutter() {
-		if (Hdr_frc_rsn_cd_p == null) {
-			Hdr_frc_rsn_cd_p = createHdr_frc_rsn_cd_ListPutter(Hdr_frc_rsn_cd, "frc_rsn_cd", "frc_rsn_cd_nm");
-
-		}
-		return Hdr_frc_rsn_cd_p;
-	}
-	
-	
-	/** [Hdr_sls_cond_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_sls_cond_typ_p = null;
-
-	/**
-	 * [Hdr_sls_cond_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_sls_cond_typ_ListPutter() {
-		if (Hdr_sls_cond_typ_p == null) {
-			Hdr_sls_cond_typ_p = createHdr_sls_cond_typ_ListPutter(Hdr_sls_cond_typ, "sls_cond_typ", "sales_cond_nm");
-
-		}
-		return Hdr_sls_cond_typ_p;
-	}
-	
-	
-	/** [Hdr_slo_num_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_slo_num_typ_p = null;
-
-	/**
-	 * [Hdr_slo_num_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_slo_num_typ_ListPutter() {
-		if (Hdr_slo_num_typ_p == null) {
-			Hdr_slo_num_typ_p = createHdr_slo_num_typ_ListPutter(Hdr_slo_num_typ, "slo_num_typ", "slo_num_typ_nm");
-
-		}
-		return Hdr_slo_num_typ_p;
-	}
-	
-	
-	/** [Hdr_ship_sp_instr_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_ship_sp_instr_typ_p = null;
-
-	/**
-	 * [Hdr_ship_sp_instr_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_ship_sp_instr_typ_ListPutter() {
-		if (Hdr_ship_sp_instr_typ_p == null) {
-			Hdr_ship_sp_instr_typ_p = createHdr_ship_sp_instr_typ_ListPutter(Hdr_ship_sp_instr_typ, "ship_sp_instr_typ", "ship_sp_instr_typ_nm");
-
-		}
-		return Hdr_ship_sp_instr_typ_p;
-	}
-	
-	
-	/** [Hdr_spec_dlv_note_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_spec_dlv_note_typ_p = null;
-
-	/**
-	 * [Hdr_spec_dlv_note_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_spec_dlv_note_typ_ListPutter() {
-		if (Hdr_spec_dlv_note_typ_p == null) {
-			Hdr_spec_dlv_note_typ_p = createHdr_spec_dlv_note_typ_ListPutter(Hdr_spec_dlv_note_typ, "spec_dlv_note_typ", "spec_dlv_note_typ_nm");
-
-		}
-		return Hdr_spec_dlv_note_typ_p;
-	}
-	
-	
-	/** [Hdr_wit_insp_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_wit_insp_typ_p = null;
-
-	/**
-	 * [Hdr_wit_insp_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_wit_insp_typ_ListPutter() {
-		if (Hdr_wit_insp_typ_p == null) {
-			Hdr_wit_insp_typ_p = createHdr_wit_insp_typ_ListPutter(Hdr_wit_insp_typ, "wit_insp_typ", "wit_insp_typ_nm");
-
-		}
-		return Hdr_wit_insp_typ_p;
-	}
-	
-	
-	/** [Hdr_equip_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_equip_typ_p = null;
-
-	/**
-	 * [Hdr_equip_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_equip_typ_ListPutter() {
-		if (Hdr_equip_typ_p == null) {
-			Hdr_equip_typ_p = createHdr_equip_typ_ListPutter(Hdr_equip_typ, "equip_typ", "equip_typ_nm");
-
-		}
-		return Hdr_equip_typ_p;
-	}
-	
-	
-	/** [Hdr_spec_doc_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_spec_doc_typ_p = null;
-
-	/**
-	 * [Hdr_spec_doc_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_spec_doc_typ_ListPutter() {
-		if (Hdr_spec_doc_typ_p == null) {
-			Hdr_spec_doc_typ_p = createHdr_spec_doc_typ_ListPutter(Hdr_spec_doc_typ, "spec_doc_typ", "spec_doc_typ_nm");
-
-		}
-		return Hdr_spec_doc_typ_p;
-	}
-	
-	
-	/** [Hdr_model_jp_en_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_model_jp_en_typ_p = null;
-
-	/**
-	 * [Hdr_model_jp_en_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_model_jp_en_typ_ListPutter() {
-		if (Hdr_model_jp_en_typ_p == null) {
-			Hdr_model_jp_en_typ_p = createHdr_model_jp_en_typ_ListPutter(Hdr_model_jp_en_typ, "model_jp_en_typ", "model_jp_en_typ_nm");
-
-		}
-		return Hdr_model_jp_en_typ_p;
-	}
-	
-	
-	/** [Hdr_insp_rep_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_insp_rep_typ_p = null;
-
-	/**
-	 * [Hdr_insp_rep_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_insp_rep_typ_ListPutter() {
-		if (Hdr_insp_rep_typ_p == null) {
-			Hdr_insp_rep_typ_p = createHdr_insp_rep_typ_ListPutter(Hdr_insp_rep_typ, "insp_rep_typ", "insp_rep_typ_nm");
-
-		}
-		return Hdr_insp_rep_typ_p;
-	}
-	
-	
-	/** [Hdr_cons_draw_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_cons_draw_typ_p = null;
-
-	/**
-	 * [Hdr_cons_draw_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_cons_draw_typ_ListPutter() {
-		if (Hdr_cons_draw_typ_p == null) {
-			Hdr_cons_draw_typ_p = createHdr_cons_draw_typ_ListPutter(Hdr_cons_draw_typ, "cons_draw_typ", "cons_draw_typ_nm");
-
-		}
-		return Hdr_cons_draw_typ_p;
-	}
-	
-	
-	/** [Hdr_const_draw_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_const_draw_typ_p = null;
-
-	/**
-	 * [Hdr_const_draw_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_const_draw_typ_ListPutter() {
-		if (Hdr_const_draw_typ_p == null) {
-			Hdr_const_draw_typ_p = createHdr_const_draw_typ_ListPutter(Hdr_const_draw_typ, "const_draw_typ", "const_draw_typ_nm");
-
-		}
-		return Hdr_const_draw_typ_p;
-	}
-	
-	
-	/** [Hdr_comp_draw_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_comp_draw_typ_p = null;
-
-	/**
-	 * [Hdr_comp_draw_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_comp_draw_typ_ListPutter() {
-		if (Hdr_comp_draw_typ_p == null) {
-			Hdr_comp_draw_typ_p = createHdr_comp_draw_typ_ListPutter(Hdr_comp_draw_typ, "comp_draw_typ", "comp_draw_typ_nm");
-
-		}
-		return Hdr_comp_draw_typ_p;
-	}
-	
-	
-	/** [Hdr_inst_manual_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_inst_manual_typ_p = null;
-
-	/**
-	 * [Hdr_inst_manual_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_inst_manual_typ_ListPutter() {
-		if (Hdr_inst_manual_typ_p == null) {
-			Hdr_inst_manual_typ_p = createHdr_inst_manual_typ_ListPutter(Hdr_inst_manual_typ, "inst_manual_typ", "inst_manual_typ_nm");
-
-		}
-		return Hdr_inst_manual_typ_p;
-	}
-	
-	
-	/** [Hdr_aprv_draw_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_aprv_draw_typ_p = null;
-
-	/**
-	 * [Hdr_aprv_draw_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_aprv_draw_typ_ListPutter() {
-		if (Hdr_aprv_draw_typ_p == null) {
-			Hdr_aprv_draw_typ_p = createHdr_aprv_draw_typ_ListPutter(Hdr_aprv_draw_typ, "aprv_draw_typ", "aprv_draw_typ_nm");
-
-		}
-		return Hdr_aprv_draw_typ_p;
-	}
-	
-	
-	/** [Hdr_jip_slo_typ_ListPutter]の定義 */
-	private MCListPutter Hdr_jip_slo_typ_p = null;
-
-	/**
-	 * [Hdr_jip_slo_typ_ListPutter]の取得
-	 */
-	protected MCListPutter getHdr_jip_slo_typ_ListPutter() {
-		if (Hdr_jip_slo_typ_p == null) {
-			Hdr_jip_slo_typ_p = createHdr_jip_slo_typ_ListPutter(Hdr_jip_slo_typ, "jip_slo_typ", "jip_slo_typ_nm");
-
-		}
-		return Hdr_jip_slo_typ_p;
 	}
 	
 	
@@ -4065,7 +3168,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 */
 	protected MCListPutter getDtl_itm_p_PPanel_columnItm_itm_cd_ListPutter() {
 		if (Dtl_itm_p_PPanel_columnItm_itm_cd_p == null) {
-			Dtl_itm_p_PPanel_columnItm_itm_cd_p = createDtl_itm_p_PPanel_columnItm_itm_cd_ListPutter(Dtl_itm_p_PPanel.columnItm_itm_cd, "itm_cd", "itm_sub1","itm_sub2","itm_sub3","itm_nm","stk_mng_typ","asset_mng_typ_nm","asset_mng_typ","sundry_itm_flg","dscnt_itm_flg","base_unit_cd","base_unit_nm","base_unit_dec_place","base_unit_rnd_typ","trd_unit_nm","trd_unit_cd","trd_unit_dec_place","lot_mng_typ","lot_no_typ","sublot_mng_typ","sublot_no_typ","sno1_mng_typ","slo_sno1_flg","sno1_num_typ","sno2_mng_typ","slo_sno2_flg","sno2_num_typ","sno3_mng_typ","slo_sno3_flg","sno3_num_typ","sno4_mng_typ","slo_sno4_flg","sno4_num_typ","cntry_org_cd","cntry_org_nm","itm_bill_crryovr_times","slo_proc_flg","ver_flg","sls_upri_cng_flg","cst_itm_cd","cst_itm_nm","vmi_flg","iv_itm_nm","trd_cur_upri","wtax_rate","tax_cd","tax_nm","tax_rate","tax_typ","inc_tax_flg","trd_unit_conv_base_qty","trd_unit_conv_qty","trd_unit_qty","dscnt_rsn_cd","dscnt_rsn_nm","cost_upri","bill_crryovr_times","dest_cd1","dest_nm1","dest_cd2","dest_nm2","dest_cd3","dest_nm3","dlv_rqst_dt","dlv_rqst_hm","ship_rqst_dt","ship_rqst_hm","dlv_day_week_typ_nm","dlv_day_week_typ","via_dlv_typ_nm","via_dlv_typ","sls_cststk_flg","gd_nm","gd_cd","ship_schd_split_typ","alloc_scope_typ","alloc_typ","sls_upri_req_typ","def_ship_inst_typ","ship_inst_typ","ship_term_cd","ship_term_nm","def_proc_typ","proc_typ","dlv_cd","dlv_nm","dlv_sundry_flg","pri_prnt_flg","dlv_lg_grp_cd","dlv_lg_grp_nm","dlv_cntry_cd","dlv_cntry_nm","dlv_zip_cd","dlv_addr1","dlv_addr2","dlv_addr3","dlv_addr4","dlv_tel","dlv_fax","dlv_cntct_dpt","dlv_cntct_psn","prnt_lcl_cd","tdlv_req_flg","tdlv_cd","tdlv_nm","tdlv_sundry_flg","tdlv_lg_grp_cd","tdlv_lg_grp_nm","tdlv_cntry_cd","tdlv_cntry_nm","tdlv_zip_cd","tdlv_addr1","tdlv_addr2","tdlv_addr3","tdlv_addr4","tdlv_tel","tdlv_fax","tdlv_cntct_dpt","tdlv_cntct_psn","list_pri","wl_sale_upri","upri_typ","upri_typ_nm","upri_rate","trd_cur_dscnt_amt","trd_cur_amt");
+			Dtl_itm_p_PPanel_columnItm_itm_cd_p = createDtl_itm_p_PPanel_columnItm_itm_cd_ListPutter(Dtl_itm_p_PPanel.columnItm_itm_cd, "itm_cd", "itm_sub1","itm_sub2","itm_sub3","itm_nm","stk_mng_typ","asset_mng_typ_nm","asset_mng_typ","sundry_itm_flg","dscnt_itm_flg","base_unit_cd","base_unit_nm","base_unit_dec_place","base_unit_rnd_typ","trd_unit_nm","trd_unit_cd","trd_unit_dec_place","lot_mng_typ","lot_no_typ","sublot_mng_typ","sublot_no_typ","sno1_mng_typ","slo_sno1_flg","sno1_num_typ","sno2_mng_typ","slo_sno2_flg","sno2_num_typ","sno3_mng_typ","slo_sno3_flg","sno3_num_typ","sno4_mng_typ","slo_sno4_flg","sno4_num_typ","cntry_org_cd","cntry_org_nm","itm_bill_crryovr_times","slo_proc_flg","ver_flg","sls_upri_cng_flg","cst_itm_cd","cst_itm_nm","vmi_flg","iv_itm_nm","trd_cur_upri","wtax_rate","tax_cd","tax_nm","tax_rate","tax_typ","inc_tax_flg","trd_unit_conv_base_qty","trd_unit_conv_qty","trd_unit_qty","dscnt_rsn_cd","dscnt_rsn_nm","cost_upri","bill_crryovr_times","dest_cd1","dest_nm1","dest_cd2","dest_nm2","dest_cd3","dest_nm3","dlv_rqst_dt","dlv_rqst_hm","ship_rqst_dt","ship_rqst_hm","dlv_day_week_typ_nm","dlv_day_week_typ","via_dlv_typ_nm","via_dlv_typ","sls_cststk_flg","gd_nm","gd_cd","ship_schd_split_typ","alloc_scope_typ","alloc_typ","sls_upri_req_typ","def_ship_inst_typ","ship_inst_typ","ship_term_cd","ship_term_nm","def_proc_typ","proc_typ","dlv_cd","dlv_nm","dlv_sundry_flg","pri_prnt_flg","dlv_lg_grp_cd","dlv_lg_grp_nm","dlv_cntry_cd","dlv_cntry_nm","dlv_zip_cd","dlv_addr1","dlv_addr2","dlv_addr3","dlv_addr4","dlv_tel","dlv_fax","dlv_cntct_dpt","dlv_cntct_psn","prnt_lcl_cd","tdlv_req_flg","tdlv_cd","tdlv_nm","tdlv_sundry_flg","tdlv_lg_grp_cd","tdlv_lg_grp_nm","tdlv_cntry_cd","tdlv_cntry_nm","tdlv_zip_cd","tdlv_addr1","tdlv_addr2","tdlv_addr3","tdlv_addr4","tdlv_tel","tdlv_fax","tdlv_cntct_dpt","tdlv_cntct_psn");
 		}
 		return Dtl_itm_p_PPanel_columnItm_itm_cd_p;
 	}
@@ -4079,7 +3182,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 */
 	protected MCListPutter getDtl_itm_p_PPanel_columnItm_itm_sub1_ListPutter() {
 		if (Dtl_itm_p_PPanel_columnItm_itm_sub1_p == null) {
-			Dtl_itm_p_PPanel_columnItm_itm_sub1_p = createDtl_itm_p_PPanel_columnItm_itm_sub1_ListPutter(Dtl_itm_p_PPanel.columnItm_itm_sub1, "itm_sub1", "itm_sub2","itm_sub3","itm_nm","stk_mng_typ","asset_mng_typ_nm","asset_mng_typ","sundry_itm_flg","dscnt_itm_flg","base_unit_cd","base_unit_nm","base_unit_dec_place","base_unit_rnd_typ","trd_unit_nm","trd_unit_cd","trd_unit_dec_place","lot_mng_typ","lot_no_typ","sublot_mng_typ","sublot_no_typ","sno1_mng_typ","slo_sno1_flg","sno1_num_typ","sno2_mng_typ","slo_sno2_flg","sno2_num_typ","sno3_mng_typ","slo_sno3_flg","sno3_num_typ","sno4_mng_typ","slo_sno4_flg","sno4_num_typ","cntry_org_cd","cntry_org_nm","itm_bill_crryovr_times","slo_proc_flg","ver_flg","sls_upri_cng_flg","cst_itm_cd","cst_itm_nm","vmi_flg","iv_itm_nm","trd_cur_upri","wtax_rate","tax_cd","tax_nm","tax_rate","tax_typ","inc_tax_flg","trd_unit_conv_base_qty","trd_unit_conv_qty","trd_unit_qty","dscnt_rsn_cd","dscnt_rsn_nm","cost_upri","bill_crryovr_times","dest_cd1","dest_nm1","dest_cd2","dest_nm2","dest_cd3","dest_nm3","dlv_rqst_dt","dlv_rqst_hm","ship_rqst_dt","ship_rqst_hm","dlv_day_week_typ_nm","dlv_day_week_typ","via_dlv_typ_nm","via_dlv_typ","sls_cststk_flg","gd_nm","gd_cd","ship_schd_split_typ","alloc_scope_typ","alloc_typ","sls_upri_req_typ","def_ship_inst_typ","ship_inst_typ","ship_term_cd","ship_term_nm","def_proc_typ","proc_typ","dlv_cd","dlv_nm","dlv_sundry_flg","pri_prnt_flg","dlv_lg_grp_cd","dlv_lg_grp_nm","dlv_cntry_cd","dlv_cntry_nm","dlv_zip_cd","dlv_addr1","dlv_addr2","dlv_addr3","dlv_addr4","dlv_tel","dlv_fax","dlv_cntct_dpt","dlv_cntct_psn","prnt_lcl_cd","tdlv_req_flg","tdlv_cd","tdlv_nm","tdlv_sundry_flg","tdlv_lg_grp_cd","tdlv_lg_grp_nm","tdlv_cntry_cd","tdlv_cntry_nm","tdlv_zip_cd","tdlv_addr1","tdlv_addr2","tdlv_addr3","tdlv_addr4","tdlv_tel","tdlv_fax","tdlv_cntct_dpt","tdlv_cntct_psn","list_pri","wl_sale_upri","upri_typ","upri_typ_nm","upri_rate","trd_cur_dscnt_amt","trd_cur_amt");
+			Dtl_itm_p_PPanel_columnItm_itm_sub1_p = createDtl_itm_p_PPanel_columnItm_itm_sub1_ListPutter(Dtl_itm_p_PPanel.columnItm_itm_sub1, "itm_sub1", "itm_sub2","itm_sub3","itm_nm","stk_mng_typ","asset_mng_typ_nm","asset_mng_typ","sundry_itm_flg","dscnt_itm_flg","base_unit_cd","base_unit_nm","base_unit_dec_place","base_unit_rnd_typ","trd_unit_nm","trd_unit_cd","trd_unit_dec_place","lot_mng_typ","lot_no_typ","sublot_mng_typ","sublot_no_typ","sno1_mng_typ","slo_sno1_flg","sno1_num_typ","sno2_mng_typ","slo_sno2_flg","sno2_num_typ","sno3_mng_typ","slo_sno3_flg","sno3_num_typ","sno4_mng_typ","slo_sno4_flg","sno4_num_typ","cntry_org_cd","cntry_org_nm","itm_bill_crryovr_times","slo_proc_flg","ver_flg","sls_upri_cng_flg","cst_itm_cd","cst_itm_nm","vmi_flg","iv_itm_nm","trd_cur_upri","wtax_rate","tax_cd","tax_nm","tax_rate","tax_typ","inc_tax_flg","trd_unit_conv_base_qty","trd_unit_conv_qty","trd_unit_qty","dscnt_rsn_cd","dscnt_rsn_nm","cost_upri","bill_crryovr_times","dest_cd1","dest_nm1","dest_cd2","dest_nm2","dest_cd3","dest_nm3","dlv_rqst_dt","dlv_rqst_hm","ship_rqst_dt","ship_rqst_hm","dlv_day_week_typ_nm","dlv_day_week_typ","via_dlv_typ_nm","via_dlv_typ","sls_cststk_flg","gd_nm","gd_cd","ship_schd_split_typ","alloc_scope_typ","alloc_typ","sls_upri_req_typ","def_ship_inst_typ","ship_inst_typ","ship_term_cd","ship_term_nm","def_proc_typ","proc_typ","dlv_cd","dlv_nm","dlv_sundry_flg","pri_prnt_flg","dlv_lg_grp_cd","dlv_lg_grp_nm","dlv_cntry_cd","dlv_cntry_nm","dlv_zip_cd","dlv_addr1","dlv_addr2","dlv_addr3","dlv_addr4","dlv_tel","dlv_fax","dlv_cntct_dpt","dlv_cntct_psn","prnt_lcl_cd","tdlv_req_flg","tdlv_cd","tdlv_nm","tdlv_sundry_flg","tdlv_lg_grp_cd","tdlv_lg_grp_nm","tdlv_cntry_cd","tdlv_cntry_nm","tdlv_zip_cd","tdlv_addr1","tdlv_addr2","tdlv_addr3","tdlv_addr4","tdlv_tel","tdlv_fax","tdlv_cntct_dpt","tdlv_cntct_psn");
 		}
 		return Dtl_itm_p_PPanel_columnItm_itm_sub1_p;
 	}
@@ -4093,7 +3196,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 */
 	protected MCListPutter getDtl_itm_p_PPanel_columnItm_itm_sub2_ListPutter() {
 		if (Dtl_itm_p_PPanel_columnItm_itm_sub2_p == null) {
-			Dtl_itm_p_PPanel_columnItm_itm_sub2_p = createDtl_itm_p_PPanel_columnItm_itm_sub2_ListPutter(Dtl_itm_p_PPanel.columnItm_itm_sub2, "itm_sub2", "itm_sub3","itm_nm","stk_mng_typ","asset_mng_typ_nm","asset_mng_typ","sundry_itm_flg","dscnt_itm_flg","base_unit_cd","base_unit_nm","base_unit_dec_place","base_unit_rnd_typ","trd_unit_nm","trd_unit_cd","trd_unit_dec_place","lot_mng_typ","lot_no_typ","sublot_mng_typ","sublot_no_typ","sno1_mng_typ","slo_sno1_flg","sno1_num_typ","sno2_mng_typ","slo_sno2_flg","sno2_num_typ","sno3_mng_typ","slo_sno3_flg","sno3_num_typ","sno4_mng_typ","slo_sno4_flg","sno4_num_typ","cntry_org_cd","cntry_org_nm","itm_bill_crryovr_times","slo_proc_flg","ver_flg","sls_upri_cng_flg","cst_itm_cd","cst_itm_nm","vmi_flg","iv_itm_nm","trd_cur_upri","wtax_rate","tax_cd","tax_nm","tax_rate","tax_typ","inc_tax_flg","trd_unit_conv_base_qty","trd_unit_conv_qty","trd_unit_qty","dscnt_rsn_cd","dscnt_rsn_nm","cost_upri","bill_crryovr_times","dest_cd1","dest_nm1","dest_cd2","dest_nm2","dest_cd3","dest_nm3","dlv_rqst_dt","dlv_rqst_hm","ship_rqst_dt","ship_rqst_hm","dlv_day_week_typ_nm","dlv_day_week_typ","via_dlv_typ_nm","via_dlv_typ","sls_cststk_flg","gd_nm","gd_cd","ship_schd_split_typ","alloc_scope_typ","alloc_typ","sls_upri_req_typ","def_ship_inst_typ","ship_inst_typ","ship_term_cd","ship_term_nm","def_proc_typ","proc_typ","dlv_cd","dlv_nm","dlv_sundry_flg","pri_prnt_flg","dlv_lg_grp_cd","dlv_lg_grp_nm","dlv_cntry_cd","dlv_cntry_nm","dlv_zip_cd","dlv_addr1","dlv_addr2","dlv_addr3","dlv_addr4","dlv_tel","dlv_fax","dlv_cntct_dpt","dlv_cntct_psn","prnt_lcl_cd","tdlv_req_flg","tdlv_cd","tdlv_nm","tdlv_sundry_flg","tdlv_lg_grp_cd","tdlv_lg_grp_nm","tdlv_cntry_cd","tdlv_cntry_nm","tdlv_zip_cd","tdlv_addr1","tdlv_addr2","tdlv_addr3","tdlv_addr4","tdlv_tel","tdlv_fax","tdlv_cntct_dpt","tdlv_cntct_psn","list_pri","wl_sale_upri","upri_typ","upri_typ_nm","upri_rate","trd_cur_dscnt_amt","trd_cur_amt");
+			Dtl_itm_p_PPanel_columnItm_itm_sub2_p = createDtl_itm_p_PPanel_columnItm_itm_sub2_ListPutter(Dtl_itm_p_PPanel.columnItm_itm_sub2, "itm_sub2", "itm_sub3","itm_nm","stk_mng_typ","asset_mng_typ_nm","asset_mng_typ","sundry_itm_flg","dscnt_itm_flg","base_unit_cd","base_unit_nm","base_unit_dec_place","base_unit_rnd_typ","trd_unit_nm","trd_unit_cd","trd_unit_dec_place","lot_mng_typ","lot_no_typ","sublot_mng_typ","sublot_no_typ","sno1_mng_typ","slo_sno1_flg","sno1_num_typ","sno2_mng_typ","slo_sno2_flg","sno2_num_typ","sno3_mng_typ","slo_sno3_flg","sno3_num_typ","sno4_mng_typ","slo_sno4_flg","sno4_num_typ","cntry_org_cd","cntry_org_nm","itm_bill_crryovr_times","slo_proc_flg","ver_flg","sls_upri_cng_flg","cst_itm_cd","cst_itm_nm","vmi_flg","iv_itm_nm","trd_cur_upri","wtax_rate","tax_cd","tax_nm","tax_rate","tax_typ","inc_tax_flg","trd_unit_conv_base_qty","trd_unit_conv_qty","trd_unit_qty","dscnt_rsn_cd","dscnt_rsn_nm","cost_upri","bill_crryovr_times","dest_cd1","dest_nm1","dest_cd2","dest_nm2","dest_cd3","dest_nm3","dlv_rqst_dt","dlv_rqst_hm","ship_rqst_dt","ship_rqst_hm","dlv_day_week_typ_nm","dlv_day_week_typ","via_dlv_typ_nm","via_dlv_typ","sls_cststk_flg","gd_nm","gd_cd","ship_schd_split_typ","alloc_scope_typ","alloc_typ","sls_upri_req_typ","def_ship_inst_typ","ship_inst_typ","ship_term_cd","ship_term_nm","def_proc_typ","proc_typ","dlv_cd","dlv_nm","dlv_sundry_flg","pri_prnt_flg","dlv_lg_grp_cd","dlv_lg_grp_nm","dlv_cntry_cd","dlv_cntry_nm","dlv_zip_cd","dlv_addr1","dlv_addr2","dlv_addr3","dlv_addr4","dlv_tel","dlv_fax","dlv_cntct_dpt","dlv_cntct_psn","prnt_lcl_cd","tdlv_req_flg","tdlv_cd","tdlv_nm","tdlv_sundry_flg","tdlv_lg_grp_cd","tdlv_lg_grp_nm","tdlv_cntry_cd","tdlv_cntry_nm","tdlv_zip_cd","tdlv_addr1","tdlv_addr2","tdlv_addr3","tdlv_addr4","tdlv_tel","tdlv_fax","tdlv_cntct_dpt","tdlv_cntct_psn");
 		}
 		return Dtl_itm_p_PPanel_columnItm_itm_sub2_p;
 	}
@@ -4107,7 +3210,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 */
 	protected MCListPutter getDtl_itm_p_PPanel_columnItm_itm_sub3_ListPutter() {
 		if (Dtl_itm_p_PPanel_columnItm_itm_sub3_p == null) {
-			Dtl_itm_p_PPanel_columnItm_itm_sub3_p = createDtl_itm_p_PPanel_columnItm_itm_sub3_ListPutter(Dtl_itm_p_PPanel.columnItm_itm_sub3, "itm_sub3", "itm_nm","stk_mng_typ","asset_mng_typ_nm","asset_mng_typ","sundry_itm_flg","dscnt_itm_flg","base_unit_cd","base_unit_nm","base_unit_dec_place","base_unit_rnd_typ","trd_unit_nm","trd_unit_cd","trd_unit_dec_place","lot_mng_typ","lot_no_typ","sublot_mng_typ","sublot_no_typ","sno1_mng_typ","slo_sno1_flg","sno1_num_typ","sno2_mng_typ","slo_sno2_flg","sno2_num_typ","sno3_mng_typ","slo_sno3_flg","sno3_num_typ","sno4_mng_typ","slo_sno4_flg","sno4_num_typ","cntry_org_cd","cntry_org_nm","itm_bill_crryovr_times","slo_proc_flg","ver_flg","sls_upri_cng_flg","cst_itm_cd","cst_itm_nm","vmi_flg","iv_itm_nm","trd_cur_upri","wtax_rate","tax_cd","tax_nm","tax_rate","tax_typ","inc_tax_flg","trd_unit_conv_base_qty","trd_unit_conv_qty","trd_unit_qty","dscnt_rsn_cd","dscnt_rsn_nm","cost_upri","bill_crryovr_times","dest_cd1","dest_nm1","dest_cd2","dest_nm2","dest_cd3","dest_nm3","dlv_rqst_dt","dlv_rqst_hm","ship_rqst_dt","ship_rqst_hm","dlv_day_week_typ_nm","dlv_day_week_typ","via_dlv_typ_nm","via_dlv_typ","sls_cststk_flg","gd_nm","gd_cd","ship_schd_split_typ","alloc_scope_typ","alloc_typ","sls_upri_req_typ","def_ship_inst_typ","ship_inst_typ","ship_term_cd","ship_term_nm","def_proc_typ","proc_typ","dlv_cd","dlv_nm","dlv_sundry_flg","pri_prnt_flg","dlv_lg_grp_cd","dlv_lg_grp_nm","dlv_cntry_cd","dlv_cntry_nm","dlv_zip_cd","dlv_addr1","dlv_addr2","dlv_addr3","dlv_addr4","dlv_tel","dlv_fax","dlv_cntct_dpt","dlv_cntct_psn","prnt_lcl_cd","tdlv_req_flg","tdlv_cd","tdlv_nm","tdlv_sundry_flg","tdlv_lg_grp_cd","tdlv_lg_grp_nm","tdlv_cntry_cd","tdlv_cntry_nm","tdlv_zip_cd","tdlv_addr1","tdlv_addr2","tdlv_addr3","tdlv_addr4","tdlv_tel","tdlv_fax","tdlv_cntct_dpt","tdlv_cntct_psn","list_pri","wl_sale_upri","upri_typ","upri_typ_nm","upri_rate","trd_cur_dscnt_amt","trd_cur_amt");
+			Dtl_itm_p_PPanel_columnItm_itm_sub3_p = createDtl_itm_p_PPanel_columnItm_itm_sub3_ListPutter(Dtl_itm_p_PPanel.columnItm_itm_sub3, "itm_sub3", "itm_nm","stk_mng_typ","asset_mng_typ_nm","asset_mng_typ","sundry_itm_flg","dscnt_itm_flg","base_unit_cd","base_unit_nm","base_unit_dec_place","base_unit_rnd_typ","trd_unit_nm","trd_unit_cd","trd_unit_dec_place","lot_mng_typ","lot_no_typ","sublot_mng_typ","sublot_no_typ","sno1_mng_typ","slo_sno1_flg","sno1_num_typ","sno2_mng_typ","slo_sno2_flg","sno2_num_typ","sno3_mng_typ","slo_sno3_flg","sno3_num_typ","sno4_mng_typ","slo_sno4_flg","sno4_num_typ","cntry_org_cd","cntry_org_nm","itm_bill_crryovr_times","slo_proc_flg","ver_flg","sls_upri_cng_flg","cst_itm_cd","cst_itm_nm","vmi_flg","iv_itm_nm","trd_cur_upri","wtax_rate","tax_cd","tax_nm","tax_rate","tax_typ","inc_tax_flg","trd_unit_conv_base_qty","trd_unit_conv_qty","trd_unit_qty","dscnt_rsn_cd","dscnt_rsn_nm","cost_upri","bill_crryovr_times","dest_cd1","dest_nm1","dest_cd2","dest_nm2","dest_cd3","dest_nm3","dlv_rqst_dt","dlv_rqst_hm","ship_rqst_dt","ship_rqst_hm","dlv_day_week_typ_nm","dlv_day_week_typ","via_dlv_typ_nm","via_dlv_typ","sls_cststk_flg","gd_nm","gd_cd","ship_schd_split_typ","alloc_scope_typ","alloc_typ","sls_upri_req_typ","def_ship_inst_typ","ship_inst_typ","ship_term_cd","ship_term_nm","def_proc_typ","proc_typ","dlv_cd","dlv_nm","dlv_sundry_flg","pri_prnt_flg","dlv_lg_grp_cd","dlv_lg_grp_nm","dlv_cntry_cd","dlv_cntry_nm","dlv_zip_cd","dlv_addr1","dlv_addr2","dlv_addr3","dlv_addr4","dlv_tel","dlv_fax","dlv_cntct_dpt","dlv_cntct_psn","prnt_lcl_cd","tdlv_req_flg","tdlv_cd","tdlv_nm","tdlv_sundry_flg","tdlv_lg_grp_cd","tdlv_lg_grp_nm","tdlv_cntry_cd","tdlv_cntry_nm","tdlv_zip_cd","tdlv_addr1","tdlv_addr2","tdlv_addr3","tdlv_addr4","tdlv_tel","tdlv_fax","tdlv_cntct_dpt","tdlv_cntct_psn");
 		}
 		return Dtl_itm_p_PPanel_columnItm_itm_sub3_p;
 	}
@@ -4171,21 +3274,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 	
 	
-	/** [Dtl_dlv_day_week_typ_nm_ListPutter]の定義 */
-	private MCListPutter Dtl_dlv_day_week_typ_nm_p = null;
-
-	/**
-	 * [Dtl_dlv_day_week_typ_nm_ListPutter]の取得
-	 */
-	protected MCListPutter getDtl_dlv_day_week_typ_nm_ListPutter() {
-		if (Dtl_dlv_day_week_typ_nm_p == null) {
-			Dtl_dlv_day_week_typ_nm_p = createDtl_dlv_day_week_typ_nm_ListPutter(columnDtl_dlv_day_week_typ_nm, "dlv_day_week_typ_nm", "dlv_day_week_typ");
-
-		}
-		return Dtl_dlv_day_week_typ_nm_p;
-	}
-	
-	
 	/** [Dtl_gd_cd_ListPutter]の定義 */
 	private MCListPutter Dtl_gd_cd_p = null;
 
@@ -4198,6 +3286,21 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 
 		}
 		return Dtl_gd_cd_p;
+	}
+	
+	
+	/** [Dtl_dlv_day_week_typ_nm_ListPutter]の定義 */
+	private MCListPutter Dtl_dlv_day_week_typ_nm_p = null;
+
+	/**
+	 * [Dtl_dlv_day_week_typ_nm_ListPutter]の取得
+	 */
+	protected MCListPutter getDtl_dlv_day_week_typ_nm_ListPutter() {
+		if (Dtl_dlv_day_week_typ_nm_p == null) {
+			Dtl_dlv_day_week_typ_nm_p = createDtl_dlv_day_week_typ_nm_ListPutter(columnDtl_dlv_day_week_typ_nm, "dlv_day_week_typ_nm", "dlv_day_week_typ");
+
+		}
+		return Dtl_dlv_day_week_typ_nm_p;
 	}
 	
 	
@@ -4627,23 +3730,17 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		// ブロック関連の初期化
 		p.HdrPanel = p.beansFactory.createPanel("Hdr");
 		// ブロックの項目の初期化
-		p.Hdr_addon_wrk_no_Label = p.beansFactory.createLabel("Hdr.addon_wrk_no_Label");
-		p.Hdr_addon_wrk_no = p.beansFactory.createTextField("Hdr.addon_wrk_no");
-		p.Hdr_addon_wrk_no.setLabel(p.Hdr_addon_wrk_no_Label);
-		p.Hdr_slo_no_Label = p.beansFactory.createLabel("Hdr.slo_no_Label");
-		p.Hdr_slo_no = p.beansFactory.createTextField("Hdr.slo_no");
-		p.Hdr_slo_no.setLabel(p.Hdr_slo_no_Label);
-		p.Hdr_slo_rev = p.beansFactory.createNumberField("Hdr.slo_rev");
-		p.Hdr_latest_flg = p.beansFactory.createCheckBox("Hdr.latest_flg");
 		p.Hdr_trd_cd_Label = p.beansFactory.createLabel("Hdr.trd_cd_Label");
 		p.Hdr_trd_cd = p.beansFactory.createTextComboBox("Hdr.trd_cd");
 		p.Hdr_trd_cd.setLabel(p.Hdr_trd_cd_Label);
 		p.Hdr_trd_nm = p.beansFactory.createTextField("Hdr.trd_nm");
 		p.Hdr_trd_ptn_typ = p.beansFactory.createTextField("Hdr.trd_ptn_typ");
 		p.Hdr_srch_tgt_no = p.beansFactory.createTextField("Hdr.srch_tgt_no");
-		p.Hdr_slo_aprv_dt_Label = p.beansFactory.createLabel("Hdr.slo_aprv_dt_Label");
-		p.Hdr_slo_aprv_dt = p.beansFactory.createDateField("Hdr.slo_aprv_dt");
-		p.Hdr_slo_aprv_dt.setLabel(p.Hdr_slo_aprv_dt_Label);
+		p.Hdr_slo_no_Label = p.beansFactory.createLabel("Hdr.slo_no_Label");
+		p.Hdr_slo_no = p.beansFactory.createTextField("Hdr.slo_no");
+		p.Hdr_slo_no.setLabel(p.Hdr_slo_no_Label);
+		p.Hdr_slo_rev = p.beansFactory.createNumberField("Hdr.slo_rev");
+		p.Hdr_latest_flg = p.beansFactory.createCheckBox("Hdr.latest_flg");
 		p.Hdr_slo_dt_Label = p.beansFactory.createLabel("Hdr.slo_dt_Label");
 		p.Hdr_slo_dt = p.beansFactory.createDateField("Hdr.slo_dt");
 		p.Hdr_slo_dt.setLabel(p.Hdr_slo_dt_Label);
@@ -4739,9 +3836,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_prof_rate_Label = p.beansFactory.createLabel("Hdr.prof_rate_Label");
 		p.Hdr_prof_rate = p.beansFactory.createNumberField("Hdr.prof_rate");
 		p.Hdr_prof_rate.setLabel(p.Hdr_prof_rate_Label);
-		p.Hdr_trd_cur_amt_no_dscnt_Label = p.beansFactory.createLabel("Hdr.trd_cur_amt_no_dscnt_Label");
-		p.Hdr_trd_cur_amt_no_dscnt = p.beansFactory.createNumberField("Hdr.trd_cur_amt_no_dscnt");
-		p.Hdr_trd_cur_amt_no_dscnt.setLabel(p.Hdr_trd_cur_amt_no_dscnt_Label);
 		p.Hdr_assort_typ_Label = p.beansFactory.createLabel("Hdr.assort_typ_Label");
 		p.Hdr_assort_typ = p.beansFactory.createTextComboBox("Hdr.assort_typ");
 		p.Hdr_assort_typ.setLabel(p.Hdr_assort_typ_Label);
@@ -4875,7 +3969,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_ins_func_id_Label = p.beansFactory.createLabel("Hdr.ins_func_id_Label");
 		p.Hdr_ins_func_id = p.beansFactory.createTextField("Hdr.ins_func_id");
 		p.Hdr_ins_func_id.setLabel(p.Hdr_ins_func_id_Label);
-		p.Hdr_ins_func_nm = p.beansFactory.createTextComboBox("Hdr.ins_func_nm");
+		p.Hdr_ins_func_nm = p.beansFactory.createTextField("Hdr.ins_func_nm");
 		p.Hdr_upd_usr_id_Label = p.beansFactory.createLabel("Hdr.upd_usr_id_Label");
 		p.Hdr_upd_usr_id = p.beansFactory.createTextField("Hdr.upd_usr_id");
 		p.Hdr_upd_usr_id.setLabel(p.Hdr_upd_usr_id_Label);
@@ -4897,213 +3991,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_day_week_typ_nm_Label = p.beansFactory.createLabel("Hdr.dlv_day_week_typ_nm_Label");
 		p.Hdr_dlv_day_week_typ_nm = p.beansFactory.createTextComboBox("Hdr.dlv_day_week_typ_nm");
 		p.Hdr_dlv_day_week_typ_nm.setLabel(p.Hdr_dlv_day_week_typ_nm_Label);
-		p.Hdr_frc_rsn_cd_Label = p.beansFactory.createLabel("Hdr.frc_rsn_cd_Label");
-		p.Hdr_frc_rsn_cd = p.beansFactory.createTextComboBox("Hdr.frc_rsn_cd");
-		p.Hdr_frc_rsn_cd.setLabel(p.Hdr_frc_rsn_cd_Label);
-		p.Hdr_frc_rsn_cd_nm = p.beansFactory.createTextField("Hdr.frc_rsn_cd_nm");
-		p.Hdr_sls_cond_typ_Label = p.beansFactory.createLabel("Hdr.sls_cond_typ_Label");
-		p.Hdr_sls_cond_typ = p.beansFactory.createTextComboBox("Hdr.sls_cond_typ");
-		p.Hdr_sls_cond_typ.setLabel(p.Hdr_sls_cond_typ_Label);
-		p.Hdr_sales_cond_nm = p.beansFactory.createTextField("Hdr.sales_cond_nm");
-		p.Hdr_sls_dt_Label = p.beansFactory.createLabel("Hdr.sls_dt_Label");
-		p.Hdr_sls_dt = p.beansFactory.createDateField("Hdr.sls_dt");
-		p.Hdr_sls_dt.setLabel(p.Hdr_sls_dt_Label);
-		p.Hdr_ship_prnt_no_cst_nm_flg = p.beansFactory.createCheckBox("Hdr.ship_prnt_no_cst_nm_flg");
-		p.Hdr_src_wrk_no_Label = p.beansFactory.createLabel("Hdr.src_wrk_no_Label");
-		p.Hdr_src_wrk_no = p.beansFactory.createTextField("Hdr.src_wrk_no");
-		p.Hdr_src_wrk_no.setLabel(p.Hdr_src_wrk_no_Label);
-		p.Hdr_zoho_sls_schd_no_Label = p.beansFactory.createLabel("Hdr.zoho_sls_schd_no_Label");
-		p.Hdr_zoho_sls_schd_no = p.beansFactory.createTextField("Hdr.zoho_sls_schd_no");
-		p.Hdr_zoho_sls_schd_no.setLabel(p.Hdr_zoho_sls_schd_no_Label);
-		p.Hdr_slo_last_sls_flg = p.beansFactory.createCheckBox("Hdr.slo_last_sls_flg");
-		p.Hdr_mst_memo1_Label = p.beansFactory.createLabel("Hdr.mst_memo1_Label");
-		p.Hdr_mst_memo1 = p.beansFactory.createTextField("Hdr.mst_memo1");
-		p.Hdr_mst_memo1.setLabel(p.Hdr_mst_memo1_Label);
-		p.Hdr_mst_memo2_Label = p.beansFactory.createLabel("Hdr.mst_memo2_Label");
-		p.Hdr_mst_memo2 = p.beansFactory.createTextField("Hdr.mst_memo2");
-		p.Hdr_mst_memo2.setLabel(p.Hdr_mst_memo2_Label);
-		p.Hdr_mst_memo3_Label = p.beansFactory.createLabel("Hdr.mst_memo3_Label");
-		p.Hdr_mst_memo3 = p.beansFactory.createTextField("Hdr.mst_memo3");
-		p.Hdr_mst_memo3.setLabel(p.Hdr_mst_memo3_Label);
-		p.Hdr_mst_memo4_Label = p.beansFactory.createLabel("Hdr.mst_memo4_Label");
-		p.Hdr_mst_memo4 = p.beansFactory.createTextField("Hdr.mst_memo4");
-		p.Hdr_mst_memo4.setLabel(p.Hdr_mst_memo4_Label);
-		p.Hdr_mst_memo5_Label = p.beansFactory.createLabel("Hdr.mst_memo5_Label");
-		p.Hdr_mst_memo5 = p.beansFactory.createTextField("Hdr.mst_memo5");
-		p.Hdr_mst_memo5.setLabel(p.Hdr_mst_memo5_Label);
-		p.Hdr_hdr_qty_Label = p.beansFactory.createLabel("Hdr.hdr_qty_Label");
-		p.Hdr_hdr_qty = p.beansFactory.createNumberField("Hdr.hdr_qty");
-		p.Hdr_hdr_qty.setLabel(p.Hdr_hdr_qty_Label);
-		p.Hdr_surv_line_qty_Label = p.beansFactory.createLabel("Hdr.surv_line_qty_Label");
-		p.Hdr_surv_line_qty = p.beansFactory.createTextField("Hdr.surv_line_qty");
-		p.Hdr_surv_line_qty.setLabel(p.Hdr_surv_line_qty_Label);
-		p.Hdr_diameter_Label = p.beansFactory.createLabel("Hdr.diameter_Label");
-		p.Hdr_diameter = p.beansFactory.createTextField("Hdr.diameter");
-		p.Hdr_diameter.setLabel(p.Hdr_diameter_Label);
-		p.Hdr_bom_exp_btn = p.beansFactory.createButton("Hdr.bom_exp_btn", "bom_exp");
-		p.Hdr_match_key_Label = p.beansFactory.createLabel("Hdr.match_key_Label");
-		p.Hdr_match_key = p.beansFactory.createTextField("Hdr.match_key");
-		p.Hdr_match_key.setLabel(p.Hdr_match_key_Label);
-		p.Hdr_exp_match_btn = p.beansFactory.createButton("Hdr.exp_match_btn", "exp_match_btn");
-		p.Hdr_aprv_dt_Label = p.beansFactory.createLabel("Hdr.aprv_dt_Label");
-		p.Hdr_aprv_dt = p.beansFactory.createDateField("Hdr.aprv_dt");
-		p.Hdr_aprv_dt.setLabel(p.Hdr_aprv_dt_Label);
-		p.Hdr_rcpt_no_Label = p.beansFactory.createLabel("Hdr.rcpt_no_Label");
-		p.Hdr_rcpt_no = p.beansFactory.createTextField("Hdr.rcpt_no");
-		p.Hdr_rcpt_no.setLabel(p.Hdr_rcpt_no_Label);
-		p.Hdr_appl_doc_no_Label = p.beansFactory.createLabel("Hdr.appl_doc_no_Label");
-		p.Hdr_appl_doc_no = p.beansFactory.createTextField("Hdr.appl_doc_no");
-		p.Hdr_appl_doc_no.setLabel(p.Hdr_appl_doc_no_Label);
-		p.Hdr_dlv_draw_no_Label = p.beansFactory.createLabel("Hdr.dlv_draw_no_Label");
-		p.Hdr_dlv_draw_no = p.beansFactory.createTextField("Hdr.dlv_draw_no");
-		p.Hdr_dlv_draw_no.setLabel(p.Hdr_dlv_draw_no_Label);
-		p.Hdr_slo_num_typ_Label = p.beansFactory.createLabel("Hdr.slo_num_typ_Label");
-		p.Hdr_slo_num_typ = p.beansFactory.createTextComboBox("Hdr.slo_num_typ");
-		p.Hdr_slo_num_typ.setLabel(p.Hdr_slo_num_typ_Label);
-		p.Hdr_slo_num_typ_nm = p.beansFactory.createTextField("Hdr.slo_num_typ_nm");
-		p.Hdr_slo_num_Label = p.beansFactory.createLabel("Hdr.slo_num_Label");
-		p.Hdr_slo_num = p.beansFactory.createTextField("Hdr.slo_num");
-		p.Hdr_slo_num.setLabel(p.Hdr_slo_num_Label);
-		p.Hdr_paint_clr_Label = p.beansFactory.createLabel("Hdr.paint_clr_Label");
-		p.Hdr_paint_clr = p.beansFactory.createTextField("Hdr.paint_clr");
-		p.Hdr_paint_clr.setLabel(p.Hdr_paint_clr_Label);
-		p.Hdr_ship_sp_instr_typ_Label = p.beansFactory.createLabel("Hdr.ship_sp_instr_typ_Label");
-		p.Hdr_ship_sp_instr_typ = p.beansFactory.createTextComboBox("Hdr.ship_sp_instr_typ");
-		p.Hdr_ship_sp_instr_typ.setLabel(p.Hdr_ship_sp_instr_typ_Label);
-		p.Hdr_ship_sp_instr_typ_nm = p.beansFactory.createTextField("Hdr.ship_sp_instr_typ_nm");
-		p.Hdr_spec_dlv_note_typ_Label = p.beansFactory.createLabel("Hdr.spec_dlv_note_typ_Label");
-		p.Hdr_spec_dlv_note_typ = p.beansFactory.createTextComboBox("Hdr.spec_dlv_note_typ");
-		p.Hdr_spec_dlv_note_typ.setLabel(p.Hdr_spec_dlv_note_typ_Label);
-		p.Hdr_spec_dlv_note_typ_nm = p.beansFactory.createTextField("Hdr.spec_dlv_note_typ_nm");
-		p.Hdr_ord_dlv_dt_Label = p.beansFactory.createLabel("Hdr.ord_dlv_dt_Label");
-		p.Hdr_ord_dlv_dt = p.beansFactory.createDateField("Hdr.ord_dlv_dt");
-		p.Hdr_ord_dlv_dt.setLabel(p.Hdr_ord_dlv_dt_Label);
-		p.Hdr_mrkt_cd_Label = p.beansFactory.createLabel("Hdr.mrkt_cd_Label");
-		p.Hdr_mrkt_cd = p.beansFactory.createTextField("Hdr.mrkt_cd");
-		p.Hdr_mrkt_cd.setLabel(p.Hdr_mrkt_cd_Label);
-		p.Hdr_mrkt_nm = p.beansFactory.createTextField("Hdr.mrkt_nm");
-		p.Hdr_cntry_sign_Label = p.beansFactory.createLabel("Hdr.cntry_sign_Label");
-		p.Hdr_cntry_sign = p.beansFactory.createTextField("Hdr.cntry_sign");
-		p.Hdr_cntry_sign.setLabel(p.Hdr_cntry_sign_Label);
-		p.Hdr_cntry_sign_nm = p.beansFactory.createTextField("Hdr.cntry_sign_nm");
-		p.Hdr_ves_natl_Label = p.beansFactory.createLabel("Hdr.ves_natl_Label");
-		p.Hdr_ves_natl = p.beansFactory.createTextField("Hdr.ves_natl");
-		p.Hdr_ves_natl.setLabel(p.Hdr_ves_natl_Label);
-		p.Hdr_ves_natl_nm = p.beansFactory.createTextField("Hdr.ves_natl_nm");
-		p.Hdr_shipyard_cd_Label = p.beansFactory.createLabel("Hdr.shipyard_cd_Label");
-		p.Hdr_shipyard_cd = p.beansFactory.createTextField("Hdr.shipyard_cd");
-		p.Hdr_shipyard_cd.setLabel(p.Hdr_shipyard_cd_Label);
-		p.Hdr_shipyard_nm = p.beansFactory.createTextField("Hdr.shipyard_nm");
-		p.Hdr_ves_no_Label = p.beansFactory.createLabel("Hdr.ves_no_Label");
-		p.Hdr_ves_no = p.beansFactory.createTextField("Hdr.ves_no");
-		p.Hdr_ves_no.setLabel(p.Hdr_ves_no_Label);
-		p.Hdr_ves_nm_Label = p.beansFactory.createLabel("Hdr.ves_nm_Label");
-		p.Hdr_ves_nm = p.beansFactory.createTextField("Hdr.ves_nm");
-		p.Hdr_ves_nm.setLabel(p.Hdr_ves_nm_Label);
-		p.Hdr_tonnage_Label = p.beansFactory.createLabel("Hdr.tonnage_Label");
-		p.Hdr_tonnage = p.beansFactory.createTextField("Hdr.tonnage");
-		p.Hdr_tonnage.setLabel(p.Hdr_tonnage_Label);
-		p.Hdr_ves_typ_Label = p.beansFactory.createLabel("Hdr.ves_typ_Label");
-		p.Hdr_ves_typ = p.beansFactory.createTextField("Hdr.ves_typ");
-		p.Hdr_ves_typ.setLabel(p.Hdr_ves_typ_Label);
-		p.Hdr_insp_std_Label = p.beansFactory.createLabel("Hdr.insp_std_Label");
-		p.Hdr_insp_std = p.beansFactory.createTextField("Hdr.insp_std");
-		p.Hdr_insp_std.setLabel(p.Hdr_insp_std_Label);
-		p.Hdr_royalty_trg_amt_Label = p.beansFactory.createLabel("Hdr.royalty_trg_amt_Label");
-		p.Hdr_royalty_trg_amt = p.beansFactory.createNumberField("Hdr.royalty_trg_amt");
-		p.Hdr_royalty_trg_amt.setLabel(p.Hdr_royalty_trg_amt_Label);
-		p.Hdr_royalty_psppl_Label = p.beansFactory.createLabel("Hdr.royalty_psppl_Label");
-		p.Hdr_royalty_psppl = p.beansFactory.createTextField("Hdr.royalty_psppl");
-		p.Hdr_royalty_psppl.setLabel(p.Hdr_royalty_psppl_Label);
-		p.Hdr_ins_loc_1_Label = p.beansFactory.createLabel("Hdr.ins_loc_1_Label");
-		p.Hdr_ins_loc_1 = p.beansFactory.createTextField("Hdr.ins_loc_1");
-		p.Hdr_ins_loc_1.setLabel(p.Hdr_ins_loc_1_Label);
-		p.Hdr_ins_loc_2_Label = p.beansFactory.createLabel("Hdr.ins_loc_2_Label");
-		p.Hdr_ins_loc_2 = p.beansFactory.createTextField("Hdr.ins_loc_2");
-		p.Hdr_ins_loc_2.setLabel(p.Hdr_ins_loc_2_Label);
-		p.Hdr_sfi_no_Label = p.beansFactory.createLabel("Hdr.sfi_no_Label");
-		p.Hdr_sfi_no = p.beansFactory.createTextField("Hdr.sfi_no");
-		p.Hdr_sfi_no.setLabel(p.Hdr_sfi_no_Label);
-		p.Hdr_ps_sal_aft_dt_Label = p.beansFactory.createLabel("Hdr.ps_sal_aft_dt_Label");
-		p.Hdr_ps_sal_aft_dt = p.beansFactory.createDateField("Hdr.ps_sal_aft_dt");
-		p.Hdr_ps_sal_aft_dt.setLabel(p.Hdr_ps_sal_aft_dt_Label);
-		p.Hdr_wit_insp_typ_Label = p.beansFactory.createLabel("Hdr.wit_insp_typ_Label");
-		p.Hdr_wit_insp_typ = p.beansFactory.createTextComboBox("Hdr.wit_insp_typ");
-		p.Hdr_wit_insp_typ.setLabel(p.Hdr_wit_insp_typ_Label);
-		p.Hdr_wit_insp_typ_nm = p.beansFactory.createTextField("Hdr.wit_insp_typ_nm");
-		p.Hdr_equip_typ_Label = p.beansFactory.createLabel("Hdr.equip_typ_Label");
-		p.Hdr_equip_typ = p.beansFactory.createTextComboBox("Hdr.equip_typ");
-		p.Hdr_equip_typ.setLabel(p.Hdr_equip_typ_Label);
-		p.Hdr_equip_typ_nm = p.beansFactory.createTextField("Hdr.equip_typ_nm");
-		p.Hdr_spec_doc_typ_Label = p.beansFactory.createLabel("Hdr.spec_doc_typ_Label");
-		p.Hdr_spec_doc_typ = p.beansFactory.createTextComboBox("Hdr.spec_doc_typ");
-		p.Hdr_spec_doc_typ.setLabel(p.Hdr_spec_doc_typ_Label);
-		p.Hdr_spec_doc_typ_nm = p.beansFactory.createTextField("Hdr.spec_doc_typ_nm");
-		p.Hdr_model_jp_en_typ_Label = p.beansFactory.createLabel("Hdr.model_jp_en_typ_Label");
-		p.Hdr_model_jp_en_typ = p.beansFactory.createTextComboBox("Hdr.model_jp_en_typ");
-		p.Hdr_model_jp_en_typ.setLabel(p.Hdr_model_jp_en_typ_Label);
-		p.Hdr_model_jp_en_typ_nm = p.beansFactory.createTextField("Hdr.model_jp_en_typ_nm");
-		p.Hdr_insp_rep_typ_Label = p.beansFactory.createLabel("Hdr.insp_rep_typ_Label");
-		p.Hdr_insp_rep_typ = p.beansFactory.createTextComboBox("Hdr.insp_rep_typ");
-		p.Hdr_insp_rep_typ.setLabel(p.Hdr_insp_rep_typ_Label);
-		p.Hdr_insp_rep_typ_nm = p.beansFactory.createTextField("Hdr.insp_rep_typ_nm");
-		p.Hdr_insp_rep_qty_Label = p.beansFactory.createLabel("Hdr.insp_rep_qty_Label");
-		p.Hdr_insp_rep_qty = p.beansFactory.createNumberField("Hdr.insp_rep_qty");
-		p.Hdr_insp_rep_qty.setLabel(p.Hdr_insp_rep_qty_Label);
-		p.Hdr_cons_draw_typ_Label = p.beansFactory.createLabel("Hdr.cons_draw_typ_Label");
-		p.Hdr_cons_draw_typ = p.beansFactory.createTextComboBox("Hdr.cons_draw_typ");
-		p.Hdr_cons_draw_typ.setLabel(p.Hdr_cons_draw_typ_Label);
-		p.Hdr_cons_draw_typ_nm = p.beansFactory.createTextField("Hdr.cons_draw_typ_nm");
-		p.Hdr_cons_draw_qty_Label = p.beansFactory.createLabel("Hdr.cons_draw_qty_Label");
-		p.Hdr_cons_draw_qty = p.beansFactory.createNumberField("Hdr.cons_draw_qty");
-		p.Hdr_cons_draw_qty.setLabel(p.Hdr_cons_draw_qty_Label);
-		p.Hdr_const_draw_typ_Label = p.beansFactory.createLabel("Hdr.const_draw_typ_Label");
-		p.Hdr_const_draw_typ = p.beansFactory.createTextComboBox("Hdr.const_draw_typ");
-		p.Hdr_const_draw_typ.setLabel(p.Hdr_const_draw_typ_Label);
-		p.Hdr_const_draw_typ_nm = p.beansFactory.createTextField("Hdr.const_draw_typ_nm");
-		p.Hdr_const_draw_qty_Label = p.beansFactory.createLabel("Hdr.const_draw_qty_Label");
-		p.Hdr_const_draw_qty = p.beansFactory.createNumberField("Hdr.const_draw_qty");
-		p.Hdr_const_draw_qty.setLabel(p.Hdr_const_draw_qty_Label);
-		p.Hdr_comp_draw_typ_Label = p.beansFactory.createLabel("Hdr.comp_draw_typ_Label");
-		p.Hdr_comp_draw_typ = p.beansFactory.createTextComboBox("Hdr.comp_draw_typ");
-		p.Hdr_comp_draw_typ.setLabel(p.Hdr_comp_draw_typ_Label);
-		p.Hdr_comp_draw_typ_nm = p.beansFactory.createTextField("Hdr.comp_draw_typ_nm");
-		p.Hdr_comp_draw_qty_Label = p.beansFactory.createLabel("Hdr.comp_draw_qty_Label");
-		p.Hdr_comp_draw_qty = p.beansFactory.createNumberField("Hdr.comp_draw_qty");
-		p.Hdr_comp_draw_qty.setLabel(p.Hdr_comp_draw_qty_Label);
-		p.Hdr_inst_manual_typ_Label = p.beansFactory.createLabel("Hdr.inst_manual_typ_Label");
-		p.Hdr_inst_manual_typ = p.beansFactory.createTextComboBox("Hdr.inst_manual_typ");
-		p.Hdr_inst_manual_typ.setLabel(p.Hdr_inst_manual_typ_Label);
-		p.Hdr_inst_manual_typ_nm = p.beansFactory.createTextField("Hdr.inst_manual_typ_nm");
-		p.Hdr_inst_manual_qty_Label = p.beansFactory.createLabel("Hdr.inst_manual_qty_Label");
-		p.Hdr_inst_manual_qty = p.beansFactory.createNumberField("Hdr.inst_manual_qty");
-		p.Hdr_inst_manual_qty.setLabel(p.Hdr_inst_manual_qty_Label);
-		p.Hdr_aprv_draw_typ_Label = p.beansFactory.createLabel("Hdr.aprv_draw_typ_Label");
-		p.Hdr_aprv_draw_typ = p.beansFactory.createTextComboBox("Hdr.aprv_draw_typ");
-		p.Hdr_aprv_draw_typ.setLabel(p.Hdr_aprv_draw_typ_Label);
-		p.Hdr_aprv_draw_typ_nm = p.beansFactory.createTextField("Hdr.aprv_draw_typ_nm");
-		p.Hdr_aprv_draw_qty_Label = p.beansFactory.createLabel("Hdr.aprv_draw_qty_Label");
-		p.Hdr_aprv_draw_qty = p.beansFactory.createNumberField("Hdr.aprv_draw_qty");
-		p.Hdr_aprv_draw_qty.setLabel(p.Hdr_aprv_draw_qty_Label);
-		p.Hdr_slo_cng_rsn_Label = p.beansFactory.createLabel("Hdr.slo_cng_rsn_Label");
-		p.Hdr_slo_cng_rsn = p.beansFactory.createTextField("Hdr.slo_cng_rsn");
-		p.Hdr_slo_cng_rsn.setLabel(p.Hdr_slo_cng_rsn_Label);
-		p.Hdr_main_draw_no_Label = p.beansFactory.createLabel("Hdr.main_draw_no_Label");
-		p.Hdr_main_draw_no = p.beansFactory.createTextField("Hdr.main_draw_no");
-		p.Hdr_main_draw_no.setLabel(p.Hdr_main_draw_no_Label);
-		p.Hdr_jip_slo_typ_Label = p.beansFactory.createLabel("Hdr.jip_slo_typ_Label");
-		p.Hdr_jip_slo_typ = p.beansFactory.createTextComboBox("Hdr.jip_slo_typ");
-		p.Hdr_jip_slo_typ.setLabel(p.Hdr_jip_slo_typ_Label);
-		p.Hdr_jip_slo_typ_nm = p.beansFactory.createTextField("Hdr.jip_slo_typ_nm");
-		p.Hdr_const_fnsh_amt_Label = p.beansFactory.createLabel("Hdr.const_fnsh_amt_Label");
-		p.Hdr_const_fnsh_amt = p.beansFactory.createNumberField("Hdr.const_fnsh_amt");
-		p.Hdr_const_fnsh_amt.setLabel(p.Hdr_const_fnsh_amt_Label);
-		p.Hdr_const_recv_no_Label = p.beansFactory.createLabel("Hdr.const_recv_no_Label");
-		p.Hdr_const_recv_no = p.beansFactory.createTextField("Hdr.const_recv_no");
-		p.Hdr_const_recv_no.setLabel(p.Hdr_const_recv_no_Label);
-		p.Hdr_wrk_pj_nm_Label = p.beansFactory.createLabel("Hdr.wrk_pj_nm_Label");
-		p.Hdr_wrk_pj_nm = p.beansFactory.createTextField("Hdr.wrk_pj_nm");
-		p.Hdr_wrk_pj_nm.setLabel(p.Hdr_wrk_pj_nm_Label);
 	}
 
 	/**
@@ -5168,12 +4055,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_cd = p.beansFactory.createTableColumn("Dtl.cntry_org_cd", MCColumnType.TEXT_COMBO);
 		p.columnDtl_cntry_org_nm = p.beansFactory.createTableColumn("Dtl.cntry_org_nm", MCColumnType.TEXT);
 		p.columnDtl_vmi_flg = p.beansFactory.createTableColumn("Dtl.vmi_flg", MCColumnType.CHECK);
-		p.columnDtl_list_pri = p.beansFactory.createTableColumn("Dtl.list_pri", MCColumnType.NUMBER);
-		p.columnDtl_wl_sale_upri = p.beansFactory.createTableColumn("Dtl.wl_sale_upri", MCColumnType.NUMBER);
-		p.columnDtl_upri_typ = p.beansFactory.createTableColumn("Dtl.upri_typ", MCColumnType.TEXT);
-		p.columnDtl_upri_typ_nm = p.beansFactory.createTableColumn("Dtl.upri_typ_nm", MCColumnType.TEXT);
-		p.columnDtl_upri_rate = p.beansFactory.createTableColumn("Dtl.upri_rate", MCColumnType.NUMBER);
-		p.columnDtl_dscnt_amt = p.beansFactory.createTableColumn("Dtl.dscnt_amt", MCColumnType.NUMBER);
 		p.columnDtl_trd_unit_cd = p.beansFactory.createTableColumn("Dtl.trd_unit_cd", MCColumnType.TEXT_COMBO);
 		p.columnDtl_trd_unit_nm = p.beansFactory.createTableColumn("Dtl.trd_unit_nm", MCColumnType.TEXT);
 		p.columnDtl_trd_unit_dec_place = p.beansFactory.createTableColumn("Dtl.trd_unit_dec_place", MCColumnType.NUMBER);
@@ -5182,8 +4063,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_trd_unit_rnd_typ = p.beansFactory.createTableColumn("Dtl.trd_unit_rnd_typ", MCColumnType.TEXT);
 		p.columnDtl_sls_upri_cng_flg = p.beansFactory.createTableColumn("Dtl.sls_upri_cng_flg", MCColumnType.CHECK);
 		p.columnDtl_ver_flg = p.beansFactory.createTableColumn("Dtl.ver_flg", MCColumnType.CHECK);
-		p.columnDtl_dlv_day_week_typ = p.beansFactory.createTableColumn("Dtl.dlv_day_week_typ", MCColumnType.TEXT);
-		p.columnDtl_dlv_day_week_typ_nm = p.beansFactory.createTableColumn("Dtl.dlv_day_week_typ_nm", MCColumnType.TEXT_COMBO);
 		p.columnDtl_prof_rate = p.beansFactory.createTableColumn("Dtl.prof_rate", MCColumnType.NUMBER);
 		p.columnDtl_wtax_rate = p.beansFactory.createTableColumn("Dtl.wtax_rate", MCColumnType.NUMBER);
 		p.columnDtl_bill_crryovr_times = p.beansFactory.createTableColumn("Dtl.bill_crryovr_times", MCColumnType.NUMBER);
@@ -5191,6 +4070,8 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_gd_nm = p.beansFactory.createTableColumn("Dtl.gd_nm", MCColumnType.TEXT);
 		p.columnDtl_sno_num_flg = p.beansFactory.createTableColumn("Dtl.sno_num_flg", MCColumnType.CHECK);
 		p.columnDtl_set_itm_grp_no = p.beansFactory.createTableColumn("Dtl.set_itm_grp_no", MCColumnType.NUMBER);
+		p.columnDtl_dlv_day_week_typ = p.beansFactory.createTableColumn("Dtl.dlv_day_week_typ", MCColumnType.TEXT);
+		p.columnDtl_dlv_day_week_typ_nm = p.beansFactory.createTableColumn("Dtl.dlv_day_week_typ_nm", MCColumnType.TEXT_COMBO);
 		p.columnDtl_sls_schd_dt = p.beansFactory.createTableColumn("Dtl.sls_schd_dt", MCColumnType.DATE);
 		p.columnDtl_accpt_schd_dt = p.beansFactory.createTableColumn("Dtl.accpt_schd_dt", MCColumnType.DATE);
 		p.columnDtl_ship_schd_split_flg = p.beansFactory.createTableColumn("Dtl.ship_schd_split_flg", MCColumnType.CHECK);
@@ -5276,11 +4157,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_base_unit_rnd_typ = p.beansFactory.createTableColumn("Dtl.base_unit_rnd_typ", MCColumnType.TEXT);
 		p.columnDtl_qtn_d_no = p.beansFactory.createTableColumn("Dtl.qtn_d_no", MCColumnType.TEXT);
 		p.columnDtl_disp_seq = p.beansFactory.createTableColumn("Dtl.disp_seq", MCColumnType.NUMBER);
-		p.columnDtl_mst_memo1 = p.beansFactory.createTableColumn("Dtl.mst_memo1", MCColumnType.TEXT);
-		p.columnDtl_mst_memo2 = p.beansFactory.createTableColumn("Dtl.mst_memo2", MCColumnType.TEXT);
-		p.columnDtl_mst_memo3 = p.beansFactory.createTableColumn("Dtl.mst_memo3", MCColumnType.TEXT);
-		p.columnDtl_mst_memo4 = p.beansFactory.createTableColumn("Dtl.mst_memo4", MCColumnType.TEXT);
-		p.columnDtl_mst_memo5 = p.beansFactory.createTableColumn("Dtl.mst_memo5", MCColumnType.TEXT);
 	}
 
 	/**
@@ -5295,7 +4171,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_radd = p.beansFactory.createButton("Btn.radd", "no_border");
 		p.Btn_rdel = p.beansFactory.createButton("Btn.rdel", "no_border");
 		p.Btn_rcopy = p.beansFactory.createButton("Btn.rcopy", "no_border");
-		p.Btn_par_ship = p.beansFactory.createButton("Btn.par_ship", "par_ship");
 		p.Btn_ins = p.beansFactory.createButton("Btn.ins", "upd");
 		p.Btn_upd = p.beansFactory.createButton("Btn.upd", "upd");
 		p.Btn_del = p.beansFactory.createButton("Btn.del", "del");
@@ -5407,25 +4282,11 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		// ブロック関連の初期化
 		p.HdrPanel.setNextBeans(p.Hdr2Panel);
 		// ブロックの項目の初期化
-		p.HdrPanel.add(p.Hdr_addon_wrk_no_Label);
-		p.HdrPanel.add(p.Hdr_addon_wrk_no);
-		p.HdrPanel.setLastBeans(p.Hdr_addon_wrk_no);
-		p.Hdr_addon_wrk_no.setNextBeans(p.Hdr_slo_no);
-		p.Hdr_addon_wrk_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.addon_wrk_no_META);
-		p.HdrPanel.add(p.Hdr_slo_no_Label);
-		p.HdrPanel.add(p.Hdr_slo_no);
-		p.Hdr_slo_no.setNextBeans(p.Hdr_slo_rev);
-		p.Hdr_slo_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.slo_no_META);
-		p.HdrPanel.add(p.Hdr_slo_rev);
-		p.Hdr_slo_rev.setNextBeans(p.Hdr_latest_flg);
-		p.Hdr_slo_rev.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.slo_rev_META);
-		p.HdrPanel.add(p.Hdr_latest_flg);
-		p.Hdr_latest_flg.setNextBeans(p.Hdr_trd_cd);
-		p.Hdr_latest_flg.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.latest_flg_META);
 		p.Hdr_trd_cd.setListType(MCListType.STRICT);
 		p.Hdr_trd_cd.setLinkBeans(p.Hdr_trd_nm,p.Hdr_trd_ptn_typ);
 		p.HdrPanel.add(p.Hdr_trd_cd_Label);
 		p.HdrPanel.add(p.Hdr_trd_cd);
+		p.HdrPanel.setLastBeans(p.Hdr_trd_cd);
 		p.Hdr_trd_cd.setNextBeans(p.Hdr_trd_nm);
 		p.Hdr_trd_cd.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.trd_cd_META);
 		p.HdrPanel.add(p.Hdr_trd_nm);
@@ -5435,13 +4296,18 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_trd_ptn_typ.setNextBeans(p.Hdr_srch_tgt_no);
 		p.Hdr_trd_ptn_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.trd_ptn_typ_META);
 		p.HdrPanel.add(p.Hdr_srch_tgt_no);
-		p.Hdr_srch_tgt_no.setNextBeans(p.Hdr_slo_aprv_dt);
+		p.Hdr_srch_tgt_no.setNextBeans(p.Hdr_slo_no);
 		p.Hdr_srch_tgt_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.srch_tgt_no_META);
-		p.HdrPanel.add(p.Hdr_slo_aprv_dt_Label);
-		p.HdrPanel.add(p.Hdr_slo_aprv_dt);
-		p.Hdr_slo_aprv_dt.setNextBeans(p.Hdr_slo_dt);
-		p.Hdr_slo_aprv_dt.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.slo_aprv_dt_META);
-		p.Hdr_slo_aprv_dt.setFormatID(mcframe.commonMA.meta.MA_META.DT_FORMAT);
+		p.HdrPanel.add(p.Hdr_slo_no_Label);
+		p.HdrPanel.add(p.Hdr_slo_no);
+		p.Hdr_slo_no.setNextBeans(p.Hdr_slo_rev);
+		p.Hdr_slo_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.slo_no_META);
+		p.HdrPanel.add(p.Hdr_slo_rev);
+		p.Hdr_slo_rev.setNextBeans(p.Hdr_latest_flg);
+		p.Hdr_slo_rev.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.slo_rev_META);
+		p.HdrPanel.add(p.Hdr_latest_flg);
+		p.Hdr_latest_flg.setNextBeans(p.Hdr_slo_dt);
+		p.Hdr_latest_flg.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.latest_flg_META);
 		p.HdrPanel.add(p.Hdr_slo_dt_Label);
 		p.HdrPanel.add(p.Hdr_slo_dt);
 		p.Hdr_slo_dt.setNextBeans(p.Hdr_slo_typ);
@@ -5484,7 +4350,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_edi_flg.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.edi_flg_META);
 		p.HdrPanel.add(p.Hdr_dlv_p_PPanel);
 		p.Hdr_dlv_p_PPanel.setNextBeans(p.Hdr_def_cst_cd);
-		p.Hdr_dlv_p_PPanel.SloDlv_bp_cd.setLinkBeans(p.Hdr_dlv_nm,p.Hdr_dlv_sundry_flg,p.Hdr_pri_prnt_flg,p.Hdr_dlv_zip_cd,p.Hdr_dlv_addr1,p.Hdr_dlv_addr2,p.Hdr_dlv_addr3,p.Hdr_dlv_addr4,p.Hdr_dlv_cntry_cd,p.Hdr_dlv_cntry_nm,p.Hdr_dlv_tel,p.Hdr_dlv_fax,p.Hdr_dlv_cntct_dpt,p.Hdr_dlv_cntct_psn,p.Hdr_dlv_lg_grp_cd,p.Hdr_tdlv_req_flg,p.Hdr_def_cst_cd,p.Hdr_prnt_lcl_cd);
+		p.Hdr_dlv_p_PPanel.Dlv_bp_cd.setLinkBeans(p.Hdr_dlv_nm,p.Hdr_dlv_sundry_flg,p.Hdr_pri_prnt_flg,p.Hdr_dlv_zip_cd,p.Hdr_dlv_addr1,p.Hdr_dlv_addr2,p.Hdr_dlv_addr3,p.Hdr_dlv_addr4,p.Hdr_dlv_cntry_cd,p.Hdr_dlv_cntry_nm,p.Hdr_dlv_tel,p.Hdr_dlv_fax,p.Hdr_dlv_cntct_dpt,p.Hdr_dlv_cntct_psn,p.Hdr_dlv_lg_grp_cd,p.Hdr_tdlv_req_flg,p.Hdr_def_cst_cd,p.Hdr_prnt_lcl_cd);
 		p.HdrPanel.add(p.Hdr_def_cst_cd);
 		p.Hdr_def_cst_cd.setNextBeans(p.Hdr_prnt_lcl_cd);
 		p.Hdr_def_cst_cd.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.def_cst_cd_META);
@@ -5531,7 +4397,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_via_dlv_typ_nm.setNextBeans(p.Hdr_cst_cd);
 		p.Hdr_via_dlv_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.via_dlv_typ_nm_META);
 		p.Hdr_cst_cd.setListType(MCListType.STRICT);
-		p.Hdr_cst_cd.setLinkBeans(p.Hdr_cst_nm,p.Hdr_sls_usr_cd,p.Hdr_dlv_cd,p.Hdr_trd_cur_cd);
+		p.Hdr_cst_cd.setLinkBeans(p.Hdr_cst_nm,p.Hdr_sls_basis_typ,p.Hdr_bp_sls_basis_typ,p.Hdr_trd_cur_cd,p.Hdr_tterm_cd1,p.Hdr_tterm_cd2,p.Hdr_tterm_cd3,p.Hdr_acst_cd,p.Hdr_acst_nm,p.Hdr_cst_iv_flg,p.Hdr_sls_amt_rnd_typ,p.Hdr_sls_tax_rnd_typ,p.Hdr_sls_upri_cng_flg,p.Hdr_cst_usr_cd,p.Hdr_cst_dpt_cd,p.Hdr_ar_dpt_typ,p.Hdr_lnk_ar_dpt_cd,p.Hdr_sls_upri_req_typ,p.Hdr_ship_schd_split_typ,p.Hdr_cst_bill_crryovr_times,p.Hdr_hdr_not_lg_mix_flg,p.Hdr_hdr_not_lot_mix_flg,p.Hdr_hdr_not_sublot_mix_flg);
 		p.HdrPanel.add(p.Hdr_cst_cd_Label);
 		p.HdrPanel.add(p.Hdr_cst_cd);
 		p.Hdr_cst_cd.setNextBeans(p.Hdr_cst_nm);
@@ -5684,11 +4550,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.HdrPanel.add(p.Hdr_ttl_amt_p_PPanel);
 		p.Hdr_ttl_amt_p_PPanel.setNextBeans(p.Hdr_ttl_amt_no_cost_p_PPanel);
 		p.HdrPanel.add(p.Hdr_ttl_amt_no_cost_p_PPanel);
-		p.Hdr_ttl_amt_no_cost_p_PPanel.setNextBeans(p.Hdr_trd_cur_amt_no_dscnt);
-		p.HdrPanel.add(p.Hdr_trd_cur_amt_no_dscnt_Label);
-		p.HdrPanel.add(p.Hdr_trd_cur_amt_no_dscnt);
-		p.Hdr_trd_cur_amt_no_dscnt.setNextBeans(p.Hdr_trd_cur_amt_p_PPanel);
-		p.Hdr_trd_cur_amt_no_dscnt.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.trd_cur_amt_no_dscnt_META);
+		p.Hdr_ttl_amt_no_cost_p_PPanel.setNextBeans(p.Hdr_trd_cur_amt_p_PPanel);
 		p.HdrPanel.add(p.Hdr_trd_cur_amt_p_PPanel);
 		p.Hdr_trd_cur_amt_p_PPanel.setNextBeans(p.Hdr_trd_cur_inc_tax_amt_p_PPanel);
 		p.HdrPanel.add(p.Hdr_trd_cur_inc_tax_amt_p_PPanel);
@@ -5917,7 +4779,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_can_rsn_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.can_rsn_nm_META);
 		p.HdrPanel.add(p.Hdr_can_rmrks_Label);
 		p.HdrPanel.add(p.Hdr_can_rmrks);
-		p.Hdr_can_rmrks.setNextBeans(p.Hdr_frc_rsn_cd);
 		p.Hdr_can_rmrks.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.can_rmrks_META);
 		p.Hdr2Panel.add(p.Hdr_ins_usr_id_Label);
 		p.Hdr2Panel.add(p.Hdr_ins_usr_id);
@@ -5931,7 +4792,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr2Panel.add(p.Hdr_ins_func_id);
 		p.Hdr_ins_func_id.setNextBeans(p.Hdr_ins_func_nm);
 		p.Hdr_ins_func_id.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ins_func_id_META);
-		p.Hdr_ins_func_nm.setListType(MCListType.STRICT);
 		p.Hdr2Panel.add(p.Hdr_ins_func_nm);
 		p.Hdr_ins_func_nm.setNextBeans(p.Hdr_upd_usr_id);
 		p.Hdr_ins_func_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ins_func_nm_META);
@@ -5975,366 +4835,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.BulkSetPanel.add(p.Hdr_dlv_day_week_typ_nm_Label);
 		p.BulkSetPanel.add(p.Hdr_dlv_day_week_typ_nm);
 		p.Hdr_dlv_day_week_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.dlv_day_week_typ_nm_META);
-		p.Hdr_frc_rsn_cd.setListType(MCListType.STRICT);
-		p.Hdr_frc_rsn_cd.setLinkBeans(p.Hdr_frc_rsn_cd_nm);
-		p.HdrPanel.add(p.Hdr_frc_rsn_cd_Label);
-		p.HdrPanel.add(p.Hdr_frc_rsn_cd);
-		p.Hdr_frc_rsn_cd.setNextBeans(p.Hdr_frc_rsn_cd_nm);
-		p.Hdr_frc_rsn_cd.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.frc_rsn_cd_META);
-		p.HdrPanel.add(p.Hdr_frc_rsn_cd_nm);
-		p.Hdr_frc_rsn_cd_nm.setNextBeans(p.Hdr_sls_cond_typ);
-		p.Hdr_frc_rsn_cd_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.frc_rsn_cd_nm_META);
-		p.Hdr_sls_cond_typ.setListType(MCListType.STRICT);
-		p.Hdr_sls_cond_typ.setLinkBeans(p.Hdr_sales_cond_nm);
-		p.HdrPanel.add(p.Hdr_sls_cond_typ_Label);
-		p.HdrPanel.add(p.Hdr_sls_cond_typ);
-		p.Hdr_sls_cond_typ.setNextBeans(p.Hdr_sales_cond_nm);
-		p.Hdr_sls_cond_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.sls_cond_typ_META);
-		p.HdrPanel.add(p.Hdr_sales_cond_nm);
-		p.Hdr_sales_cond_nm.setNextBeans(p.Hdr_sls_dt);
-		p.Hdr_sales_cond_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.sales_cond_nm_META);
-		p.HdrPanel.add(p.Hdr_sls_dt_Label);
-		p.HdrPanel.add(p.Hdr_sls_dt);
-		p.Hdr_sls_dt.setNextBeans(p.Hdr_ship_prnt_no_cst_nm_flg);
-		p.Hdr_sls_dt.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.sls_dt_META);
-		p.Hdr_sls_dt.setFormatID(mcframe.commonMA.meta.MA_META.DT_FORMAT);
-		p.HdrPanel.add(p.Hdr_ship_prnt_no_cst_nm_flg);
-		p.Hdr_ship_prnt_no_cst_nm_flg.setNextBeans(p.Hdr_src_wrk_no);
-		p.Hdr_ship_prnt_no_cst_nm_flg.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ship_prnt_no_cst_nm_flg_META);
-		p.HdrPanel.add(p.Hdr_src_wrk_no_Label);
-		p.HdrPanel.add(p.Hdr_src_wrk_no);
-		p.Hdr_src_wrk_no.setNextBeans(p.Hdr_zoho_sls_schd_no);
-		p.Hdr_src_wrk_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.src_wrk_no_META);
-		p.HdrPanel.add(p.Hdr_zoho_sls_schd_no_Label);
-		p.HdrPanel.add(p.Hdr_zoho_sls_schd_no);
-		p.Hdr_zoho_sls_schd_no.setNextBeans(p.Hdr_slo_last_sls_flg);
-		p.Hdr_zoho_sls_schd_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.zoho_sls_schd_no_META);
-		p.HdrPanel.add(p.Hdr_slo_last_sls_flg);
-		p.Hdr_slo_last_sls_flg.setNextBeans(p.Hdr_par_itm_p_PPanel);
-		p.Hdr_slo_last_sls_flg.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.slo_last_sls_flg_META);
-		p.HdrPanel.add(p.Hdr_par_itm_p_PPanel);
-		p.Hdr_par_itm_p_PPanel.setNextBeans(p.Hdr_mst_memo1);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.setListType(MCListType.FREE);
-		p.setPluralValueEnable(p.Hdr_par_itm_p_PPanel.Itm_itm_cd, true);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.setListType(MCListType.FREE);
-		p.setPluralValueEnable(p.Hdr_par_itm_p_PPanel.Itm_itm_sub1, true);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.setListType(MCListType.FREE);
-		p.setPluralValueEnable(p.Hdr_par_itm_p_PPanel.Itm_itm_sub2, true);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.setListType(MCListType.FREE);
-		p.setPluralValueEnable(p.Hdr_par_itm_p_PPanel.Itm_itm_sub3, true);
-		p.setPluralValueEnable(p.Hdr_par_itm_p_PPanel.Itm_itm_nm, true);
-		p.HdrPanel.add(p.Hdr_mst_memo1_Label);
-		p.HdrPanel.add(p.Hdr_mst_memo1);
-		p.Hdr_mst_memo1.setNextBeans(p.Hdr_mst_memo2);
-		p.Hdr_mst_memo1.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.mst_memo1_META);
-		p.HdrPanel.add(p.Hdr_mst_memo2_Label);
-		p.HdrPanel.add(p.Hdr_mst_memo2);
-		p.Hdr_mst_memo2.setNextBeans(p.Hdr_mst_memo3);
-		p.Hdr_mst_memo2.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.mst_memo2_META);
-		p.HdrPanel.add(p.Hdr_mst_memo3_Label);
-		p.HdrPanel.add(p.Hdr_mst_memo3);
-		p.Hdr_mst_memo3.setNextBeans(p.Hdr_mst_memo4);
-		p.Hdr_mst_memo3.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.mst_memo3_META);
-		p.HdrPanel.add(p.Hdr_mst_memo4_Label);
-		p.HdrPanel.add(p.Hdr_mst_memo4);
-		p.Hdr_mst_memo4.setNextBeans(p.Hdr_mst_memo5);
-		p.Hdr_mst_memo4.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.mst_memo4_META);
-		p.HdrPanel.add(p.Hdr_mst_memo5_Label);
-		p.HdrPanel.add(p.Hdr_mst_memo5);
-		p.Hdr_mst_memo5.setNextBeans(p.Hdr_hdr_qty);
-		p.Hdr_mst_memo5.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.mst_memo5_META);
-		p.HdrPanel.add(p.Hdr_hdr_qty_Label);
-		p.HdrPanel.add(p.Hdr_hdr_qty);
-		p.Hdr_hdr_qty.setNextBeans(p.Hdr_surv_line_qty);
-		p.Hdr_hdr_qty.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.hdr_qty_META);
-		p.HdrPanel.add(p.Hdr_surv_line_qty_Label);
-		p.HdrPanel.add(p.Hdr_surv_line_qty);
-		p.Hdr_surv_line_qty.setNextBeans(p.Hdr_diameter);
-		p.Hdr_surv_line_qty.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.surv_line_qty_META);
-		p.HdrPanel.add(p.Hdr_diameter_Label);
-		p.HdrPanel.add(p.Hdr_diameter);
-		p.Hdr_diameter.setNextBeans(p.Hdr_bom_exp_btn);
-		p.Hdr_diameter.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.diameter_META);
-		p.HdrPanel.add(p.Hdr_bom_exp_btn);
-		p.Hdr_bom_exp_btn.setNextBeans(p.Hdr_match_key);
-		p.HdrPanel.add(p.Hdr_match_key_Label);
-		p.HdrPanel.add(p.Hdr_match_key);
-		p.Hdr_match_key.setNextBeans(p.Hdr_exp_match_btn);
-		p.Hdr_match_key.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.match_key_META);
-		p.HdrPanel.add(p.Hdr_exp_match_btn);
-		p.Hdr_exp_match_btn.setNextBeans(p.Hdr_aprv_dt);
-		p.HdrPanel.add(p.Hdr_aprv_dt_Label);
-		p.HdrPanel.add(p.Hdr_aprv_dt);
-		p.Hdr_aprv_dt.setNextBeans(p.Hdr_rcpt_no);
-		p.Hdr_aprv_dt.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.aprv_dt_META);
-		p.Hdr_aprv_dt.setFormatID(mcframe.commonMA.meta.MA_META.DT_FORMAT);
-		p.HdrPanel.add(p.Hdr_rcpt_no_Label);
-		p.HdrPanel.add(p.Hdr_rcpt_no);
-		p.Hdr_rcpt_no.setNextBeans(p.Hdr_appl_doc_no);
-		p.Hdr_rcpt_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.rcpt_no_META);
-		p.HdrPanel.add(p.Hdr_appl_doc_no_Label);
-		p.HdrPanel.add(p.Hdr_appl_doc_no);
-		p.Hdr_appl_doc_no.setNextBeans(p.Hdr_dlv_draw_no);
-		p.Hdr_appl_doc_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.appl_doc_no_META);
-		p.HdrPanel.add(p.Hdr_dlv_draw_no_Label);
-		p.HdrPanel.add(p.Hdr_dlv_draw_no);
-		p.Hdr_dlv_draw_no.setNextBeans(p.Hdr_slo_num_typ);
-		p.Hdr_dlv_draw_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.dlv_draw_no_META);
-		p.Hdr_slo_num_typ.setListType(MCListType.STRICT);
-		p.Hdr_slo_num_typ.setLinkBeans(p.Hdr_slo_num_typ_nm);
-		p.HdrPanel.add(p.Hdr_slo_num_typ_Label);
-		p.HdrPanel.add(p.Hdr_slo_num_typ);
-		p.Hdr_slo_num_typ.setNextBeans(p.Hdr_slo_num_typ_nm);
-		p.Hdr_slo_num_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.slo_num_typ_META);
-		p.HdrPanel.add(p.Hdr_slo_num_typ_nm);
-		p.Hdr_slo_num_typ_nm.setNextBeans(p.Hdr_slo_num);
-		p.Hdr_slo_num_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.slo_num_typ_nm_META);
-		p.HdrPanel.add(p.Hdr_slo_num_Label);
-		p.HdrPanel.add(p.Hdr_slo_num);
-		p.Hdr_slo_num.setNextBeans(p.Hdr_paint_clr);
-		p.Hdr_slo_num.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.slo_num_META);
-		p.HdrPanel.add(p.Hdr_paint_clr_Label);
-		p.HdrPanel.add(p.Hdr_paint_clr);
-		p.Hdr_paint_clr.setNextBeans(p.Hdr_ship_sp_instr_typ);
-		p.Hdr_paint_clr.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.paint_clr_META);
-		p.Hdr_ship_sp_instr_typ.setListType(MCListType.STRICT);
-		p.Hdr_ship_sp_instr_typ.setLinkBeans(p.Hdr_ship_sp_instr_typ_nm);
-		p.HdrPanel.add(p.Hdr_ship_sp_instr_typ_Label);
-		p.HdrPanel.add(p.Hdr_ship_sp_instr_typ);
-		p.Hdr_ship_sp_instr_typ.setNextBeans(p.Hdr_ship_sp_instr_typ_nm);
-		p.Hdr_ship_sp_instr_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ship_sp_instr_typ_META);
-		p.HdrPanel.add(p.Hdr_ship_sp_instr_typ_nm);
-		p.Hdr_ship_sp_instr_typ_nm.setNextBeans(p.Hdr_spec_dlv_note_typ);
-		p.Hdr_ship_sp_instr_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ship_sp_instr_typ_nm_META);
-		p.Hdr_spec_dlv_note_typ.setListType(MCListType.STRICT);
-		p.Hdr_spec_dlv_note_typ.setLinkBeans(p.Hdr_spec_dlv_note_typ_nm);
-		p.HdrPanel.add(p.Hdr_spec_dlv_note_typ_Label);
-		p.HdrPanel.add(p.Hdr_spec_dlv_note_typ);
-		p.Hdr_spec_dlv_note_typ.setNextBeans(p.Hdr_spec_dlv_note_typ_nm);
-		p.Hdr_spec_dlv_note_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.spec_dlv_note_typ_META);
-		p.HdrPanel.add(p.Hdr_spec_dlv_note_typ_nm);
-		p.Hdr_spec_dlv_note_typ_nm.setNextBeans(p.Hdr_ord_dlv_dt);
-		p.Hdr_spec_dlv_note_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.spec_dlv_note_typ_nm_META);
-		p.HdrPanel.add(p.Hdr_ord_dlv_dt_Label);
-		p.HdrPanel.add(p.Hdr_ord_dlv_dt);
-		p.Hdr_ord_dlv_dt.setNextBeans(p.Hdr_mrkt_cd);
-		p.Hdr_ord_dlv_dt.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ord_dlv_dt_META);
-		p.Hdr_ord_dlv_dt.setFormatID(mcframe.commonMA.meta.MA_META.DT_FORMAT);
-		p.HdrPanel.add(p.Hdr_mrkt_cd_Label);
-		p.HdrPanel.add(p.Hdr_mrkt_cd);
-		p.Hdr_mrkt_cd.setNextBeans(p.Hdr_mrkt_nm);
-		p.Hdr_mrkt_cd.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.mrkt_cd_META);
-		p.HdrPanel.add(p.Hdr_mrkt_nm);
-		p.Hdr_mrkt_nm.setNextBeans(p.Hdr_cntry_sign);
-		p.Hdr_mrkt_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.mrkt_nm_META);
-		p.HdrPanel.add(p.Hdr_cntry_sign_Label);
-		p.HdrPanel.add(p.Hdr_cntry_sign);
-		p.Hdr_cntry_sign.setNextBeans(p.Hdr_cntry_sign_nm);
-		p.Hdr_cntry_sign.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.cntry_sign_META);
-		p.HdrPanel.add(p.Hdr_cntry_sign_nm);
-		p.Hdr_cntry_sign_nm.setNextBeans(p.Hdr_ves_natl);
-		p.Hdr_cntry_sign_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.cntry_sign_nm_META);
-		p.HdrPanel.add(p.Hdr_ves_natl_Label);
-		p.HdrPanel.add(p.Hdr_ves_natl);
-		p.Hdr_ves_natl.setNextBeans(p.Hdr_ves_natl_nm);
-		p.Hdr_ves_natl.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ves_natl_META);
-		p.HdrPanel.add(p.Hdr_ves_natl_nm);
-		p.Hdr_ves_natl_nm.setNextBeans(p.Hdr_shipyard_cd);
-		p.Hdr_ves_natl_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ves_natl_nm_META);
-		p.HdrPanel.add(p.Hdr_shipyard_cd_Label);
-		p.HdrPanel.add(p.Hdr_shipyard_cd);
-		p.Hdr_shipyard_cd.setNextBeans(p.Hdr_shipyard_nm);
-		p.Hdr_shipyard_cd.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.shipyard_cd_META);
-		p.HdrPanel.add(p.Hdr_shipyard_nm);
-		p.Hdr_shipyard_nm.setNextBeans(p.Hdr_ves_no);
-		p.Hdr_shipyard_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.shipyard_nm_META);
-		p.HdrPanel.add(p.Hdr_ves_no_Label);
-		p.HdrPanel.add(p.Hdr_ves_no);
-		p.Hdr_ves_no.setNextBeans(p.Hdr_ves_nm);
-		p.Hdr_ves_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ves_no_META);
-		p.HdrPanel.add(p.Hdr_ves_nm_Label);
-		p.HdrPanel.add(p.Hdr_ves_nm);
-		p.Hdr_ves_nm.setNextBeans(p.Hdr_tonnage);
-		p.Hdr_ves_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ves_nm_META);
-		p.HdrPanel.add(p.Hdr_tonnage_Label);
-		p.HdrPanel.add(p.Hdr_tonnage);
-		p.Hdr_tonnage.setNextBeans(p.Hdr_ves_typ);
-		p.Hdr_tonnage.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.tonnage_META);
-		p.HdrPanel.add(p.Hdr_ves_typ_Label);
-		p.HdrPanel.add(p.Hdr_ves_typ);
-		p.Hdr_ves_typ.setNextBeans(p.Hdr_insp_std);
-		p.Hdr_ves_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ves_typ_META);
-		p.HdrPanel.add(p.Hdr_insp_std_Label);
-		p.HdrPanel.add(p.Hdr_insp_std);
-		p.Hdr_insp_std.setNextBeans(p.Hdr_royalty_trg_amt);
-		p.Hdr_insp_std.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.insp_std_META);
-		p.HdrPanel.add(p.Hdr_royalty_trg_amt_Label);
-		p.HdrPanel.add(p.Hdr_royalty_trg_amt);
-		p.Hdr_royalty_trg_amt.setNextBeans(p.Hdr_royalty_psppl);
-		p.Hdr_royalty_trg_amt.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.royalty_trg_amt_META);
-		p.HdrPanel.add(p.Hdr_royalty_psppl_Label);
-		p.HdrPanel.add(p.Hdr_royalty_psppl);
-		p.Hdr_royalty_psppl.setNextBeans(p.Hdr_ins_loc_1);
-		p.Hdr_royalty_psppl.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.royalty_psppl_META);
-		p.HdrPanel.add(p.Hdr_ins_loc_1_Label);
-		p.HdrPanel.add(p.Hdr_ins_loc_1);
-		p.Hdr_ins_loc_1.setNextBeans(p.Hdr_ins_loc_2);
-		p.Hdr_ins_loc_1.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ins_loc_1_META);
-		p.HdrPanel.add(p.Hdr_ins_loc_2_Label);
-		p.HdrPanel.add(p.Hdr_ins_loc_2);
-		p.Hdr_ins_loc_2.setNextBeans(p.Hdr_sfi_no);
-		p.Hdr_ins_loc_2.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ins_loc_2_META);
-		p.HdrPanel.add(p.Hdr_sfi_no_Label);
-		p.HdrPanel.add(p.Hdr_sfi_no);
-		p.Hdr_sfi_no.setNextBeans(p.Hdr_ps_sal_aft_dt);
-		p.Hdr_sfi_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.sfi_no_META);
-		p.HdrPanel.add(p.Hdr_ps_sal_aft_dt_Label);
-		p.HdrPanel.add(p.Hdr_ps_sal_aft_dt);
-		p.Hdr_ps_sal_aft_dt.setNextBeans(p.Hdr_wit_insp_typ);
-		p.Hdr_ps_sal_aft_dt.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.ps_sal_aft_dt_META);
-		p.Hdr_ps_sal_aft_dt.setFormatID(mcframe.commonMA.meta.MA_META.DT_FORMAT);
-		p.Hdr_wit_insp_typ.setListType(MCListType.STRICT);
-		p.Hdr_wit_insp_typ.setLinkBeans(p.Hdr_wit_insp_typ_nm);
-		p.HdrPanel.add(p.Hdr_wit_insp_typ_Label);
-		p.HdrPanel.add(p.Hdr_wit_insp_typ);
-		p.Hdr_wit_insp_typ.setNextBeans(p.Hdr_wit_insp_typ_nm);
-		p.Hdr_wit_insp_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.wit_insp_typ_META);
-		p.HdrPanel.add(p.Hdr_wit_insp_typ_nm);
-		p.Hdr_wit_insp_typ_nm.setNextBeans(p.Hdr_equip_typ);
-		p.Hdr_wit_insp_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.wit_insp_typ_nm_META);
-		p.Hdr_equip_typ.setListType(MCListType.STRICT);
-		p.Hdr_equip_typ.setLinkBeans(p.Hdr_equip_typ_nm);
-		p.HdrPanel.add(p.Hdr_equip_typ_Label);
-		p.HdrPanel.add(p.Hdr_equip_typ);
-		p.Hdr_equip_typ.setNextBeans(p.Hdr_equip_typ_nm);
-		p.Hdr_equip_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.equip_typ_META);
-		p.HdrPanel.add(p.Hdr_equip_typ_nm);
-		p.Hdr_equip_typ_nm.setNextBeans(p.Hdr_spec_doc_typ);
-		p.Hdr_equip_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.equip_typ_nm_META);
-		p.Hdr_spec_doc_typ.setListType(MCListType.STRICT);
-		p.Hdr_spec_doc_typ.setLinkBeans(p.Hdr_spec_doc_typ_nm);
-		p.HdrPanel.add(p.Hdr_spec_doc_typ_Label);
-		p.HdrPanel.add(p.Hdr_spec_doc_typ);
-		p.Hdr_spec_doc_typ.setNextBeans(p.Hdr_spec_doc_typ_nm);
-		p.Hdr_spec_doc_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.spec_doc_typ_META);
-		p.HdrPanel.add(p.Hdr_spec_doc_typ_nm);
-		p.Hdr_spec_doc_typ_nm.setNextBeans(p.Hdr_model_jp_en_typ);
-		p.Hdr_spec_doc_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.spec_doc_typ_nm_META);
-		p.Hdr_model_jp_en_typ.setListType(MCListType.STRICT);
-		p.Hdr_model_jp_en_typ.setLinkBeans(p.Hdr_model_jp_en_typ_nm);
-		p.HdrPanel.add(p.Hdr_model_jp_en_typ_Label);
-		p.HdrPanel.add(p.Hdr_model_jp_en_typ);
-		p.Hdr_model_jp_en_typ.setNextBeans(p.Hdr_model_jp_en_typ_nm);
-		p.Hdr_model_jp_en_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.model_jp_en_typ_META);
-		p.HdrPanel.add(p.Hdr_model_jp_en_typ_nm);
-		p.Hdr_model_jp_en_typ_nm.setNextBeans(p.Hdr_insp_rep_typ);
-		p.Hdr_model_jp_en_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.model_jp_en_typ_nm_META);
-		p.Hdr_insp_rep_typ.setListType(MCListType.STRICT);
-		p.Hdr_insp_rep_typ.setLinkBeans(p.Hdr_insp_rep_typ_nm);
-		p.HdrPanel.add(p.Hdr_insp_rep_typ_Label);
-		p.HdrPanel.add(p.Hdr_insp_rep_typ);
-		p.Hdr_insp_rep_typ.setNextBeans(p.Hdr_insp_rep_typ_nm);
-		p.Hdr_insp_rep_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.insp_rep_typ_META);
-		p.HdrPanel.add(p.Hdr_insp_rep_typ_nm);
-		p.Hdr_insp_rep_typ_nm.setNextBeans(p.Hdr_insp_rep_qty);
-		p.Hdr_insp_rep_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.insp_rep_typ_nm_META);
-		p.HdrPanel.add(p.Hdr_insp_rep_qty_Label);
-		p.HdrPanel.add(p.Hdr_insp_rep_qty);
-		p.Hdr_insp_rep_qty.setNextBeans(p.Hdr_cons_draw_typ);
-		p.Hdr_insp_rep_qty.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.insp_rep_qty_META);
-		p.Hdr_cons_draw_typ.setListType(MCListType.STRICT);
-		p.Hdr_cons_draw_typ.setLinkBeans(p.Hdr_cons_draw_typ_nm);
-		p.HdrPanel.add(p.Hdr_cons_draw_typ_Label);
-		p.HdrPanel.add(p.Hdr_cons_draw_typ);
-		p.Hdr_cons_draw_typ.setNextBeans(p.Hdr_cons_draw_typ_nm);
-		p.Hdr_cons_draw_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.cons_draw_typ_META);
-		p.HdrPanel.add(p.Hdr_cons_draw_typ_nm);
-		p.Hdr_cons_draw_typ_nm.setNextBeans(p.Hdr_cons_draw_qty);
-		p.Hdr_cons_draw_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.cons_draw_typ_nm_META);
-		p.HdrPanel.add(p.Hdr_cons_draw_qty_Label);
-		p.HdrPanel.add(p.Hdr_cons_draw_qty);
-		p.Hdr_cons_draw_qty.setNextBeans(p.Hdr_const_draw_typ);
-		p.Hdr_cons_draw_qty.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.cons_draw_qty_META);
-		p.Hdr_const_draw_typ.setListType(MCListType.STRICT);
-		p.Hdr_const_draw_typ.setLinkBeans(p.Hdr_const_draw_typ_nm);
-		p.HdrPanel.add(p.Hdr_const_draw_typ_Label);
-		p.HdrPanel.add(p.Hdr_const_draw_typ);
-		p.Hdr_const_draw_typ.setNextBeans(p.Hdr_const_draw_typ_nm);
-		p.Hdr_const_draw_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.const_draw_typ_META);
-		p.HdrPanel.add(p.Hdr_const_draw_typ_nm);
-		p.Hdr_const_draw_typ_nm.setNextBeans(p.Hdr_const_draw_qty);
-		p.Hdr_const_draw_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.const_draw_typ_nm_META);
-		p.HdrPanel.add(p.Hdr_const_draw_qty_Label);
-		p.HdrPanel.add(p.Hdr_const_draw_qty);
-		p.Hdr_const_draw_qty.setNextBeans(p.Hdr_comp_draw_typ);
-		p.Hdr_const_draw_qty.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.const_draw_qty_META);
-		p.Hdr_comp_draw_typ.setListType(MCListType.STRICT);
-		p.Hdr_comp_draw_typ.setLinkBeans(p.Hdr_comp_draw_typ_nm);
-		p.HdrPanel.add(p.Hdr_comp_draw_typ_Label);
-		p.HdrPanel.add(p.Hdr_comp_draw_typ);
-		p.Hdr_comp_draw_typ.setNextBeans(p.Hdr_comp_draw_typ_nm);
-		p.Hdr_comp_draw_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.comp_draw_typ_META);
-		p.HdrPanel.add(p.Hdr_comp_draw_typ_nm);
-		p.Hdr_comp_draw_typ_nm.setNextBeans(p.Hdr_comp_draw_qty);
-		p.Hdr_comp_draw_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.comp_draw_typ_nm_META);
-		p.HdrPanel.add(p.Hdr_comp_draw_qty_Label);
-		p.HdrPanel.add(p.Hdr_comp_draw_qty);
-		p.Hdr_comp_draw_qty.setNextBeans(p.Hdr_inst_manual_typ);
-		p.Hdr_comp_draw_qty.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.comp_draw_qty_META);
-		p.Hdr_inst_manual_typ.setListType(MCListType.STRICT);
-		p.Hdr_inst_manual_typ.setLinkBeans(p.Hdr_inst_manual_typ_nm);
-		p.HdrPanel.add(p.Hdr_inst_manual_typ_Label);
-		p.HdrPanel.add(p.Hdr_inst_manual_typ);
-		p.Hdr_inst_manual_typ.setNextBeans(p.Hdr_inst_manual_typ_nm);
-		p.Hdr_inst_manual_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.inst_manual_typ_META);
-		p.HdrPanel.add(p.Hdr_inst_manual_typ_nm);
-		p.Hdr_inst_manual_typ_nm.setNextBeans(p.Hdr_inst_manual_qty);
-		p.Hdr_inst_manual_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.inst_manual_typ_nm_META);
-		p.HdrPanel.add(p.Hdr_inst_manual_qty_Label);
-		p.HdrPanel.add(p.Hdr_inst_manual_qty);
-		p.Hdr_inst_manual_qty.setNextBeans(p.Hdr_aprv_draw_typ);
-		p.Hdr_inst_manual_qty.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.inst_manual_qty_META);
-		p.Hdr_aprv_draw_typ.setListType(MCListType.STRICT);
-		p.Hdr_aprv_draw_typ.setLinkBeans(p.Hdr_aprv_draw_typ_nm);
-		p.HdrPanel.add(p.Hdr_aprv_draw_typ_Label);
-		p.HdrPanel.add(p.Hdr_aprv_draw_typ);
-		p.Hdr_aprv_draw_typ.setNextBeans(p.Hdr_aprv_draw_typ_nm);
-		p.Hdr_aprv_draw_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.aprv_draw_typ_META);
-		p.HdrPanel.add(p.Hdr_aprv_draw_typ_nm);
-		p.Hdr_aprv_draw_typ_nm.setNextBeans(p.Hdr_aprv_draw_qty);
-		p.Hdr_aprv_draw_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.aprv_draw_typ_nm_META);
-		p.HdrPanel.add(p.Hdr_aprv_draw_qty_Label);
-		p.HdrPanel.add(p.Hdr_aprv_draw_qty);
-		p.Hdr_aprv_draw_qty.setNextBeans(p.Hdr_slo_cng_rsn);
-		p.Hdr_aprv_draw_qty.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.aprv_draw_qty_META);
-		p.HdrPanel.add(p.Hdr_slo_cng_rsn_Label);
-		p.HdrPanel.add(p.Hdr_slo_cng_rsn);
-		p.Hdr_slo_cng_rsn.setNextBeans(p.Hdr_main_draw_no);
-		p.Hdr_slo_cng_rsn.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.slo_cng_rsn_META);
-		p.HdrPanel.add(p.Hdr_main_draw_no_Label);
-		p.HdrPanel.add(p.Hdr_main_draw_no);
-		p.Hdr_main_draw_no.setNextBeans(p.Hdr_jip_slo_typ);
-		p.Hdr_main_draw_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.main_draw_no_META);
-		p.Hdr_jip_slo_typ.setListType(MCListType.STRICT);
-		p.Hdr_jip_slo_typ.setLinkBeans(p.Hdr_jip_slo_typ_nm);
-		p.HdrPanel.add(p.Hdr_jip_slo_typ_Label);
-		p.HdrPanel.add(p.Hdr_jip_slo_typ);
-		p.Hdr_jip_slo_typ.setNextBeans(p.Hdr_jip_slo_typ_nm);
-		p.Hdr_jip_slo_typ.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.jip_slo_typ_META);
-		p.HdrPanel.add(p.Hdr_jip_slo_typ_nm);
-		p.Hdr_jip_slo_typ_nm.setNextBeans(p.Hdr_const_fnsh_amt);
-		p.Hdr_jip_slo_typ_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.jip_slo_typ_nm_META);
-		p.HdrPanel.add(p.Hdr_const_fnsh_amt_Label);
-		p.HdrPanel.add(p.Hdr_const_fnsh_amt);
-		p.Hdr_const_fnsh_amt.setNextBeans(p.Hdr_const_recv_no);
-		p.Hdr_const_fnsh_amt.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.const_fnsh_amt_META);
-		p.HdrPanel.add(p.Hdr_const_recv_no_Label);
-		p.HdrPanel.add(p.Hdr_const_recv_no);
-		p.Hdr_const_recv_no.setNextBeans(p.Hdr_wrk_pj_nm);
-		p.Hdr_const_recv_no.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.const_recv_no_META);
-		p.HdrPanel.add(p.Hdr_wrk_pj_nm_Label);
-		p.HdrPanel.add(p.Hdr_wrk_pj_nm);
-		p.Hdr_wrk_pj_nm.setRow(p.getHdrR(), mcframe.clientMSBB.MSBBP1210.HdrR.wrk_pj_nm_META);
 	}
 
 	/**
@@ -6402,9 +4902,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_rcopy.setIcon("COPY_RECORD");
 		p.Btn_rcopy.setFunctionKey(MCFunctionKey.F17);
 		p.BtnPanel.add(p.Btn_rcopy);
-		p.Btn_rcopy.setNextBeans(p.Btn_par_ship);
-		p.BtnPanel.add(p.Btn_par_ship);
-		p.Btn_par_ship.setNextBeans(p.Btn_ins);
+		p.Btn_rcopy.setNextBeans(p.Btn_ins);
 		p.Btn_ins.setIcon("REGISTER");
 		p.Btn_ins.setFunctionKey(MCFunctionKey.F9);
 		p.BtnPanel.add(p.Btn_ins);
@@ -6463,7 +4961,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MSBBP_SloReg_MC.statusInitSRCH_Btn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitSRCH_EastBtn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitSRCH_UpriSrch((MSBBP_SloReg)this);
-		MSBBP_SloReg_MC.statusInitSRCH_MatchKeySrch((MSBBP_SloReg)this);
 
 		// [REF]ステータスのモードの設定
 		MSBBP_SloReg_MC.statusInitREF_ScreenOpe((MSBBP_SloReg)this);
@@ -6478,7 +4975,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MSBBP_SloReg_MC.statusInitREF_Btn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitREF_EastBtn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitREF_UpriSrch((MSBBP_SloReg)this);
-		MSBBP_SloReg_MC.statusInitREF_MatchKeySrch((MSBBP_SloReg)this);
 
 		// [UPD]ステータスのモードの設定
 		MSBBP_SloReg_MC.statusInitUPD_ScreenOpe((MSBBP_SloReg)this);
@@ -6493,7 +4989,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MSBBP_SloReg_MC.statusInitUPD_Btn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitUPD_EastBtn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitUPD_UpriSrch((MSBBP_SloReg)this);
-		MSBBP_SloReg_MC.statusInitUPD_MatchKeySrch((MSBBP_SloReg)this);
 
 		// [UPD_QTN]ステータスのモードの設定
 		MSBBP_SloReg_MC.statusInitUPD__QTN_ScreenOpe((MSBBP_SloReg)this);
@@ -6508,7 +5003,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MSBBP_SloReg_MC.statusInitUPD__QTN_Btn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitUPD__QTN_EastBtn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitUPD__QTN_UpriSrch((MSBBP_SloReg)this);
-		MSBBP_SloReg_MC.statusInitUPD__QTN_MatchKeySrch((MSBBP_SloReg)this);
 
 		// [UPD_APRV]ステータスのモードの設定
 		MSBBP_SloReg_MC.statusInitUPD__APRV_ScreenOpe((MSBBP_SloReg)this);
@@ -6523,7 +5017,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MSBBP_SloReg_MC.statusInitUPD__APRV_Btn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitUPD__APRV_EastBtn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitUPD__APRV_UpriSrch((MSBBP_SloReg)this);
-		MSBBP_SloReg_MC.statusInitUPD__APRV_MatchKeySrch((MSBBP_SloReg)this);
 
 		// [UPD_TRNST]ステータスのモードの設定
 		MSBBP_SloReg_MC.statusInitUPD__TRNST_ScreenOpe((MSBBP_SloReg)this);
@@ -6538,7 +5031,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MSBBP_SloReg_MC.statusInitUPD__TRNST_Btn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitUPD__TRNST_EastBtn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitUPD__TRNST_UpriSrch((MSBBP_SloReg)this);
-		MSBBP_SloReg_MC.statusInitUPD__TRNST_MatchKeySrch((MSBBP_SloReg)this);
 
 		// [FIX_U]ステータスのモードの設定
 		MSBBP_SloReg_MC.statusInitFIX__U_ScreenOpe((MSBBP_SloReg)this);
@@ -6553,7 +5045,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MSBBP_SloReg_MC.statusInitFIX__U_Btn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitFIX__U_EastBtn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitFIX__U_UpriSrch((MSBBP_SloReg)this);
-		MSBBP_SloReg_MC.statusInitFIX__U_MatchKeySrch((MSBBP_SloReg)this);
 
 		// [INS]ステータスのモードの設定
 		MSBBP_SloReg_MC.statusInitINS_ScreenOpe((MSBBP_SloReg)this);
@@ -6568,7 +5059,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MSBBP_SloReg_MC.statusInitINS_Btn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitINS_EastBtn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitINS_UpriSrch((MSBBP_SloReg)this);
-		MSBBP_SloReg_MC.statusInitINS_MatchKeySrch((MSBBP_SloReg)this);
 
 		// [INS_QTN]ステータスのモードの設定
 		MSBBP_SloReg_MC.statusInitINS__QTN_ScreenOpe((MSBBP_SloReg)this);
@@ -6583,7 +5073,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MSBBP_SloReg_MC.statusInitINS__QTN_Btn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitINS__QTN_EastBtn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitINS__QTN_UpriSrch((MSBBP_SloReg)this);
-		MSBBP_SloReg_MC.statusInitINS__QTN_MatchKeySrch((MSBBP_SloReg)this);
 
 		// [FIX_I]ステータスのモードの設定
 		MSBBP_SloReg_MC.statusInitFIX__I_ScreenOpe((MSBBP_SloReg)this);
@@ -6598,7 +5087,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MSBBP_SloReg_MC.statusInitFIX__I_Btn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitFIX__I_EastBtn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitFIX__I_UpriSrch((MSBBP_SloReg)this);
-		MSBBP_SloReg_MC.statusInitFIX__I_MatchKeySrch((MSBBP_SloReg)this);
 
 		// [DEL]ステータスのモードの設定
 		MSBBP_SloReg_MC.statusInitDEL_ScreenOpe((MSBBP_SloReg)this);
@@ -6613,7 +5101,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MSBBP_SloReg_MC.statusInitDEL_Btn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitDEL_EastBtn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitDEL_UpriSrch((MSBBP_SloReg)this);
-		MSBBP_SloReg_MC.statusInitDEL_MatchKeySrch((MSBBP_SloReg)this);
 
 		// [FIX_D]ステータスのモードの設定
 		MSBBP_SloReg_MC.statusInitFIX__D_ScreenOpe((MSBBP_SloReg)this);
@@ -6628,7 +5115,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		MSBBP_SloReg_MC.statusInitFIX__D_Btn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitFIX__D_EastBtn((MSBBP_SloReg)this);
 		MSBBP_SloReg_MC.statusInitFIX__D_UpriSrch((MSBBP_SloReg)this);
-		MSBBP_SloReg_MC.statusInitFIX__D_MatchKeySrch((MSBBP_SloReg)this);
 
 	}
 
@@ -6673,13 +5159,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 *  [Hdr]ブロックの画面部品初期設定（MCFrame仕様）
 	 */
 	protected static void mcInitHdr(MSBBP_SloReg p) {
-		p.Hdr_addon_wrk_no.setListListener(p);
-		p.Hdr_addon_wrk_no.addAllListener(p);
-		p.Hdr_slo_no.setListListener(p);
-		p.Hdr_slo_no.addAllListener(p);
-		p.Hdr_slo_rev.setListListener(p);
-		p.Hdr_slo_rev.addAllListener(p);
-		p.Hdr_latest_flg.addAllListener(p);
 		p.Hdr_trd_cd.setListListener(p);
 		p.Hdr_trd_cd.addAllListener(p);
 		p.Hdr_trd_nm.setListListener(p);
@@ -6688,8 +5167,11 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_trd_ptn_typ.addAllListener(p);
 		p.Hdr_srch_tgt_no.setListListener(p);
 		p.Hdr_srch_tgt_no.addAllListener(p);
-		p.Hdr_slo_aprv_dt.setListListener(p);
-		p.Hdr_slo_aprv_dt.addAllListener(p);
+		p.Hdr_slo_no.setListListener(p);
+		p.Hdr_slo_no.addAllListener(p);
+		p.Hdr_slo_rev.setListListener(p);
+		p.Hdr_slo_rev.addAllListener(p);
+		p.Hdr_latest_flg.addAllListener(p);
 		p.Hdr_slo_dt.setListListener(p);
 		p.Hdr_slo_dt.addAllListener(p);
 		p.Hdr_slo_typ.setListListener(p);
@@ -6707,7 +5189,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.addAllListener(p);
 		p.Hdr_aprv_can_flg.addAllListener(p);
 		p.Hdr_edi_flg.addAllListener(p);
-		p.Hdr_dlv_p_PPanel.SloDlv_bp_cd.setListListener(p);	// 埋め込み画面の項目に対してEventListenerを差し込む。
+		p.Hdr_dlv_p_PPanel.Dlv_bp_cd.setListListener(p);	// 埋め込み画面の項目に対してEventListenerを差し込む。
 		p.Hdr_def_cst_cd.setListListener(p);
 		p.Hdr_def_cst_cd.addAllListener(p);
 		p.Hdr_prnt_lcl_cd.setListListener(p);
@@ -6806,8 +5288,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_rev.addAllListener(p);
 		p.Hdr_prof_rate.setListListener(p);
 		p.Hdr_prof_rate.addAllListener(p);
-		p.Hdr_trd_cur_amt_no_dscnt.setListListener(p);
-		p.Hdr_trd_cur_amt_no_dscnt.addAllListener(p);
 		p.Hdr_assort_typ.setListListener(p);
 		p.Hdr_assort_typ.addAllListener(p);
 		p.Hdr_assort_typ_nm.setListListener(p);
@@ -6937,178 +5417,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_day_week_typ.addAllListener(p);
 		p.Hdr_dlv_day_week_typ_nm.setListListener(p);
 		p.Hdr_dlv_day_week_typ_nm.addAllListener(p);
-		p.Hdr_frc_rsn_cd.setListListener(p);
-		p.Hdr_frc_rsn_cd.addAllListener(p);
-		p.Hdr_frc_rsn_cd_nm.setListListener(p);
-		p.Hdr_frc_rsn_cd_nm.addAllListener(p);
-		p.Hdr_sls_cond_typ.setListListener(p);
-		p.Hdr_sls_cond_typ.addAllListener(p);
-		p.Hdr_sales_cond_nm.setListListener(p);
-		p.Hdr_sales_cond_nm.addAllListener(p);
-		p.Hdr_sls_dt.setListListener(p);
-		p.Hdr_sls_dt.addAllListener(p);
-		p.Hdr_ship_prnt_no_cst_nm_flg.addAllListener(p);
-		p.Hdr_src_wrk_no.setListListener(p);
-		p.Hdr_src_wrk_no.addAllListener(p);
-		p.Hdr_zoho_sls_schd_no.setListListener(p);
-		p.Hdr_zoho_sls_schd_no.addAllListener(p);
-		p.Hdr_slo_last_sls_flg.addAllListener(p);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.setListListener(p);	// 埋め込み画面の項目に対してEventListenerを差し込む。
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.setListListener(p);	// 埋め込み画面の項目に対してEventListenerを差し込む。
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.setListListener(p);	// 埋め込み画面の項目に対してEventListenerを差し込む。
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.setListListener(p);	// 埋め込み画面の項目に対してEventListenerを差し込む。
-		p.Hdr_mst_memo1.setListListener(p);
-		p.Hdr_mst_memo1.addAllListener(p);
-		p.Hdr_mst_memo2.setListListener(p);
-		p.Hdr_mst_memo2.addAllListener(p);
-		p.Hdr_mst_memo3.setListListener(p);
-		p.Hdr_mst_memo3.addAllListener(p);
-		p.Hdr_mst_memo4.setListListener(p);
-		p.Hdr_mst_memo4.addAllListener(p);
-		p.Hdr_mst_memo5.setListListener(p);
-		p.Hdr_mst_memo5.addAllListener(p);
-		p.Hdr_hdr_qty.setListListener(p);
-		p.Hdr_hdr_qty.addAllListener(p);
-		p.Hdr_surv_line_qty.setListListener(p);
-		p.Hdr_surv_line_qty.addAllListener(p);
-		p.Hdr_diameter.setListListener(p);
-		p.Hdr_diameter.addAllListener(p);
-		p.Hdr_bom_exp_btn.addAllListener(p);
-		p.Hdr_bom_exp_btn.setAPMethodName("doHdr_bom_exp_btn");
-		p.Hdr_match_key.setListListener(p);
-		p.Hdr_match_key.addAllListener(p);
-		p.Hdr_exp_match_btn.addAllListener(p);
-		p.Hdr_exp_match_btn.setAPMethodName("doHdr_exp_match_btn");
-		p.Hdr_aprv_dt.setListListener(p);
-		p.Hdr_aprv_dt.addAllListener(p);
-		p.Hdr_rcpt_no.setListListener(p);
-		p.Hdr_rcpt_no.addAllListener(p);
-		p.Hdr_appl_doc_no.setListListener(p);
-		p.Hdr_appl_doc_no.addAllListener(p);
-		p.Hdr_dlv_draw_no.setListListener(p);
-		p.Hdr_dlv_draw_no.addAllListener(p);
-		p.Hdr_slo_num_typ.setListListener(p);
-		p.Hdr_slo_num_typ.addAllListener(p);
-		p.Hdr_slo_num_typ_nm.setListListener(p);
-		p.Hdr_slo_num_typ_nm.addAllListener(p);
-		p.Hdr_slo_num.setListListener(p);
-		p.Hdr_slo_num.addAllListener(p);
-		p.Hdr_paint_clr.setListListener(p);
-		p.Hdr_paint_clr.addAllListener(p);
-		p.Hdr_ship_sp_instr_typ.setListListener(p);
-		p.Hdr_ship_sp_instr_typ.addAllListener(p);
-		p.Hdr_ship_sp_instr_typ_nm.setListListener(p);
-		p.Hdr_ship_sp_instr_typ_nm.addAllListener(p);
-		p.Hdr_spec_dlv_note_typ.setListListener(p);
-		p.Hdr_spec_dlv_note_typ.addAllListener(p);
-		p.Hdr_spec_dlv_note_typ_nm.setListListener(p);
-		p.Hdr_spec_dlv_note_typ_nm.addAllListener(p);
-		p.Hdr_ord_dlv_dt.setListListener(p);
-		p.Hdr_ord_dlv_dt.addAllListener(p);
-		p.Hdr_mrkt_cd.setListListener(p);
-		p.Hdr_mrkt_cd.addAllListener(p);
-		p.Hdr_mrkt_nm.setListListener(p);
-		p.Hdr_mrkt_nm.addAllListener(p);
-		p.Hdr_cntry_sign.setListListener(p);
-		p.Hdr_cntry_sign.addAllListener(p);
-		p.Hdr_cntry_sign_nm.setListListener(p);
-		p.Hdr_cntry_sign_nm.addAllListener(p);
-		p.Hdr_ves_natl.setListListener(p);
-		p.Hdr_ves_natl.addAllListener(p);
-		p.Hdr_ves_natl_nm.setListListener(p);
-		p.Hdr_ves_natl_nm.addAllListener(p);
-		p.Hdr_shipyard_cd.setListListener(p);
-		p.Hdr_shipyard_cd.addAllListener(p);
-		p.Hdr_shipyard_nm.setListListener(p);
-		p.Hdr_shipyard_nm.addAllListener(p);
-		p.Hdr_ves_no.setListListener(p);
-		p.Hdr_ves_no.addAllListener(p);
-		p.Hdr_ves_nm.setListListener(p);
-		p.Hdr_ves_nm.addAllListener(p);
-		p.Hdr_tonnage.setListListener(p);
-		p.Hdr_tonnage.addAllListener(p);
-		p.Hdr_ves_typ.setListListener(p);
-		p.Hdr_ves_typ.addAllListener(p);
-		p.Hdr_insp_std.setListListener(p);
-		p.Hdr_insp_std.addAllListener(p);
-		p.Hdr_royalty_trg_amt.setListListener(p);
-		p.Hdr_royalty_trg_amt.addAllListener(p);
-		p.Hdr_royalty_psppl.setListListener(p);
-		p.Hdr_royalty_psppl.addAllListener(p);
-		p.Hdr_ins_loc_1.setListListener(p);
-		p.Hdr_ins_loc_1.addAllListener(p);
-		p.Hdr_ins_loc_2.setListListener(p);
-		p.Hdr_ins_loc_2.addAllListener(p);
-		p.Hdr_sfi_no.setListListener(p);
-		p.Hdr_sfi_no.addAllListener(p);
-		p.Hdr_ps_sal_aft_dt.setListListener(p);
-		p.Hdr_ps_sal_aft_dt.addAllListener(p);
-		p.Hdr_wit_insp_typ.setListListener(p);
-		p.Hdr_wit_insp_typ.addAllListener(p);
-		p.Hdr_wit_insp_typ_nm.setListListener(p);
-		p.Hdr_wit_insp_typ_nm.addAllListener(p);
-		p.Hdr_equip_typ.setListListener(p);
-		p.Hdr_equip_typ.addAllListener(p);
-		p.Hdr_equip_typ_nm.setListListener(p);
-		p.Hdr_equip_typ_nm.addAllListener(p);
-		p.Hdr_spec_doc_typ.setListListener(p);
-		p.Hdr_spec_doc_typ.addAllListener(p);
-		p.Hdr_spec_doc_typ_nm.setListListener(p);
-		p.Hdr_spec_doc_typ_nm.addAllListener(p);
-		p.Hdr_model_jp_en_typ.setListListener(p);
-		p.Hdr_model_jp_en_typ.addAllListener(p);
-		p.Hdr_model_jp_en_typ_nm.setListListener(p);
-		p.Hdr_model_jp_en_typ_nm.addAllListener(p);
-		p.Hdr_insp_rep_typ.setListListener(p);
-		p.Hdr_insp_rep_typ.addAllListener(p);
-		p.Hdr_insp_rep_typ_nm.setListListener(p);
-		p.Hdr_insp_rep_typ_nm.addAllListener(p);
-		p.Hdr_insp_rep_qty.setListListener(p);
-		p.Hdr_insp_rep_qty.addAllListener(p);
-		p.Hdr_cons_draw_typ.setListListener(p);
-		p.Hdr_cons_draw_typ.addAllListener(p);
-		p.Hdr_cons_draw_typ_nm.setListListener(p);
-		p.Hdr_cons_draw_typ_nm.addAllListener(p);
-		p.Hdr_cons_draw_qty.setListListener(p);
-		p.Hdr_cons_draw_qty.addAllListener(p);
-		p.Hdr_const_draw_typ.setListListener(p);
-		p.Hdr_const_draw_typ.addAllListener(p);
-		p.Hdr_const_draw_typ_nm.setListListener(p);
-		p.Hdr_const_draw_typ_nm.addAllListener(p);
-		p.Hdr_const_draw_qty.setListListener(p);
-		p.Hdr_const_draw_qty.addAllListener(p);
-		p.Hdr_comp_draw_typ.setListListener(p);
-		p.Hdr_comp_draw_typ.addAllListener(p);
-		p.Hdr_comp_draw_typ_nm.setListListener(p);
-		p.Hdr_comp_draw_typ_nm.addAllListener(p);
-		p.Hdr_comp_draw_qty.setListListener(p);
-		p.Hdr_comp_draw_qty.addAllListener(p);
-		p.Hdr_inst_manual_typ.setListListener(p);
-		p.Hdr_inst_manual_typ.addAllListener(p);
-		p.Hdr_inst_manual_typ_nm.setListListener(p);
-		p.Hdr_inst_manual_typ_nm.addAllListener(p);
-		p.Hdr_inst_manual_qty.setListListener(p);
-		p.Hdr_inst_manual_qty.addAllListener(p);
-		p.Hdr_aprv_draw_typ.setListListener(p);
-		p.Hdr_aprv_draw_typ.addAllListener(p);
-		p.Hdr_aprv_draw_typ_nm.setListListener(p);
-		p.Hdr_aprv_draw_typ_nm.addAllListener(p);
-		p.Hdr_aprv_draw_qty.setListListener(p);
-		p.Hdr_aprv_draw_qty.addAllListener(p);
-		p.Hdr_slo_cng_rsn.setListListener(p);
-		p.Hdr_slo_cng_rsn.addAllListener(p);
-		p.Hdr_main_draw_no.setListListener(p);
-		p.Hdr_main_draw_no.addAllListener(p);
-		p.Hdr_jip_slo_typ.setListListener(p);
-		p.Hdr_jip_slo_typ.addAllListener(p);
-		p.Hdr_jip_slo_typ_nm.setListListener(p);
-		p.Hdr_jip_slo_typ_nm.addAllListener(p);
-		p.Hdr_const_fnsh_amt.setListListener(p);
-		p.Hdr_const_fnsh_amt.addAllListener(p);
-		p.Hdr_const_recv_no.setListListener(p);
-		p.Hdr_const_recv_no.addAllListener(p);
-		p.Hdr_wrk_pj_nm.setListListener(p);
-		p.Hdr_wrk_pj_nm.addAllListener(p);
 	}
 
 	/**
@@ -7193,18 +5501,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_nm.addAllListener(p);
 		p.columnDtl_cntry_org_nm.setListListener(p);
 		p.columnDtl_vmi_flg.addAllListener(p);
-		p.columnDtl_list_pri.addAllListener(p);
-		p.columnDtl_list_pri.setListListener(p);
-		p.columnDtl_wl_sale_upri.addAllListener(p);
-		p.columnDtl_wl_sale_upri.setListListener(p);
-		p.columnDtl_upri_typ.addAllListener(p);
-		p.columnDtl_upri_typ.setListListener(p);
-		p.columnDtl_upri_typ_nm.addAllListener(p);
-		p.columnDtl_upri_typ_nm.setListListener(p);
-		p.columnDtl_upri_rate.addAllListener(p);
-		p.columnDtl_upri_rate.setListListener(p);
-		p.columnDtl_dscnt_amt.addAllListener(p);
-		p.columnDtl_dscnt_amt.setListListener(p);
 		p.columnDtl_trd_unit_cd.addAllListener(p);
 		p.columnDtl_trd_unit_cd.setListListener(p);
 		p.columnDtl_trd_unit_nm.addAllListener(p);
@@ -7221,10 +5517,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_ver_flg.addAllListener(p);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_tax_cd.setListListener(p);	// 埋め込みカラムの項目に対してEventListenerを差し込む。
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_dscnt_rsn_cd.setListListener(p);	// 埋め込みカラムの項目に対してEventListenerを差し込む。
-		p.columnDtl_dlv_day_week_typ.addAllListener(p);
-		p.columnDtl_dlv_day_week_typ.setListListener(p);
-		p.columnDtl_dlv_day_week_typ_nm.addAllListener(p);
-		p.columnDtl_dlv_day_week_typ_nm.setListListener(p);
 		p.columnDtl_prof_rate.addAllListener(p);
 		p.columnDtl_prof_rate.setListListener(p);
 		p.columnDtl_wtax_rate.addAllListener(p);
@@ -7238,6 +5530,10 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_sno_num_flg.addAllListener(p);
 		p.columnDtl_set_itm_grp_no.addAllListener(p);
 		p.columnDtl_set_itm_grp_no.setListListener(p);
+		p.columnDtl_dlv_day_week_typ.addAllListener(p);
+		p.columnDtl_dlv_day_week_typ.setListListener(p);
+		p.columnDtl_dlv_day_week_typ_nm.addAllListener(p);
+		p.columnDtl_dlv_day_week_typ_nm.setListListener(p);
 		p.columnDtl_sls_schd_dt.addAllListener(p);
 		p.columnDtl_sls_schd_dt.setListListener(p);
 		p.columnDtl_accpt_schd_dt.addAllListener(p);
@@ -7398,16 +5694,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_qtn_d_no.setListListener(p);
 		p.columnDtl_disp_seq.addAllListener(p);
 		p.columnDtl_disp_seq.setListListener(p);
-		p.columnDtl_mst_memo1.addAllListener(p);
-		p.columnDtl_mst_memo1.setListListener(p);
-		p.columnDtl_mst_memo2.addAllListener(p);
-		p.columnDtl_mst_memo2.setListListener(p);
-		p.columnDtl_mst_memo3.addAllListener(p);
-		p.columnDtl_mst_memo3.setListListener(p);
-		p.columnDtl_mst_memo4.addAllListener(p);
-		p.columnDtl_mst_memo4.setListListener(p);
-		p.columnDtl_mst_memo5.addAllListener(p);
-		p.columnDtl_mst_memo5.setListListener(p);
 	}
 
 	/**
@@ -7424,8 +5710,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_rdel.setAPMethodName("doBtn_rdel");
 		p.Btn_rcopy.addAllListener(p);
 		p.Btn_rcopy.setAPMethodName("doBtn_rcopy");
-		p.Btn_par_ship.addAllListener(p);
-		p.Btn_par_ship.setAPMethodName("doBtn_par_ship");
 		p.Btn_ins.addAllListener(p);
 		p.Btn_ins.setAPMethodName("doBtn_ins");
 		p.Btn_upd.addAllListener(p);
@@ -7473,15 +5757,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [SRCH]ステータスの[Hdr]ブロックのモードの設定
 	 */
 	protected static void statusInitSRCH_Hdr(MSBBP_SloReg p){
-		p.Hdr_addon_wrk_no.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_slo_no.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_slo_rev.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_latest_flg.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Hdr_trd_cd.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Hdr_trd_nm.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Hdr_trd_ptn_typ.putMode(p, SRCH, MCMode.INVISIBLE);
 		p.Hdr_srch_tgt_no.putMode(p, SRCH, MCMode.INVISIBLE);
-		p.Hdr_slo_aprv_dt.putMode(p, SRCH, MCMode.READ_ONLY);
+		p.Hdr_slo_no.putMode(p, SRCH, MCMode.READ_ONLY);
+		p.Hdr_slo_rev.putMode(p, SRCH, MCMode.READ_ONLY);
+		p.Hdr_latest_flg.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Hdr_slo_dt.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Hdr_slo_typ.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Hdr_slo_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
@@ -7493,7 +5775,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Hdr_aprv_can_flg.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Hdr_edi_flg.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_dlv_p_PPanel.putStatus(SRCH, mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.READ_ONLY);
+		p.Hdr_dlv_p_PPanel.putStatus(SRCH, mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.READ_ONLY);
 		p.Hdr_def_cst_cd.putMode(p, SRCH, MCMode.INVISIBLE);
 		p.Hdr_prnt_lcl_cd.putMode(p, SRCH, MCMode.INVISIBLE);
 		p.Hdr_dest_cd1.putMode(p, SRCH, MCMode.READ_ONLY);
@@ -7553,7 +5835,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_no.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Hdr_qtn_rev.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Hdr_wrk_no_p_PPanel.putStatus(SRCH, mcframe.clientMSUB.MSUBP0010.MSUBP_WrkNo_H.READ_ONLY);
-		p.Hdr_wrk_no_p_PPanel.WrkNo_wrk_no.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Hdr_prof_rate.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Hdr_ttl_amt_p_PPanel.putStatus(SRCH, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
 		p.Hdr_ttl_amt_no_cost_p_PPanel.putStatus(SRCH, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
@@ -7628,81 +5909,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_p_PPanel.putStatus(SRCH, mcframe.clientMAUB.MAUBP0110.MAUBP_YmdHm_H.READ_ONLY);
 		p.Hdr_dlv_day_week_typ.putMode(p, SRCH, MCMode.INVISIBLE);
 		p.Hdr_dlv_day_week_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_frc_rsn_cd_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_sls_cond_typ.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_sales_cond_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_bom_exp_btn.putMode(p, SRCH, MCMode.INVISIBLE);
-		p.Hdr_exp_match_btn.putMode(p, SRCH, MCMode.INVISIBLE);
-		p.Hdr_aprv_dt.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_rcpt_no.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_appl_doc_no.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_dlv_draw_no.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_slo_num_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_slo_num_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_slo_num.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_paint_clr.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_spec_dlv_note_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_spec_dlv_note_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_ord_dlv_dt.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_mrkt_cd.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_mrkt_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_cntry_sign.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_cntry_sign_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_ves_natl.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_ves_natl_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_shipyard_cd.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_shipyard_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_ves_no.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_ves_nm.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_tonnage.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_ves_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_insp_std.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_royalty_trg_amt.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_royalty_psppl.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_ins_loc_1.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_ins_loc_2.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_sfi_no.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_ps_sal_aft_dt.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_equip_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_equip_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_spec_doc_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_spec_doc_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_model_jp_en_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_model_jp_en_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_insp_rep_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_qty.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_cons_draw_qty.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_const_draw_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_const_draw_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_const_draw_qty.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_comp_draw_qty.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_inst_manual_qty.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_aprv_draw_qty.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_slo_cng_rsn.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_main_draw_no.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Hdr_const_fnsh_amt.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_const_recv_no.putMode(p, SRCH, MCMode.ENABLE);
-		p.Hdr_wrk_pj_nm.putMode(p, SRCH, MCMode.ENABLE);
 
 	}
 
@@ -7735,7 +5941,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_itm_p_PPanel.putStatus(SRCH, mcframe.clientMAUB.MAUBP5030.MAUBP_Itm_D.READ_ONLY);
 		p.columnDtl_sundry_itm_flg.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.columnDtl_iv_itm_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.columnDtl_stk_mng_typ.putMode(p, SRCH, MCMode.READ_ONLY);
+		p.columnDtl_stk_mng_typ.putMode(p, SRCH, MCMode.INVISIBLE);
 		p.columnDtl_asset_mng_typ.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.columnDtl_asset_mng_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.columnDtl_lot_mng_typ.putMode(p, SRCH, MCMode.INVISIBLE);
@@ -7760,12 +5966,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_cd.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.columnDtl_cntry_org_nm.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.columnDtl_vmi_flg.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.columnDtl_list_pri.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.columnDtl_wl_sale_upri.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.columnDtl_upri_typ.putMode(p, SRCH, MCMode.INVISIBLE);
-		p.columnDtl_upri_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.columnDtl_upri_rate.putMode(p, SRCH, MCMode.ENABLE);
-		p.columnDtl_dscnt_amt.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_cd.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_nm.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_dec_place.putMode(p, SRCH, MCMode.INVISIBLE);
@@ -7777,10 +5977,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_trd_unit_qty_p_PPanel.putStatus(SRCH, mcframe.clientMAUB.MAUBP5040.MAUBP_Qty_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.putStatus(SRCH, mcframe.clientMSUB.MSUBP5070.MSUBP_TrdUpriAmt_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_upri_not_tgt_flg.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_trd_cur_upri.putMode(p, SRCH, MCMode.READ_ONLY);
-		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(SRCH, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
-		p.columnDtl_dlv_day_week_typ.putMode(p, SRCH, MCMode.INVISIBLE);
-		p.columnDtl_dlv_day_week_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Dtl_cost_upri_p_PPanel.putStatus(SRCH, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
 		p.Dtl_cost_amt_p_PPanel.putStatus(SRCH, mcframe.clientMAUB.MAUBP5050.MAUBP_Amt_D.READ_ONLY);
 		p.Dtl_iv_upri_p_PPanel.putStatus(SRCH, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
@@ -7807,6 +6003,9 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_sno_p_PPanel.columnSno_sno4_null_flg.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.columnDtl_set_itm_grp_no.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.Dtl_ship_rqst_dt_p_PPanel.putStatus(SRCH, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
+		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(SRCH, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
+		p.columnDtl_dlv_day_week_typ.putMode(p, SRCH, MCMode.INVISIBLE);
+		p.columnDtl_dlv_day_week_typ_nm.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.columnDtl_sls_schd_dt.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.columnDtl_accpt_schd_dt.putMode(p, SRCH, MCMode.READ_ONLY);
 		p.columnDtl_ship_schd_split_flg.putMode(p, SRCH, MCMode.READ_ONLY);
@@ -7942,7 +6141,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_radd.putMode(p, SRCH, MCMode.DISABLE);
 		p.Btn_rdel.putMode(p, SRCH, MCMode.DISABLE);
 		p.Btn_rcopy.putMode(p, SRCH, MCMode.DISABLE);
-		p.Btn_par_ship.putMode(p, SRCH, MCMode.DISABLE);
 		p.Btn_ins.putMode(p, SRCH, MCMode.INVISIBLE);
 		p.Btn_upd.putMode(p, SRCH, MCMode.DISABLE);
 		p.Btn_del.putMode(p, SRCH, MCMode.DISABLE);
@@ -7960,13 +6158,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [SRCH]ステータスの[UpriSrch]ブロックのモードの設定
 	 */
 	protected static void statusInitSRCH_UpriSrch(MSBBP_SloReg p){
-
-	}
-
-	/**
-	 * [SRCH]ステータスの[MatchKeySrch]ブロックのモードの設定
-	 */
-	protected static void statusInitSRCH_MatchKeySrch(MSBBP_SloReg p){
 
 	}
 
@@ -8003,15 +6194,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [REF]ステータスの[Hdr]ブロックのモードの設定
 	 */
 	protected static void statusInitREF_Hdr(MSBBP_SloReg p){
-		p.Hdr_addon_wrk_no.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_slo_no.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_slo_rev.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_latest_flg.putMode(p, REF, MCMode.READ_ONLY);
 		p.Hdr_trd_cd.putMode(p, REF, MCMode.READ_ONLY);
 		p.Hdr_trd_nm.putMode(p, REF, MCMode.READ_ONLY);
 		p.Hdr_trd_ptn_typ.putMode(p, REF, MCMode.INVISIBLE);
 		p.Hdr_srch_tgt_no.putMode(p, REF, MCMode.INVISIBLE);
-		p.Hdr_slo_aprv_dt.putMode(p, REF, MCMode.READ_ONLY);
+		p.Hdr_slo_no.putMode(p, REF, MCMode.READ_ONLY);
+		p.Hdr_slo_rev.putMode(p, REF, MCMode.READ_ONLY);
+		p.Hdr_latest_flg.putMode(p, REF, MCMode.READ_ONLY);
 		p.Hdr_slo_dt.putMode(p, REF, MCMode.READ_ONLY);
 		p.Hdr_slo_typ.putMode(p, REF, MCMode.READ_ONLY);
 		p.Hdr_slo_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
@@ -8023,7 +6212,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.putMode(p, REF, MCMode.READ_ONLY);
 		p.Hdr_aprv_can_flg.putMode(p, REF, MCMode.READ_ONLY);
 		p.Hdr_edi_flg.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_dlv_p_PPanel.putStatus(REF, mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.READ_ONLY);
+		p.Hdr_dlv_p_PPanel.putStatus(REF, mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.READ_ONLY);
 		p.Hdr_def_cst_cd.putMode(p, REF, MCMode.INVISIBLE);
 		p.Hdr_prnt_lcl_cd.putMode(p, REF, MCMode.INVISIBLE);
 		p.Hdr_dest_cd1.putMode(p, REF, MCMode.READ_ONLY);
@@ -8083,7 +6272,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_no.putMode(p, REF, MCMode.READ_ONLY);
 		p.Hdr_qtn_rev.putMode(p, REF, MCMode.READ_ONLY);
 		p.Hdr_wrk_no_p_PPanel.putStatus(REF, mcframe.clientMSUB.MSUBP0010.MSUBP_WrkNo_H.READ_ONLY);
-		p.Hdr_wrk_no_p_PPanel.WrkNo_wrk_no.putMode(p, REF, MCMode.READ_ONLY);
 		p.Hdr_prof_rate.putMode(p, REF, MCMode.READ_ONLY);
 		p.Hdr_ttl_amt_p_PPanel.putStatus(REF, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
 		p.Hdr_ttl_amt_no_cost_p_PPanel.putStatus(REF, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
@@ -8158,81 +6346,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_p_PPanel.putStatus(REF, mcframe.clientMAUB.MAUBP0110.MAUBP_YmdHm_H.READ_ONLY);
 		p.Hdr_dlv_day_week_typ.putMode(p, REF, MCMode.INVISIBLE);
 		p.Hdr_dlv_day_week_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_frc_rsn_cd_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_sls_cond_typ.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_sales_cond_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_bom_exp_btn.putMode(p, REF, MCMode.INVISIBLE);
-		p.Hdr_exp_match_btn.putMode(p, REF, MCMode.INVISIBLE);
-		p.Hdr_aprv_dt.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_rcpt_no.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_appl_doc_no.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_dlv_draw_no.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_slo_num_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_slo_num_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_slo_num.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_paint_clr.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_spec_dlv_note_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_spec_dlv_note_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_ord_dlv_dt.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_mrkt_cd.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_mrkt_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_cntry_sign.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_cntry_sign_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_ves_natl.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_ves_natl_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_shipyard_cd.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_shipyard_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_ves_no.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_ves_nm.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_tonnage.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_ves_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_insp_std.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_royalty_trg_amt.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_royalty_psppl.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_ins_loc_1.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_ins_loc_2.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_sfi_no.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_ps_sal_aft_dt.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_equip_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_equip_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_spec_doc_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_spec_doc_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_model_jp_en_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_model_jp_en_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_insp_rep_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_qty.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_cons_draw_qty.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_const_draw_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_const_draw_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_const_draw_qty.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_comp_draw_qty.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_inst_manual_qty.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_aprv_draw_qty.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_slo_cng_rsn.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_main_draw_no.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.Hdr_const_fnsh_amt.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_const_recv_no.putMode(p, REF, MCMode.ENABLE);
-		p.Hdr_wrk_pj_nm.putMode(p, REF, MCMode.ENABLE);
 
 	}
 
@@ -8265,7 +6378,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_itm_p_PPanel.putStatus(REF, mcframe.clientMAUB.MAUBP5030.MAUBP_Itm_D.READ_ONLY);
 		p.columnDtl_sundry_itm_flg.putMode(p, REF, MCMode.READ_ONLY);
 		p.columnDtl_iv_itm_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.columnDtl_stk_mng_typ.putMode(p, REF, MCMode.READ_ONLY);
+		p.columnDtl_stk_mng_typ.putMode(p, REF, MCMode.INVISIBLE);
 		p.columnDtl_asset_mng_typ.putMode(p, REF, MCMode.READ_ONLY);
 		p.columnDtl_asset_mng_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
 		p.columnDtl_lot_mng_typ.putMode(p, REF, MCMode.INVISIBLE);
@@ -8290,12 +6403,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_cd.putMode(p, REF, MCMode.READ_ONLY);
 		p.columnDtl_cntry_org_nm.putMode(p, REF, MCMode.READ_ONLY);
 		p.columnDtl_vmi_flg.putMode(p, REF, MCMode.READ_ONLY);
-		p.columnDtl_list_pri.putMode(p, REF, MCMode.READ_ONLY);
-		p.columnDtl_wl_sale_upri.putMode(p, REF, MCMode.READ_ONLY);
-		p.columnDtl_upri_typ.putMode(p, REF, MCMode.INVISIBLE);
-		p.columnDtl_upri_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
-		p.columnDtl_upri_rate.putMode(p, REF, MCMode.ENABLE);
-		p.columnDtl_dscnt_amt.putMode(p, REF, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_cd.putMode(p, REF, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_nm.putMode(p, REF, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_dec_place.putMode(p, REF, MCMode.INVISIBLE);
@@ -8307,10 +6414,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_trd_unit_qty_p_PPanel.putStatus(REF, mcframe.clientMAUB.MAUBP5040.MAUBP_Qty_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.putStatus(REF, mcframe.clientMSUB.MSUBP5070.MSUBP_TrdUpriAmt_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_upri_not_tgt_flg.putMode(p, REF, MCMode.READ_ONLY);
-		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_trd_cur_upri.putMode(p, REF, MCMode.READ_ONLY);
-		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(REF, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
-		p.columnDtl_dlv_day_week_typ.putMode(p, REF, MCMode.INVISIBLE);
-		p.columnDtl_dlv_day_week_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
 		p.Dtl_cost_upri_p_PPanel.putStatus(REF, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
 		p.Dtl_cost_amt_p_PPanel.putStatus(REF, mcframe.clientMAUB.MAUBP5050.MAUBP_Amt_D.READ_ONLY);
 		p.Dtl_iv_upri_p_PPanel.putStatus(REF, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
@@ -8337,6 +6440,9 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_sno_p_PPanel.columnSno_sno4_null_flg.putMode(p, REF, MCMode.READ_ONLY);
 		p.columnDtl_set_itm_grp_no.putMode(p, REF, MCMode.READ_ONLY);
 		p.Dtl_ship_rqst_dt_p_PPanel.putStatus(REF, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
+		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(REF, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
+		p.columnDtl_dlv_day_week_typ.putMode(p, REF, MCMode.INVISIBLE);
+		p.columnDtl_dlv_day_week_typ_nm.putMode(p, REF, MCMode.READ_ONLY);
 		p.columnDtl_sls_schd_dt.putMode(p, REF, MCMode.READ_ONLY);
 		p.columnDtl_accpt_schd_dt.putMode(p, REF, MCMode.READ_ONLY);
 		p.columnDtl_ship_schd_split_flg.putMode(p, REF, MCMode.READ_ONLY);
@@ -8472,7 +6578,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_radd.putMode(p, REF, MCMode.DISABLE);
 		p.Btn_rdel.putMode(p, REF, MCMode.DISABLE);
 		p.Btn_rcopy.putMode(p, REF, MCMode.DISABLE);
-		p.Btn_par_ship.putMode(p, REF, MCMode.DISABLE);
 		p.Btn_ins.putMode(p, REF, MCMode.INVISIBLE);
 		p.Btn_upd.putMode(p, REF, MCMode.DISABLE);
 		p.Btn_del.putMode(p, REF, MCMode.DISABLE);
@@ -8490,13 +6595,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [REF]ステータスの[UpriSrch]ブロックのモードの設定
 	 */
 	protected static void statusInitREF_UpriSrch(MSBBP_SloReg p){
-
-	}
-
-	/**
-	 * [REF]ステータスの[MatchKeySrch]ブロックのモードの設定
-	 */
-	protected static void statusInitREF_MatchKeySrch(MSBBP_SloReg p){
 
 	}
 
@@ -8533,15 +6631,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [UPD]ステータスの[Hdr]ブロックのモードの設定
 	 */
 	protected static void statusInitUPD_Hdr(MSBBP_SloReg p){
-		p.Hdr_addon_wrk_no.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_slo_no.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_slo_rev.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_latest_flg.putMode(p, UPD, MCMode.READ_ONLY);
 		p.Hdr_trd_cd.putMode(p, UPD, MCMode.READ_ONLY);
 		p.Hdr_trd_nm.putMode(p, UPD, MCMode.READ_ONLY);
 		p.Hdr_trd_ptn_typ.putMode(p, UPD, MCMode.INVISIBLE);
 		p.Hdr_srch_tgt_no.putMode(p, UPD, MCMode.INVISIBLE);
-		p.Hdr_slo_aprv_dt.putMode(p, UPD, MCMode.READ_ONLY);
+		p.Hdr_slo_no.putMode(p, UPD, MCMode.READ_ONLY);
+		p.Hdr_slo_rev.putMode(p, UPD, MCMode.READ_ONLY);
+		p.Hdr_latest_flg.putMode(p, UPD, MCMode.READ_ONLY);
 		p.Hdr_slo_dt.putMode(p, UPD, MCMode.REQUIRED);
 		p.Hdr_slo_typ.putMode(p, UPD, MCMode.REQUIRED);
 		p.Hdr_slo_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
@@ -8553,7 +6649,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.putMode(p, UPD, MCMode.READ_ONLY);
 		p.Hdr_aprv_can_flg.putMode(p, UPD, MCMode.READ_ONLY);
 		p.Hdr_edi_flg.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_dlv_p_PPanel.putStatus(UPD, mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.ENABLE);
+		p.Hdr_dlv_p_PPanel.putStatus(UPD, mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.ENABLE);
 		p.Hdr_def_cst_cd.putMode(p, UPD, MCMode.INVISIBLE);
 		p.Hdr_prnt_lcl_cd.putMode(p, UPD, MCMode.INVISIBLE);
 		p.Hdr_dest_cd1.putMode(p, UPD, MCMode.ENABLE);
@@ -8614,7 +6710,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_no.putMode(p, UPD, MCMode.READ_ONLY);
 		p.Hdr_qtn_rev.putMode(p, UPD, MCMode.READ_ONLY);
 		p.Hdr_wrk_no_p_PPanel.putStatus(UPD, mcframe.clientMSUB.MSUBP0010.MSUBP_WrkNo_H.ENABLE);
-		p.Hdr_wrk_no_p_PPanel.WrkNo_wrk_no.putMode(p, UPD, MCMode.READ_ONLY);
 		p.Hdr_prof_rate.putMode(p, UPD, MCMode.READ_ONLY);
 		p.Hdr_ttl_amt_p_PPanel.putStatus(UPD, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
 		p.Hdr_ttl_amt_no_cost_p_PPanel.putStatus(UPD, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
@@ -8689,81 +6784,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_p_PPanel.putStatus(UPD, mcframe.clientMAUB.MAUBP0110.MAUBP_YmdHm_H.ENABLE);
 		p.Hdr_dlv_day_week_typ.putMode(p, UPD, MCMode.INVISIBLE);
 		p.Hdr_dlv_day_week_typ_nm.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_frc_rsn_cd_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_sls_cond_typ.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_sales_cond_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_bom_exp_btn.putMode(p, UPD, MCMode.INVISIBLE);
-		p.Hdr_exp_match_btn.putMode(p, UPD, MCMode.INVISIBLE);
-		p.Hdr_aprv_dt.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_rcpt_no.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_appl_doc_no.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_dlv_draw_no.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_slo_num_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_slo_num_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_slo_num.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_paint_clr.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_spec_dlv_note_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_spec_dlv_note_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_ord_dlv_dt.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_mrkt_cd.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_mrkt_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_cntry_sign.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_cntry_sign_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_ves_natl.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_ves_natl_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_shipyard_cd.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_shipyard_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_ves_no.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_ves_nm.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_tonnage.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_ves_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_insp_std.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_royalty_trg_amt.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_royalty_psppl.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_ins_loc_1.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_ins_loc_2.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_sfi_no.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_ps_sal_aft_dt.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_equip_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_equip_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_spec_doc_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_spec_doc_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_model_jp_en_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_model_jp_en_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_insp_rep_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_qty.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_cons_draw_qty.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_const_draw_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_const_draw_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_const_draw_qty.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_comp_draw_qty.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_inst_manual_qty.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_aprv_draw_qty.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_slo_cng_rsn.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_main_draw_no.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.Hdr_const_fnsh_amt.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_const_recv_no.putMode(p, UPD, MCMode.ENABLE);
-		p.Hdr_wrk_pj_nm.putMode(p, UPD, MCMode.ENABLE);
 
 	}
 
@@ -8796,7 +6816,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_itm_p_PPanel.putStatus(UPD, mcframe.clientMAUB.MAUBP5030.MAUBP_Itm_D.REQUIRED);
 		p.columnDtl_sundry_itm_flg.putMode(p, UPD, MCMode.READ_ONLY);
 		p.columnDtl_iv_itm_nm.putMode(p, UPD, MCMode.REQUIRED);
-		p.columnDtl_stk_mng_typ.putMode(p, UPD, MCMode.READ_ONLY);
+		p.columnDtl_stk_mng_typ.putMode(p, UPD, MCMode.INVISIBLE);
 		p.columnDtl_asset_mng_typ.putMode(p, UPD, MCMode.READ_ONLY);
 		p.columnDtl_asset_mng_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
 		p.columnDtl_lot_mng_typ.putMode(p, UPD, MCMode.INVISIBLE);
@@ -8821,12 +6841,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_cd.putMode(p, UPD, MCMode.ENABLE);
 		p.columnDtl_cntry_org_nm.putMode(p, UPD, MCMode.READ_ONLY);
 		p.columnDtl_vmi_flg.putMode(p, UPD, MCMode.READ_ONLY);
-		p.columnDtl_list_pri.putMode(p, UPD, MCMode.READ_ONLY);
-		p.columnDtl_wl_sale_upri.putMode(p, UPD, MCMode.READ_ONLY);
-		p.columnDtl_upri_typ.putMode(p, UPD, MCMode.INVISIBLE);
-		p.columnDtl_upri_typ_nm.putMode(p, UPD, MCMode.READ_ONLY);
-		p.columnDtl_upri_rate.putMode(p, UPD, MCMode.ENABLE);
-		p.columnDtl_dscnt_amt.putMode(p, UPD, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_cd.putMode(p, UPD, MCMode.REQUIRED);
 		p.columnDtl_trd_unit_nm.putMode(p, UPD, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_dec_place.putMode(p, UPD, MCMode.INVISIBLE);
@@ -8838,10 +6852,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_trd_unit_qty_p_PPanel.putStatus(UPD, mcframe.clientMAUB.MAUBP5040.MAUBP_Qty_D.REQUIRED);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.putStatus(UPD, mcframe.clientMSUB.MSUBP5070.MSUBP_TrdUpriAmt_D.REQUIRED);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_upri_not_tgt_flg.putMode(p, UPD, MCMode.REQUIRED);
-		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_trd_cur_upri.putMode(p, UPD, MCMode.ENABLE);
-		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(UPD, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
-		p.columnDtl_dlv_day_week_typ.putMode(p, UPD, MCMode.INVISIBLE);
-		p.columnDtl_dlv_day_week_typ_nm.putMode(p, UPD, MCMode.ENABLE);
 		p.Dtl_cost_upri_p_PPanel.putStatus(UPD, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.ENABLE);
 		p.Dtl_cost_amt_p_PPanel.putStatus(UPD, mcframe.clientMAUB.MAUBP5050.MAUBP_Amt_D.READ_ONLY);
 		p.Dtl_iv_upri_p_PPanel.putStatus(UPD, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
@@ -8868,6 +6878,9 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_sno_p_PPanel.columnSno_sno4_null_flg.putMode(p, UPD, MCMode.ENABLE);
 		p.columnDtl_set_itm_grp_no.putMode(p, UPD, MCMode.ENABLE);
 		p.Dtl_ship_rqst_dt_p_PPanel.putStatus(UPD, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
+		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(UPD, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
+		p.columnDtl_dlv_day_week_typ.putMode(p, UPD, MCMode.INVISIBLE);
+		p.columnDtl_dlv_day_week_typ_nm.putMode(p, UPD, MCMode.ENABLE);
 		p.columnDtl_sls_schd_dt.putMode(p, UPD, MCMode.ENABLE);
 		p.columnDtl_accpt_schd_dt.putMode(p, UPD, MCMode.ENABLE);
 		p.columnDtl_ship_schd_split_flg.putMode(p, UPD, MCMode.READ_ONLY);
@@ -9003,7 +7016,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_radd.putMode(p, UPD, MCMode.ENABLE);
 		p.Btn_rdel.putMode(p, UPD, MCMode.ENABLE);
 		p.Btn_rcopy.putMode(p, UPD, MCMode.ENABLE);
-		p.Btn_par_ship.putMode(p, UPD, MCMode.ENABLE);
 		p.Btn_ins.putMode(p, UPD, MCMode.INVISIBLE);
 		p.Btn_upd.putMode(p, UPD, MCMode.ENABLE);
 		p.Btn_del.putMode(p, UPD, MCMode.DISABLE);
@@ -9021,13 +7033,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [UPD]ステータスの[UpriSrch]ブロックのモードの設定
 	 */
 	protected static void statusInitUPD_UpriSrch(MSBBP_SloReg p){
-
-	}
-
-	/**
-	 * [UPD]ステータスの[MatchKeySrch]ブロックのモードの設定
-	 */
-	protected static void statusInitUPD_MatchKeySrch(MSBBP_SloReg p){
 
 	}
 
@@ -9064,15 +7069,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [UPD_QTN]ステータスの[Hdr]ブロックのモードの設定
 	 */
 	protected static void statusInitUPD__QTN_Hdr(MSBBP_SloReg p){
-		p.Hdr_addon_wrk_no.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_slo_no.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_slo_rev.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_latest_flg.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.Hdr_trd_cd.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.Hdr_trd_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.Hdr_trd_ptn_typ.putMode(p, UPD_QTN, MCMode.INVISIBLE);
 		p.Hdr_srch_tgt_no.putMode(p, UPD_QTN, MCMode.INVISIBLE);
-		p.Hdr_slo_aprv_dt.putMode(p, UPD_QTN, MCMode.READ_ONLY);
+		p.Hdr_slo_no.putMode(p, UPD_QTN, MCMode.READ_ONLY);
+		p.Hdr_slo_rev.putMode(p, UPD_QTN, MCMode.READ_ONLY);
+		p.Hdr_latest_flg.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.Hdr_slo_dt.putMode(p, UPD_QTN, MCMode.REQUIRED);
 		p.Hdr_slo_typ.putMode(p, UPD_QTN, MCMode.REQUIRED);
 		p.Hdr_slo_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
@@ -9084,7 +7087,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.Hdr_aprv_can_flg.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.Hdr_edi_flg.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_dlv_p_PPanel.putStatus(UPD_QTN, mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.ENABLE);
+		p.Hdr_dlv_p_PPanel.putStatus(UPD_QTN, mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.ENABLE);
 		p.Hdr_def_cst_cd.putMode(p, UPD_QTN, MCMode.INVISIBLE);
 		p.Hdr_prnt_lcl_cd.putMode(p, UPD_QTN, MCMode.INVISIBLE);
 		p.Hdr_dest_cd1.putMode(p, UPD_QTN, MCMode.ENABLE);
@@ -9145,7 +7148,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_no.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.Hdr_qtn_rev.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.Hdr_wrk_no_p_PPanel.putStatus(UPD_QTN, mcframe.clientMSUB.MSUBP0010.MSUBP_WrkNo_H.ENABLE);
-		p.Hdr_wrk_no_p_PPanel.WrkNo_wrk_no.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.Hdr_prof_rate.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.Hdr_ttl_amt_p_PPanel.putStatus(UPD_QTN, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
 		p.Hdr_ttl_amt_no_cost_p_PPanel.putStatus(UPD_QTN, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
@@ -9220,81 +7222,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_p_PPanel.putStatus(UPD_QTN, mcframe.clientMAUB.MAUBP0110.MAUBP_YmdHm_H.ENABLE);
 		p.Hdr_dlv_day_week_typ.putMode(p, UPD_QTN, MCMode.INVISIBLE);
 		p.Hdr_dlv_day_week_typ_nm.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_frc_rsn_cd_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_sls_cond_typ.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_sales_cond_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_bom_exp_btn.putMode(p, UPD_QTN, MCMode.INVISIBLE);
-		p.Hdr_exp_match_btn.putMode(p, UPD_QTN, MCMode.INVISIBLE);
-		p.Hdr_aprv_dt.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_rcpt_no.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_appl_doc_no.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_dlv_draw_no.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_slo_num_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_slo_num_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_slo_num.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_paint_clr.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_spec_dlv_note_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_spec_dlv_note_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_ord_dlv_dt.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_mrkt_cd.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_mrkt_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_cntry_sign.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_cntry_sign_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_ves_natl.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_ves_natl_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_shipyard_cd.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_shipyard_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_ves_no.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_ves_nm.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_tonnage.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_ves_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_insp_std.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_royalty_trg_amt.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_royalty_psppl.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_ins_loc_1.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_ins_loc_2.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_sfi_no.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_ps_sal_aft_dt.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_equip_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_equip_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_spec_doc_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_spec_doc_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_model_jp_en_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_model_jp_en_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_insp_rep_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_qty.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_cons_draw_qty.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_const_draw_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_const_draw_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_const_draw_qty.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_comp_draw_qty.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_inst_manual_qty.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_aprv_draw_qty.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_slo_cng_rsn.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_main_draw_no.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.Hdr_const_fnsh_amt.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_const_recv_no.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Hdr_wrk_pj_nm.putMode(p, UPD_QTN, MCMode.ENABLE);
 
 	}
 
@@ -9327,7 +7254,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_itm_p_PPanel.putStatus(UPD_QTN, mcframe.clientMAUB.MAUBP5030.MAUBP_Itm_D.REQUIRED);
 		p.columnDtl_sundry_itm_flg.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.columnDtl_iv_itm_nm.putMode(p, UPD_QTN, MCMode.REQUIRED);
-		p.columnDtl_stk_mng_typ.putMode(p, UPD_QTN, MCMode.READ_ONLY);
+		p.columnDtl_stk_mng_typ.putMode(p, UPD_QTN, MCMode.INVISIBLE);
 		p.columnDtl_asset_mng_typ.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.columnDtl_asset_mng_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.columnDtl_lot_mng_typ.putMode(p, UPD_QTN, MCMode.INVISIBLE);
@@ -9352,12 +7279,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_cd.putMode(p, UPD_QTN, MCMode.ENABLE);
 		p.columnDtl_cntry_org_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.columnDtl_vmi_flg.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.columnDtl_list_pri.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.columnDtl_wl_sale_upri.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.columnDtl_upri_typ.putMode(p, UPD_QTN, MCMode.INVISIBLE);
-		p.columnDtl_upri_typ_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
-		p.columnDtl_upri_rate.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.columnDtl_dscnt_amt.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_cd.putMode(p, UPD_QTN, MCMode.REQUIRED);
 		p.columnDtl_trd_unit_nm.putMode(p, UPD_QTN, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_dec_place.putMode(p, UPD_QTN, MCMode.INVISIBLE);
@@ -9369,10 +7290,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_trd_unit_qty_p_PPanel.putStatus(UPD_QTN, mcframe.clientMAUB.MAUBP5040.MAUBP_Qty_D.REQUIRED);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.putStatus(UPD_QTN, mcframe.clientMSUB.MSUBP5070.MSUBP_TrdUpriAmt_D.REQUIRED);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_upri_not_tgt_flg.putMode(p, UPD_QTN, MCMode.REQUIRED);
-		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_trd_cur_upri.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(UPD_QTN, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
-		p.columnDtl_dlv_day_week_typ.putMode(p, UPD_QTN, MCMode.INVISIBLE);
-		p.columnDtl_dlv_day_week_typ_nm.putMode(p, UPD_QTN, MCMode.ENABLE);
 		p.Dtl_cost_upri_p_PPanel.putStatus(UPD_QTN, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.ENABLE);
 		p.Dtl_cost_amt_p_PPanel.putStatus(UPD_QTN, mcframe.clientMAUB.MAUBP5050.MAUBP_Amt_D.READ_ONLY);
 		p.Dtl_iv_upri_p_PPanel.putStatus(UPD_QTN, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
@@ -9399,6 +7316,9 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_sno_p_PPanel.columnSno_sno4_null_flg.putMode(p, UPD_QTN, MCMode.ENABLE);
 		p.columnDtl_set_itm_grp_no.putMode(p, UPD_QTN, MCMode.ENABLE);
 		p.Dtl_ship_rqst_dt_p_PPanel.putStatus(UPD_QTN, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
+		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(UPD_QTN, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
+		p.columnDtl_dlv_day_week_typ.putMode(p, UPD_QTN, MCMode.INVISIBLE);
+		p.columnDtl_dlv_day_week_typ_nm.putMode(p, UPD_QTN, MCMode.ENABLE);
 		p.columnDtl_sls_schd_dt.putMode(p, UPD_QTN, MCMode.ENABLE);
 		p.columnDtl_accpt_schd_dt.putMode(p, UPD_QTN, MCMode.ENABLE);
 		p.columnDtl_ship_schd_split_flg.putMode(p, UPD_QTN, MCMode.READ_ONLY);
@@ -9534,7 +7454,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_radd.putMode(p, UPD_QTN, MCMode.ENABLE);
 		p.Btn_rdel.putMode(p, UPD_QTN, MCMode.ENABLE);
 		p.Btn_rcopy.putMode(p, UPD_QTN, MCMode.ENABLE);
-		p.Btn_par_ship.putMode(p, UPD_QTN, MCMode.ENABLE);
 		p.Btn_ins.putMode(p, UPD_QTN, MCMode.INVISIBLE);
 		p.Btn_upd.putMode(p, UPD_QTN, MCMode.ENABLE);
 		p.Btn_del.putMode(p, UPD_QTN, MCMode.DISABLE);
@@ -9552,13 +7471,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [UPD_QTN]ステータスの[UpriSrch]ブロックのモードの設定
 	 */
 	protected static void statusInitUPD__QTN_UpriSrch(MSBBP_SloReg p){
-
-	}
-
-	/**
-	 * [UPD_QTN]ステータスの[MatchKeySrch]ブロックのモードの設定
-	 */
-	protected static void statusInitUPD__QTN_MatchKeySrch(MSBBP_SloReg p){
 
 	}
 
@@ -9595,15 +7507,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [UPD_APRV]ステータスの[Hdr]ブロックのモードの設定
 	 */
 	protected static void statusInitUPD__APRV_Hdr(MSBBP_SloReg p){
-		p.Hdr_addon_wrk_no.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_slo_no.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_slo_rev.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_latest_flg.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.Hdr_trd_cd.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.Hdr_trd_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.Hdr_trd_ptn_typ.putMode(p, UPD_APRV, MCMode.INVISIBLE);
 		p.Hdr_srch_tgt_no.putMode(p, UPD_APRV, MCMode.INVISIBLE);
-		p.Hdr_slo_aprv_dt.putMode(p, UPD_APRV, MCMode.READ_ONLY);
+		p.Hdr_slo_no.putMode(p, UPD_APRV, MCMode.READ_ONLY);
+		p.Hdr_slo_rev.putMode(p, UPD_APRV, MCMode.READ_ONLY);
+		p.Hdr_latest_flg.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.Hdr_slo_dt.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.Hdr_slo_typ.putMode(p, UPD_APRV, MCMode.REQUIRED);
 		p.Hdr_slo_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
@@ -9615,7 +7525,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.Hdr_aprv_can_flg.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.Hdr_edi_flg.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_dlv_p_PPanel.putStatus(UPD_APRV, mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.READ_ONLY);
+		p.Hdr_dlv_p_PPanel.putStatus(UPD_APRV, mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.READ_ONLY);
 		p.Hdr_def_cst_cd.putMode(p, UPD_APRV, MCMode.INVISIBLE);
 		p.Hdr_prnt_lcl_cd.putMode(p, UPD_APRV, MCMode.INVISIBLE);
 		p.Hdr_dest_cd1.putMode(p, UPD_APRV, MCMode.READ_ONLY);
@@ -9675,7 +7585,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_no.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.Hdr_qtn_rev.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.Hdr_wrk_no_p_PPanel.putStatus(UPD_APRV, mcframe.clientMSUB.MSUBP0010.MSUBP_WrkNo_H.ENABLE);
-		p.Hdr_wrk_no_p_PPanel.WrkNo_wrk_no.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.Hdr_prof_rate.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.Hdr_ttl_amt_p_PPanel.putStatus(UPD_APRV, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
 		p.Hdr_ttl_amt_no_cost_p_PPanel.putStatus(UPD_APRV, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
@@ -9750,81 +7659,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_p_PPanel.putStatus(UPD_APRV, mcframe.clientMAUB.MAUBP0110.MAUBP_YmdHm_H.ENABLE);
 		p.Hdr_dlv_day_week_typ.putMode(p, UPD_APRV, MCMode.INVISIBLE);
 		p.Hdr_dlv_day_week_typ_nm.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_frc_rsn_cd_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_sls_cond_typ.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_sales_cond_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_bom_exp_btn.putMode(p, UPD_APRV, MCMode.INVISIBLE);
-		p.Hdr_exp_match_btn.putMode(p, UPD_APRV, MCMode.INVISIBLE);
-		p.Hdr_aprv_dt.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_rcpt_no.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_appl_doc_no.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_dlv_draw_no.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_slo_num_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_slo_num_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_slo_num.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_paint_clr.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_spec_dlv_note_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_spec_dlv_note_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_ord_dlv_dt.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_mrkt_cd.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_mrkt_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_cntry_sign.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_cntry_sign_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_ves_natl.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_ves_natl_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_shipyard_cd.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_shipyard_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_ves_no.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_ves_nm.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_tonnage.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_ves_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_insp_std.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_royalty_trg_amt.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_royalty_psppl.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_ins_loc_1.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_ins_loc_2.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_sfi_no.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_ps_sal_aft_dt.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_equip_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_equip_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_spec_doc_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_spec_doc_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_model_jp_en_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_model_jp_en_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_insp_rep_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_qty.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_cons_draw_qty.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_const_draw_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_const_draw_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_const_draw_qty.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_comp_draw_qty.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_inst_manual_qty.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_aprv_draw_qty.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_slo_cng_rsn.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_main_draw_no.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Hdr_const_fnsh_amt.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_const_recv_no.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.Hdr_wrk_pj_nm.putMode(p, UPD_APRV, MCMode.ENABLE);
 
 	}
 
@@ -9857,7 +7691,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_itm_p_PPanel.putStatus(UPD_APRV, mcframe.clientMAUB.MAUBP5030.MAUBP_Itm_D.READ_ONLY);
 		p.columnDtl_sundry_itm_flg.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.columnDtl_iv_itm_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.columnDtl_stk_mng_typ.putMode(p, UPD_APRV, MCMode.READ_ONLY);
+		p.columnDtl_stk_mng_typ.putMode(p, UPD_APRV, MCMode.INVISIBLE);
 		p.columnDtl_asset_mng_typ.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.columnDtl_asset_mng_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.columnDtl_lot_mng_typ.putMode(p, UPD_APRV, MCMode.INVISIBLE);
@@ -9882,12 +7716,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_cd.putMode(p, UPD_APRV, MCMode.ENABLE);
 		p.columnDtl_cntry_org_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.columnDtl_vmi_flg.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.columnDtl_list_pri.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.columnDtl_wl_sale_upri.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.columnDtl_upri_typ.putMode(p, UPD_APRV, MCMode.INVISIBLE);
-		p.columnDtl_upri_typ_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.columnDtl_upri_rate.putMode(p, UPD_APRV, MCMode.ENABLE);
-		p.columnDtl_dscnt_amt.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_cd.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_nm.putMode(p, UPD_APRV, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_dec_place.putMode(p, UPD_APRV, MCMode.INVISIBLE);
@@ -9899,10 +7727,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_trd_unit_qty_p_PPanel.putStatus(UPD_APRV, mcframe.clientMAUB.MAUBP5040.MAUBP_Qty_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.putStatus(UPD_APRV, mcframe.clientMSUB.MSUBP5070.MSUBP_TrdUpriAmt_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_upri_not_tgt_flg.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_trd_cur_upri.putMode(p, UPD_APRV, MCMode.READ_ONLY);
-		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(UPD_APRV, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
-		p.columnDtl_dlv_day_week_typ.putMode(p, UPD_APRV, MCMode.INVISIBLE);
-		p.columnDtl_dlv_day_week_typ_nm.putMode(p, UPD_APRV, MCMode.ENABLE);
 		p.Dtl_cost_upri_p_PPanel.putStatus(UPD_APRV, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
 		p.Dtl_cost_amt_p_PPanel.putStatus(UPD_APRV, mcframe.clientMAUB.MAUBP5050.MAUBP_Amt_D.READ_ONLY);
 		p.Dtl_iv_upri_p_PPanel.putStatus(UPD_APRV, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
@@ -9929,6 +7753,9 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_sno_p_PPanel.columnSno_sno4_null_flg.putMode(p, UPD_APRV, MCMode.ENABLE);
 		p.columnDtl_set_itm_grp_no.putMode(p, UPD_APRV, MCMode.ENABLE);
 		p.Dtl_ship_rqst_dt_p_PPanel.putStatus(UPD_APRV, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
+		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(UPD_APRV, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
+		p.columnDtl_dlv_day_week_typ.putMode(p, UPD_APRV, MCMode.INVISIBLE);
+		p.columnDtl_dlv_day_week_typ_nm.putMode(p, UPD_APRV, MCMode.ENABLE);
 		p.columnDtl_sls_schd_dt.putMode(p, UPD_APRV, MCMode.ENABLE);
 		p.columnDtl_accpt_schd_dt.putMode(p, UPD_APRV, MCMode.ENABLE);
 		p.columnDtl_ship_schd_split_flg.putMode(p, UPD_APRV, MCMode.READ_ONLY);
@@ -10064,7 +7891,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_radd.putMode(p, UPD_APRV, MCMode.DISABLE);
 		p.Btn_rdel.putMode(p, UPD_APRV, MCMode.DISABLE);
 		p.Btn_rcopy.putMode(p, UPD_APRV, MCMode.DISABLE);
-		p.Btn_par_ship.putMode(p, UPD_APRV, MCMode.DISABLE);
 		p.Btn_ins.putMode(p, UPD_APRV, MCMode.INVISIBLE);
 		p.Btn_upd.putMode(p, UPD_APRV, MCMode.ENABLE);
 		p.Btn_del.putMode(p, UPD_APRV, MCMode.DISABLE);
@@ -10082,13 +7908,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [UPD_APRV]ステータスの[UpriSrch]ブロックのモードの設定
 	 */
 	protected static void statusInitUPD__APRV_UpriSrch(MSBBP_SloReg p){
-
-	}
-
-	/**
-	 * [UPD_APRV]ステータスの[MatchKeySrch]ブロックのモードの設定
-	 */
-	protected static void statusInitUPD__APRV_MatchKeySrch(MSBBP_SloReg p){
 
 	}
 
@@ -10125,15 +7944,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [UPD_TRNST]ステータスの[Hdr]ブロックのモードの設定
 	 */
 	protected static void statusInitUPD__TRNST_Hdr(MSBBP_SloReg p){
-		p.Hdr_addon_wrk_no.putMode(p, UPD_TRNST, MCMode.ENABLE);
-		p.Hdr_slo_no.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
-		p.Hdr_slo_rev.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
-		p.Hdr_latest_flg.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 		p.Hdr_trd_cd.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 		p.Hdr_trd_nm.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 		p.Hdr_trd_ptn_typ.putMode(p, UPD_TRNST, MCMode.INVISIBLE);
 		p.Hdr_srch_tgt_no.putMode(p, UPD_TRNST, MCMode.INVISIBLE);
-		p.Hdr_slo_aprv_dt.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
+		p.Hdr_slo_no.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
+		p.Hdr_slo_rev.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
+		p.Hdr_latest_flg.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 		p.Hdr_slo_dt.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 		p.Hdr_slo_typ.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 		p.Hdr_slo_typ_nm.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
@@ -10145,7 +7962,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 		p.Hdr_aprv_can_flg.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 		p.Hdr_edi_flg.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
-		p.Hdr_dlv_p_PPanel.putStatus(UPD_TRNST, mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.READ_ONLY);
+		p.Hdr_dlv_p_PPanel.putStatus(UPD_TRNST, mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.READ_ONLY);
 		p.Hdr_def_cst_cd.putMode(p, UPD_TRNST, MCMode.INVISIBLE);
 		p.Hdr_prnt_lcl_cd.putMode(p, UPD_TRNST, MCMode.INVISIBLE);
 		p.Hdr_dest_cd1.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
@@ -10205,7 +8022,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_no.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 		p.Hdr_qtn_rev.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 		p.Hdr_wrk_no_p_PPanel.putStatus(UPD_TRNST, mcframe.clientMSUB.MSUBP0010.MSUBP_WrkNo_H.READ_ONLY);
-		p.Hdr_wrk_no_p_PPanel.WrkNo_wrk_no.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 		p.Hdr_prof_rate.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 		p.Hdr_ttl_amt_p_PPanel.putStatus(UPD_TRNST, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
 		p.Hdr_ttl_amt_no_cost_p_PPanel.putStatus(UPD_TRNST, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
@@ -10280,9 +8096,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_p_PPanel.putStatus(UPD_TRNST, mcframe.clientMAUB.MAUBP0110.MAUBP_YmdHm_H.READ_ONLY);
 		p.Hdr_dlv_day_week_typ.putMode(p, UPD_TRNST, MCMode.INVISIBLE);
 		p.Hdr_dlv_day_week_typ_nm.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
-		p.Hdr_frc_rsn_cd_nm.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
-		p.Hdr_sls_cond_typ.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
-		p.Hdr_sales_cond_nm.putMode(p, UPD_TRNST, MCMode.READ_ONLY);
 
 	}
 
@@ -10344,13 +8157,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [UPD_TRNST]ステータスの[MatchKeySrch]ブロックのモードの設定
-	 */
-	protected static void statusInitUPD__TRNST_MatchKeySrch(MSBBP_SloReg p){
-
-	}
-
-	/**
 	 * [FIX_U]ステータスの[ScreenOpe]ブロックのモードの設定
 	 */
 	protected static void statusInitFIX__U_ScreenOpe(MSBBP_SloReg p){
@@ -10383,15 +8189,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [FIX_U]ステータスの[Hdr]ブロックのモードの設定
 	 */
 	protected static void statusInitFIX__U_Hdr(MSBBP_SloReg p){
-		p.Hdr_addon_wrk_no.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_slo_no.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_slo_rev.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_latest_flg.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Hdr_trd_cd.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Hdr_trd_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Hdr_trd_ptn_typ.putMode(p, FIX_U, MCMode.INVISIBLE);
 		p.Hdr_srch_tgt_no.putMode(p, FIX_U, MCMode.INVISIBLE);
-		p.Hdr_slo_aprv_dt.putMode(p, FIX_U, MCMode.READ_ONLY);
+		p.Hdr_slo_no.putMode(p, FIX_U, MCMode.READ_ONLY);
+		p.Hdr_slo_rev.putMode(p, FIX_U, MCMode.READ_ONLY);
+		p.Hdr_latest_flg.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Hdr_slo_dt.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Hdr_slo_typ.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Hdr_slo_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
@@ -10403,7 +8207,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Hdr_aprv_can_flg.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Hdr_edi_flg.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_dlv_p_PPanel.putStatus(FIX_U, mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.READ_ONLY);
+		p.Hdr_dlv_p_PPanel.putStatus(FIX_U, mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.READ_ONLY);
 		p.Hdr_def_cst_cd.putMode(p, FIX_U, MCMode.INVISIBLE);
 		p.Hdr_prnt_lcl_cd.putMode(p, FIX_U, MCMode.INVISIBLE);
 		p.Hdr_dest_cd1.putMode(p, FIX_U, MCMode.READ_ONLY);
@@ -10463,7 +8267,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_no.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Hdr_qtn_rev.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Hdr_wrk_no_p_PPanel.putStatus(FIX_U, mcframe.clientMSUB.MSUBP0010.MSUBP_WrkNo_H.READ_ONLY);
-		p.Hdr_wrk_no_p_PPanel.WrkNo_wrk_no.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Hdr_prof_rate.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Hdr_ttl_amt_p_PPanel.putStatus(FIX_U, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
 		p.Hdr_ttl_amt_no_cost_p_PPanel.putStatus(FIX_U, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
@@ -10538,81 +8341,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_p_PPanel.putStatus(FIX_U, mcframe.clientMAUB.MAUBP0110.MAUBP_YmdHm_H.READ_ONLY);
 		p.Hdr_dlv_day_week_typ.putMode(p, FIX_U, MCMode.INVISIBLE);
 		p.Hdr_dlv_day_week_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_frc_rsn_cd_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_sls_cond_typ.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_sales_cond_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_bom_exp_btn.putMode(p, FIX_U, MCMode.INVISIBLE);
-		p.Hdr_exp_match_btn.putMode(p, FIX_U, MCMode.INVISIBLE);
-		p.Hdr_aprv_dt.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_rcpt_no.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_appl_doc_no.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_dlv_draw_no.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_slo_num_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_slo_num_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_slo_num.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_paint_clr.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_spec_dlv_note_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_spec_dlv_note_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_ord_dlv_dt.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_mrkt_cd.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_mrkt_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_cntry_sign.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_cntry_sign_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_ves_natl.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_ves_natl_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_shipyard_cd.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_shipyard_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_ves_no.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_ves_nm.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_tonnage.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_ves_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_insp_std.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_royalty_trg_amt.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_royalty_psppl.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_ins_loc_1.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_ins_loc_2.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_sfi_no.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_ps_sal_aft_dt.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_equip_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_equip_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_spec_doc_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_spec_doc_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_model_jp_en_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_model_jp_en_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_insp_rep_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_qty.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_cons_draw_qty.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_const_draw_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_const_draw_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_const_draw_qty.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_comp_draw_qty.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_inst_manual_qty.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_aprv_draw_qty.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_slo_cng_rsn.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_main_draw_no.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Hdr_const_fnsh_amt.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_const_recv_no.putMode(p, FIX_U, MCMode.ENABLE);
-		p.Hdr_wrk_pj_nm.putMode(p, FIX_U, MCMode.ENABLE);
 
 	}
 
@@ -10645,7 +8373,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_itm_p_PPanel.putStatus(FIX_U, mcframe.clientMAUB.MAUBP5030.MAUBP_Itm_D.READ_ONLY);
 		p.columnDtl_sundry_itm_flg.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.columnDtl_iv_itm_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.columnDtl_stk_mng_typ.putMode(p, FIX_U, MCMode.READ_ONLY);
+		p.columnDtl_stk_mng_typ.putMode(p, FIX_U, MCMode.INVISIBLE);
 		p.columnDtl_asset_mng_typ.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.columnDtl_asset_mng_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.columnDtl_lot_mng_typ.putMode(p, FIX_U, MCMode.INVISIBLE);
@@ -10670,12 +8398,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_cd.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.columnDtl_cntry_org_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.columnDtl_vmi_flg.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.columnDtl_list_pri.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.columnDtl_wl_sale_upri.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.columnDtl_upri_typ.putMode(p, FIX_U, MCMode.INVISIBLE);
-		p.columnDtl_upri_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.columnDtl_upri_rate.putMode(p, FIX_U, MCMode.ENABLE);
-		p.columnDtl_dscnt_amt.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_cd.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_dec_place.putMode(p, FIX_U, MCMode.INVISIBLE);
@@ -10687,10 +8409,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_trd_unit_qty_p_PPanel.putStatus(FIX_U, mcframe.clientMAUB.MAUBP5040.MAUBP_Qty_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.putStatus(FIX_U, mcframe.clientMSUB.MSUBP5070.MSUBP_TrdUpriAmt_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_upri_not_tgt_flg.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_trd_cur_upri.putMode(p, FIX_U, MCMode.READ_ONLY);
-		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(FIX_U, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
-		p.columnDtl_dlv_day_week_typ.putMode(p, FIX_U, MCMode.INVISIBLE);
-		p.columnDtl_dlv_day_week_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Dtl_cost_upri_p_PPanel.putStatus(FIX_U, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
 		p.Dtl_cost_amt_p_PPanel.putStatus(FIX_U, mcframe.clientMAUB.MAUBP5050.MAUBP_Amt_D.READ_ONLY);
 		p.Dtl_iv_upri_p_PPanel.putStatus(FIX_U, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
@@ -10717,6 +8435,9 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_sno_p_PPanel.columnSno_sno4_null_flg.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.columnDtl_set_itm_grp_no.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.Dtl_ship_rqst_dt_p_PPanel.putStatus(FIX_U, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
+		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(FIX_U, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
+		p.columnDtl_dlv_day_week_typ.putMode(p, FIX_U, MCMode.INVISIBLE);
+		p.columnDtl_dlv_day_week_typ_nm.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.columnDtl_sls_schd_dt.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.columnDtl_accpt_schd_dt.putMode(p, FIX_U, MCMode.READ_ONLY);
 		p.columnDtl_ship_schd_split_flg.putMode(p, FIX_U, MCMode.READ_ONLY);
@@ -10852,7 +8573,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_radd.putMode(p, FIX_U, MCMode.DISABLE);
 		p.Btn_rdel.putMode(p, FIX_U, MCMode.DISABLE);
 		p.Btn_rcopy.putMode(p, FIX_U, MCMode.DISABLE);
-		p.Btn_par_ship.putMode(p, FIX_U, MCMode.DISABLE);
 		p.Btn_ins.putMode(p, FIX_U, MCMode.INVISIBLE);
 		p.Btn_upd.putMode(p, FIX_U, MCMode.DISABLE);
 		p.Btn_del.putMode(p, FIX_U, MCMode.DISABLE);
@@ -10870,13 +8590,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [FIX_U]ステータスの[UpriSrch]ブロックのモードの設定
 	 */
 	protected static void statusInitFIX__U_UpriSrch(MSBBP_SloReg p){
-
-	}
-
-	/**
-	 * [FIX_U]ステータスの[MatchKeySrch]ブロックのモードの設定
-	 */
-	protected static void statusInitFIX__U_MatchKeySrch(MSBBP_SloReg p){
 
 	}
 
@@ -10913,15 +8626,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [INS]ステータスの[Hdr]ブロックのモードの設定
 	 */
 	protected static void statusInitINS_Hdr(MSBBP_SloReg p){
-		p.Hdr_addon_wrk_no.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_slo_no.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_slo_rev.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_latest_flg.putMode(p, INS, MCMode.READ_ONLY);
 		p.Hdr_trd_cd.putMode(p, INS, MCMode.REQUIRED);
 		p.Hdr_trd_nm.putMode(p, INS, MCMode.READ_ONLY);
 		p.Hdr_trd_ptn_typ.putMode(p, INS, MCMode.INVISIBLE);
 		p.Hdr_srch_tgt_no.putMode(p, INS, MCMode.INVISIBLE);
-		p.Hdr_slo_aprv_dt.putMode(p, INS, MCMode.READ_ONLY);
+		p.Hdr_slo_no.putMode(p, INS, MCMode.READ_ONLY);
+		p.Hdr_slo_rev.putMode(p, INS, MCMode.READ_ONLY);
+		p.Hdr_latest_flg.putMode(p, INS, MCMode.READ_ONLY);
 		p.Hdr_slo_dt.putMode(p, INS, MCMode.REQUIRED);
 		p.Hdr_slo_typ.putMode(p, INS, MCMode.REQUIRED);
 		p.Hdr_slo_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
@@ -10933,7 +8644,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.putMode(p, INS, MCMode.READ_ONLY);
 		p.Hdr_aprv_can_flg.putMode(p, INS, MCMode.READ_ONLY);
 		p.Hdr_edi_flg.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_dlv_p_PPanel.putStatus(INS, mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.ENABLE);
+		p.Hdr_dlv_p_PPanel.putStatus(INS, mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.ENABLE);
 		p.Hdr_def_cst_cd.putMode(p, INS, MCMode.INVISIBLE);
 		p.Hdr_prnt_lcl_cd.putMode(p, INS, MCMode.INVISIBLE);
 		p.Hdr_dest_cd1.putMode(p, INS, MCMode.ENABLE);
@@ -10994,7 +8705,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_no.putMode(p, INS, MCMode.READ_ONLY);
 		p.Hdr_qtn_rev.putMode(p, INS, MCMode.READ_ONLY);
 		p.Hdr_wrk_no_p_PPanel.putStatus(INS, mcframe.clientMSUB.MSUBP0010.MSUBP_WrkNo_H.ENABLE);
-		p.Hdr_wrk_no_p_PPanel.WrkNo_wrk_no.putMode(p, INS, MCMode.READ_ONLY);
 		p.Hdr_prof_rate.putMode(p, INS, MCMode.READ_ONLY);
 		p.Hdr_ttl_amt_p_PPanel.putStatus(INS, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
 		p.Hdr_ttl_amt_no_cost_p_PPanel.putStatus(INS, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
@@ -11069,81 +8779,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_p_PPanel.putStatus(INS, mcframe.clientMAUB.MAUBP0110.MAUBP_YmdHm_H.ENABLE);
 		p.Hdr_dlv_day_week_typ.putMode(p, INS, MCMode.INVISIBLE);
 		p.Hdr_dlv_day_week_typ_nm.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_frc_rsn_cd_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_sls_cond_typ.putMode(p, INS, MCMode.REQUIRED);
-		p.Hdr_sales_cond_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_bom_exp_btn.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_exp_match_btn.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_aprv_dt.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_rcpt_no.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_appl_doc_no.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_dlv_draw_no.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_slo_num_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_slo_num_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_slo_num.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_paint_clr.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_spec_dlv_note_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_spec_dlv_note_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_ord_dlv_dt.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_mrkt_cd.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_mrkt_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_cntry_sign.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_cntry_sign_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_ves_natl.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_ves_natl_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_shipyard_cd.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_shipyard_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_ves_no.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_ves_nm.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_tonnage.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_ves_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_insp_std.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_royalty_trg_amt.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_royalty_psppl.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_ins_loc_1.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_ins_loc_2.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_sfi_no.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_ps_sal_aft_dt.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_equip_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_equip_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_spec_doc_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_spec_doc_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_model_jp_en_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_model_jp_en_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_insp_rep_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_qty.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_cons_draw_qty.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_const_draw_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_const_draw_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_const_draw_qty.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_comp_draw_qty.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_inst_manual_qty.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_aprv_draw_qty.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_slo_cng_rsn.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_main_draw_no.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.Hdr_const_fnsh_amt.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_const_recv_no.putMode(p, INS, MCMode.ENABLE);
-		p.Hdr_wrk_pj_nm.putMode(p, INS, MCMode.ENABLE);
 
 	}
 
@@ -11176,7 +8811,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_itm_p_PPanel.putStatus(INS, mcframe.clientMAUB.MAUBP5030.MAUBP_Itm_D.REQUIRED);
 		p.columnDtl_sundry_itm_flg.putMode(p, INS, MCMode.READ_ONLY);
 		p.columnDtl_iv_itm_nm.putMode(p, INS, MCMode.REQUIRED);
-		p.columnDtl_stk_mng_typ.putMode(p, INS, MCMode.READ_ONLY);
+		p.columnDtl_stk_mng_typ.putMode(p, INS, MCMode.INVISIBLE);
 		p.columnDtl_asset_mng_typ.putMode(p, INS, MCMode.READ_ONLY);
 		p.columnDtl_asset_mng_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
 		p.columnDtl_lot_mng_typ.putMode(p, INS, MCMode.INVISIBLE);
@@ -11201,12 +8836,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_cd.putMode(p, INS, MCMode.ENABLE);
 		p.columnDtl_cntry_org_nm.putMode(p, INS, MCMode.READ_ONLY);
 		p.columnDtl_vmi_flg.putMode(p, INS, MCMode.ENABLE);
-		p.columnDtl_list_pri.putMode(p, INS, MCMode.READ_ONLY);
-		p.columnDtl_wl_sale_upri.putMode(p, INS, MCMode.READ_ONLY);
-		p.columnDtl_upri_typ.putMode(p, INS, MCMode.INVISIBLE);
-		p.columnDtl_upri_typ_nm.putMode(p, INS, MCMode.READ_ONLY);
-		p.columnDtl_upri_rate.putMode(p, INS, MCMode.ENABLE);
-		p.columnDtl_dscnt_amt.putMode(p, INS, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_cd.putMode(p, INS, MCMode.REQUIRED);
 		p.columnDtl_trd_unit_nm.putMode(p, INS, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_dec_place.putMode(p, INS, MCMode.INVISIBLE);
@@ -11218,10 +8847,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_trd_unit_qty_p_PPanel.putStatus(INS, mcframe.clientMAUB.MAUBP5040.MAUBP_Qty_D.REQUIRED);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.putStatus(INS, mcframe.clientMSUB.MSUBP5070.MSUBP_TrdUpriAmt_D.REQUIRED);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_upri_not_tgt_flg.putMode(p, INS, MCMode.REQUIRED);
-		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_trd_cur_upri.putMode(p, INS, MCMode.ENABLE);
-		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(INS, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
-		p.columnDtl_dlv_day_week_typ.putMode(p, INS, MCMode.INVISIBLE);
-		p.columnDtl_dlv_day_week_typ_nm.putMode(p, INS, MCMode.ENABLE);
 		p.Dtl_cost_upri_p_PPanel.putStatus(INS, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.ENABLE);
 		p.Dtl_cost_amt_p_PPanel.putStatus(INS, mcframe.clientMAUB.MAUBP5050.MAUBP_Amt_D.READ_ONLY);
 		p.Dtl_iv_upri_p_PPanel.putStatus(INS, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
@@ -11248,6 +8873,9 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_sno_p_PPanel.columnSno_sno4_null_flg.putMode(p, INS, MCMode.ENABLE);
 		p.columnDtl_set_itm_grp_no.putMode(p, INS, MCMode.ENABLE);
 		p.Dtl_ship_rqst_dt_p_PPanel.putStatus(INS, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
+		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(INS, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
+		p.columnDtl_dlv_day_week_typ.putMode(p, INS, MCMode.INVISIBLE);
+		p.columnDtl_dlv_day_week_typ_nm.putMode(p, INS, MCMode.ENABLE);
 		p.columnDtl_sls_schd_dt.putMode(p, INS, MCMode.ENABLE);
 		p.columnDtl_accpt_schd_dt.putMode(p, INS, MCMode.ENABLE);
 		p.columnDtl_ship_schd_split_flg.putMode(p, INS, MCMode.READ_ONLY);
@@ -11383,7 +9011,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_radd.putMode(p, INS, MCMode.ENABLE);
 		p.Btn_rdel.putMode(p, INS, MCMode.ENABLE);
 		p.Btn_rcopy.putMode(p, INS, MCMode.ENABLE);
-		p.Btn_par_ship.putMode(p, INS, MCMode.ENABLE);
 		p.Btn_ins.putMode(p, INS, MCMode.ENABLE);
 		p.Btn_upd.putMode(p, INS, MCMode.INVISIBLE);
 		p.Btn_del.putMode(p, INS, MCMode.DISABLE);
@@ -11401,13 +9028,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [INS]ステータスの[UpriSrch]ブロックのモードの設定
 	 */
 	protected static void statusInitINS_UpriSrch(MSBBP_SloReg p){
-
-	}
-
-	/**
-	 * [INS]ステータスの[MatchKeySrch]ブロックのモードの設定
-	 */
-	protected static void statusInitINS_MatchKeySrch(MSBBP_SloReg p){
 
 	}
 
@@ -11444,15 +9064,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [INS_QTN]ステータスの[Hdr]ブロックのモードの設定
 	 */
 	protected static void statusInitINS__QTN_Hdr(MSBBP_SloReg p){
-		p.Hdr_addon_wrk_no.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_slo_no.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_slo_rev.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_latest_flg.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.Hdr_trd_cd.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.Hdr_trd_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.Hdr_trd_ptn_typ.putMode(p, INS_QTN, MCMode.INVISIBLE);
 		p.Hdr_srch_tgt_no.putMode(p, INS_QTN, MCMode.INVISIBLE);
-		p.Hdr_slo_aprv_dt.putMode(p, INS_QTN, MCMode.READ_ONLY);
+		p.Hdr_slo_no.putMode(p, INS_QTN, MCMode.READ_ONLY);
+		p.Hdr_slo_rev.putMode(p, INS_QTN, MCMode.READ_ONLY);
+		p.Hdr_latest_flg.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.Hdr_slo_dt.putMode(p, INS_QTN, MCMode.REQUIRED);
 		p.Hdr_slo_typ.putMode(p, INS_QTN, MCMode.REQUIRED);
 		p.Hdr_slo_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
@@ -11464,7 +9082,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.Hdr_aprv_can_flg.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.Hdr_edi_flg.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_dlv_p_PPanel.putStatus(INS_QTN, mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.ENABLE);
+		p.Hdr_dlv_p_PPanel.putStatus(INS_QTN, mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.ENABLE);
 		p.Hdr_def_cst_cd.putMode(p, INS_QTN, MCMode.INVISIBLE);
 		p.Hdr_prnt_lcl_cd.putMode(p, INS_QTN, MCMode.INVISIBLE);
 		p.Hdr_dest_cd1.putMode(p, INS_QTN, MCMode.ENABLE);
@@ -11525,7 +9143,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_no.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.Hdr_qtn_rev.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.Hdr_wrk_no_p_PPanel.putStatus(INS_QTN, mcframe.clientMSUB.MSUBP0010.MSUBP_WrkNo_H.ENABLE);
-		p.Hdr_wrk_no_p_PPanel.WrkNo_wrk_no.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.Hdr_prof_rate.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.Hdr_ttl_amt_p_PPanel.putStatus(INS_QTN, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
 		p.Hdr_ttl_amt_no_cost_p_PPanel.putStatus(INS_QTN, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
@@ -11600,81 +9217,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_p_PPanel.putStatus(INS_QTN, mcframe.clientMAUB.MAUBP0110.MAUBP_YmdHm_H.ENABLE);
 		p.Hdr_dlv_day_week_typ.putMode(p, INS_QTN, MCMode.INVISIBLE);
 		p.Hdr_dlv_day_week_typ_nm.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_frc_rsn_cd_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_sls_cond_typ.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_sales_cond_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_bom_exp_btn.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_exp_match_btn.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_aprv_dt.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_rcpt_no.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_appl_doc_no.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_dlv_draw_no.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_slo_num_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_slo_num_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_slo_num.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_paint_clr.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_spec_dlv_note_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_spec_dlv_note_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_ord_dlv_dt.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_mrkt_cd.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_mrkt_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_cntry_sign.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_cntry_sign_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_ves_natl.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_ves_natl_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_shipyard_cd.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_shipyard_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_ves_no.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_ves_nm.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_tonnage.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_ves_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_insp_std.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_royalty_trg_amt.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_royalty_psppl.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_ins_loc_1.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_ins_loc_2.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_sfi_no.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_ps_sal_aft_dt.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_equip_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_equip_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_spec_doc_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_spec_doc_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_model_jp_en_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_model_jp_en_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_insp_rep_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_qty.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_cons_draw_qty.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_const_draw_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_const_draw_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_const_draw_qty.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_comp_draw_qty.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_inst_manual_qty.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_aprv_draw_qty.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_slo_cng_rsn.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_main_draw_no.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.Hdr_const_fnsh_amt.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_const_recv_no.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Hdr_wrk_pj_nm.putMode(p, INS_QTN, MCMode.ENABLE);
 
 	}
 
@@ -11707,7 +9249,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_itm_p_PPanel.putStatus(INS_QTN, mcframe.clientMAUB.MAUBP5030.MAUBP_Itm_D.REQUIRED);
 		p.columnDtl_sundry_itm_flg.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.columnDtl_iv_itm_nm.putMode(p, INS_QTN, MCMode.REQUIRED);
-		p.columnDtl_stk_mng_typ.putMode(p, INS_QTN, MCMode.READ_ONLY);
+		p.columnDtl_stk_mng_typ.putMode(p, INS_QTN, MCMode.INVISIBLE);
 		p.columnDtl_asset_mng_typ.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.columnDtl_asset_mng_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.columnDtl_lot_mng_typ.putMode(p, INS_QTN, MCMode.INVISIBLE);
@@ -11732,12 +9274,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_cd.putMode(p, INS_QTN, MCMode.ENABLE);
 		p.columnDtl_cntry_org_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.columnDtl_vmi_flg.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.columnDtl_list_pri.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.columnDtl_wl_sale_upri.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.columnDtl_upri_typ.putMode(p, INS_QTN, MCMode.INVISIBLE);
-		p.columnDtl_upri_typ_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
-		p.columnDtl_upri_rate.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.columnDtl_dscnt_amt.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_cd.putMode(p, INS_QTN, MCMode.REQUIRED);
 		p.columnDtl_trd_unit_nm.putMode(p, INS_QTN, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_dec_place.putMode(p, INS_QTN, MCMode.INVISIBLE);
@@ -11749,10 +9285,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_trd_unit_qty_p_PPanel.putStatus(INS_QTN, mcframe.clientMAUB.MAUBP5040.MAUBP_Qty_D.REQUIRED);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.putStatus(INS_QTN, mcframe.clientMSUB.MSUBP5070.MSUBP_TrdUpriAmt_D.REQUIRED);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_upri_not_tgt_flg.putMode(p, INS_QTN, MCMode.REQUIRED);
-		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_trd_cur_upri.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(INS_QTN, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
-		p.columnDtl_dlv_day_week_typ.putMode(p, INS_QTN, MCMode.INVISIBLE);
-		p.columnDtl_dlv_day_week_typ_nm.putMode(p, INS_QTN, MCMode.ENABLE);
 		p.Dtl_cost_upri_p_PPanel.putStatus(INS_QTN, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.ENABLE);
 		p.Dtl_cost_amt_p_PPanel.putStatus(INS_QTN, mcframe.clientMAUB.MAUBP5050.MAUBP_Amt_D.READ_ONLY);
 		p.Dtl_iv_upri_p_PPanel.putStatus(INS_QTN, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
@@ -11779,6 +9311,9 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_sno_p_PPanel.columnSno_sno4_null_flg.putMode(p, INS_QTN, MCMode.ENABLE);
 		p.columnDtl_set_itm_grp_no.putMode(p, INS_QTN, MCMode.ENABLE);
 		p.Dtl_ship_rqst_dt_p_PPanel.putStatus(INS_QTN, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
+		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(INS_QTN, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.ENABLE);
+		p.columnDtl_dlv_day_week_typ.putMode(p, INS_QTN, MCMode.INVISIBLE);
+		p.columnDtl_dlv_day_week_typ_nm.putMode(p, INS_QTN, MCMode.ENABLE);
 		p.columnDtl_sls_schd_dt.putMode(p, INS_QTN, MCMode.ENABLE);
 		p.columnDtl_accpt_schd_dt.putMode(p, INS_QTN, MCMode.ENABLE);
 		p.columnDtl_ship_schd_split_flg.putMode(p, INS_QTN, MCMode.READ_ONLY);
@@ -11914,7 +9449,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_radd.putMode(p, INS_QTN, MCMode.ENABLE);
 		p.Btn_rdel.putMode(p, INS_QTN, MCMode.ENABLE);
 		p.Btn_rcopy.putMode(p, INS_QTN, MCMode.ENABLE);
-		p.Btn_par_ship.putMode(p, INS_QTN, MCMode.ENABLE);
 		p.Btn_ins.putMode(p, INS_QTN, MCMode.ENABLE);
 		p.Btn_upd.putMode(p, INS_QTN, MCMode.INVISIBLE);
 		p.Btn_del.putMode(p, INS_QTN, MCMode.DISABLE);
@@ -11932,13 +9466,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [INS_QTN]ステータスの[UpriSrch]ブロックのモードの設定
 	 */
 	protected static void statusInitINS__QTN_UpriSrch(MSBBP_SloReg p){
-
-	}
-
-	/**
-	 * [INS_QTN]ステータスの[MatchKeySrch]ブロックのモードの設定
-	 */
-	protected static void statusInitINS__QTN_MatchKeySrch(MSBBP_SloReg p){
 
 	}
 
@@ -11975,15 +9502,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [FIX_I]ステータスの[Hdr]ブロックのモードの設定
 	 */
 	protected static void statusInitFIX__I_Hdr(MSBBP_SloReg p){
-		p.Hdr_addon_wrk_no.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_slo_no.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_slo_rev.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_latest_flg.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Hdr_trd_cd.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Hdr_trd_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Hdr_trd_ptn_typ.putMode(p, FIX_I, MCMode.INVISIBLE);
 		p.Hdr_srch_tgt_no.putMode(p, FIX_I, MCMode.INVISIBLE);
-		p.Hdr_slo_aprv_dt.putMode(p, FIX_I, MCMode.READ_ONLY);
+		p.Hdr_slo_no.putMode(p, FIX_I, MCMode.READ_ONLY);
+		p.Hdr_slo_rev.putMode(p, FIX_I, MCMode.READ_ONLY);
+		p.Hdr_latest_flg.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Hdr_slo_dt.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Hdr_slo_typ.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Hdr_slo_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
@@ -11995,7 +9520,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Hdr_aprv_can_flg.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Hdr_edi_flg.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_dlv_p_PPanel.putStatus(FIX_I, mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.READ_ONLY);
+		p.Hdr_dlv_p_PPanel.putStatus(FIX_I, mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.READ_ONLY);
 		p.Hdr_def_cst_cd.putMode(p, FIX_I, MCMode.INVISIBLE);
 		p.Hdr_prnt_lcl_cd.putMode(p, FIX_I, MCMode.INVISIBLE);
 		p.Hdr_dest_cd1.putMode(p, FIX_I, MCMode.READ_ONLY);
@@ -12055,7 +9580,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_no.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Hdr_qtn_rev.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Hdr_wrk_no_p_PPanel.putStatus(FIX_I, mcframe.clientMSUB.MSUBP0010.MSUBP_WrkNo_H.READ_ONLY);
-		p.Hdr_wrk_no_p_PPanel.WrkNo_wrk_no.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Hdr_prof_rate.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Hdr_ttl_amt_p_PPanel.putStatus(FIX_I, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
 		p.Hdr_ttl_amt_no_cost_p_PPanel.putStatus(FIX_I, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
@@ -12130,81 +9654,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_p_PPanel.putStatus(FIX_I, mcframe.clientMAUB.MAUBP0110.MAUBP_YmdHm_H.READ_ONLY);
 		p.Hdr_dlv_day_week_typ.putMode(p, FIX_I, MCMode.INVISIBLE);
 		p.Hdr_dlv_day_week_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_frc_rsn_cd_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_sls_cond_typ.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_sales_cond_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_bom_exp_btn.putMode(p, FIX_I, MCMode.DISABLE);
-		p.Hdr_exp_match_btn.putMode(p, FIX_I, MCMode.DISABLE);
-		p.Hdr_aprv_dt.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_rcpt_no.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_appl_doc_no.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_dlv_draw_no.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_slo_num_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_slo_num_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_slo_num.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_paint_clr.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_spec_dlv_note_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_spec_dlv_note_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_ord_dlv_dt.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_mrkt_cd.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_mrkt_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_cntry_sign.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_cntry_sign_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_ves_natl.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_ves_natl_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_shipyard_cd.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_shipyard_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_ves_no.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_ves_nm.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_tonnage.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_ves_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_insp_std.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_royalty_trg_amt.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_royalty_psppl.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_ins_loc_1.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_ins_loc_2.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_sfi_no.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_ps_sal_aft_dt.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_equip_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_equip_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_spec_doc_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_spec_doc_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_model_jp_en_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_model_jp_en_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_insp_rep_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_qty.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_cons_draw_qty.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_const_draw_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_const_draw_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_const_draw_qty.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_comp_draw_qty.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_inst_manual_qty.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_aprv_draw_qty.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_slo_cng_rsn.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_main_draw_no.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Hdr_const_fnsh_amt.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_const_recv_no.putMode(p, FIX_I, MCMode.ENABLE);
-		p.Hdr_wrk_pj_nm.putMode(p, FIX_I, MCMode.ENABLE);
 
 	}
 
@@ -12237,7 +9686,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_itm_p_PPanel.putStatus(FIX_I, mcframe.clientMAUB.MAUBP5030.MAUBP_Itm_D.READ_ONLY);
 		p.columnDtl_sundry_itm_flg.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.columnDtl_iv_itm_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.columnDtl_stk_mng_typ.putMode(p, FIX_I, MCMode.READ_ONLY);
+		p.columnDtl_stk_mng_typ.putMode(p, FIX_I, MCMode.INVISIBLE);
 		p.columnDtl_asset_mng_typ.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.columnDtl_asset_mng_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.columnDtl_lot_mng_typ.putMode(p, FIX_I, MCMode.INVISIBLE);
@@ -12262,12 +9711,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_cd.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.columnDtl_cntry_org_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.columnDtl_vmi_flg.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.columnDtl_list_pri.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.columnDtl_wl_sale_upri.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.columnDtl_upri_typ.putMode(p, FIX_I, MCMode.INVISIBLE);
-		p.columnDtl_upri_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.columnDtl_upri_rate.putMode(p, FIX_I, MCMode.ENABLE);
-		p.columnDtl_dscnt_amt.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_cd.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_dec_place.putMode(p, FIX_I, MCMode.INVISIBLE);
@@ -12279,10 +9722,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_trd_unit_qty_p_PPanel.putStatus(FIX_I, mcframe.clientMAUB.MAUBP5040.MAUBP_Qty_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.putStatus(FIX_I, mcframe.clientMSUB.MSUBP5070.MSUBP_TrdUpriAmt_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_upri_not_tgt_flg.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_trd_cur_upri.putMode(p, FIX_I, MCMode.READ_ONLY);
-		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(FIX_I, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
-		p.columnDtl_dlv_day_week_typ.putMode(p, FIX_I, MCMode.INVISIBLE);
-		p.columnDtl_dlv_day_week_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Dtl_cost_upri_p_PPanel.putStatus(FIX_I, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
 		p.Dtl_cost_amt_p_PPanel.putStatus(FIX_I, mcframe.clientMAUB.MAUBP5050.MAUBP_Amt_D.READ_ONLY);
 		p.Dtl_iv_upri_p_PPanel.putStatus(FIX_I, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
@@ -12309,6 +9748,9 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_sno_p_PPanel.columnSno_sno4_null_flg.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.columnDtl_set_itm_grp_no.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.Dtl_ship_rqst_dt_p_PPanel.putStatus(FIX_I, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
+		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(FIX_I, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
+		p.columnDtl_dlv_day_week_typ.putMode(p, FIX_I, MCMode.INVISIBLE);
+		p.columnDtl_dlv_day_week_typ_nm.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.columnDtl_sls_schd_dt.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.columnDtl_accpt_schd_dt.putMode(p, FIX_I, MCMode.READ_ONLY);
 		p.columnDtl_ship_schd_split_flg.putMode(p, FIX_I, MCMode.READ_ONLY);
@@ -12444,7 +9886,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_radd.putMode(p, FIX_I, MCMode.DISABLE);
 		p.Btn_rdel.putMode(p, FIX_I, MCMode.DISABLE);
 		p.Btn_rcopy.putMode(p, FIX_I, MCMode.DISABLE);
-		p.Btn_par_ship.putMode(p, FIX_I, MCMode.DISABLE);
 		p.Btn_ins.putMode(p, FIX_I, MCMode.DISABLE);
 		p.Btn_upd.putMode(p, FIX_I, MCMode.INVISIBLE);
 		p.Btn_del.putMode(p, FIX_I, MCMode.DISABLE);
@@ -12462,13 +9903,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [FIX_I]ステータスの[UpriSrch]ブロックのモードの設定
 	 */
 	protected static void statusInitFIX__I_UpriSrch(MSBBP_SloReg p){
-
-	}
-
-	/**
-	 * [FIX_I]ステータスの[MatchKeySrch]ブロックのモードの設定
-	 */
-	protected static void statusInitFIX__I_MatchKeySrch(MSBBP_SloReg p){
 
 	}
 
@@ -12505,15 +9939,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [DEL]ステータスの[Hdr]ブロックのモードの設定
 	 */
 	protected static void statusInitDEL_Hdr(MSBBP_SloReg p){
-		p.Hdr_addon_wrk_no.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_slo_no.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_slo_rev.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_latest_flg.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Hdr_trd_cd.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Hdr_trd_nm.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Hdr_trd_ptn_typ.putMode(p, DEL, MCMode.INVISIBLE);
 		p.Hdr_srch_tgt_no.putMode(p, DEL, MCMode.INVISIBLE);
-		p.Hdr_slo_aprv_dt.putMode(p, DEL, MCMode.READ_ONLY);
+		p.Hdr_slo_no.putMode(p, DEL, MCMode.READ_ONLY);
+		p.Hdr_slo_rev.putMode(p, DEL, MCMode.READ_ONLY);
+		p.Hdr_latest_flg.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Hdr_slo_dt.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Hdr_slo_typ.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Hdr_slo_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
@@ -12525,7 +9957,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Hdr_aprv_can_flg.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Hdr_edi_flg.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_dlv_p_PPanel.putStatus(DEL, mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.READ_ONLY);
+		p.Hdr_dlv_p_PPanel.putStatus(DEL, mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.READ_ONLY);
 		p.Hdr_def_cst_cd.putMode(p, DEL, MCMode.INVISIBLE);
 		p.Hdr_prnt_lcl_cd.putMode(p, DEL, MCMode.INVISIBLE);
 		p.Hdr_dest_cd1.putMode(p, DEL, MCMode.READ_ONLY);
@@ -12585,7 +10017,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_no.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Hdr_qtn_rev.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Hdr_wrk_no_p_PPanel.putStatus(DEL, mcframe.clientMSUB.MSUBP0010.MSUBP_WrkNo_H.READ_ONLY);
-		p.Hdr_wrk_no_p_PPanel.WrkNo_wrk_no.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Hdr_prof_rate.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Hdr_ttl_amt_p_PPanel.putStatus(DEL, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
 		p.Hdr_ttl_amt_no_cost_p_PPanel.putStatus(DEL, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
@@ -12660,81 +10091,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_p_PPanel.putStatus(DEL, mcframe.clientMAUB.MAUBP0110.MAUBP_YmdHm_H.READ_ONLY);
 		p.Hdr_dlv_day_week_typ.putMode(p, DEL, MCMode.INVISIBLE);
 		p.Hdr_dlv_day_week_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_frc_rsn_cd_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_sls_cond_typ.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_sales_cond_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_bom_exp_btn.putMode(p, DEL, MCMode.INVISIBLE);
-		p.Hdr_exp_match_btn.putMode(p, DEL, MCMode.INVISIBLE);
-		p.Hdr_aprv_dt.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_rcpt_no.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_appl_doc_no.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_dlv_draw_no.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_slo_num_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_slo_num_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_slo_num.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_paint_clr.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_spec_dlv_note_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_spec_dlv_note_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_ord_dlv_dt.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_mrkt_cd.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_mrkt_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_cntry_sign.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_cntry_sign_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_ves_natl.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_ves_natl_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_shipyard_cd.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_shipyard_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_ves_no.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_ves_nm.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_tonnage.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_ves_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_insp_std.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_royalty_trg_amt.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_royalty_psppl.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_ins_loc_1.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_ins_loc_2.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_sfi_no.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_ps_sal_aft_dt.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_equip_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_equip_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_spec_doc_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_spec_doc_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_model_jp_en_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_model_jp_en_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_insp_rep_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_qty.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_cons_draw_qty.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_const_draw_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_const_draw_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_const_draw_qty.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_comp_draw_qty.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_inst_manual_qty.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_aprv_draw_qty.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_slo_cng_rsn.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_main_draw_no.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Hdr_const_fnsh_amt.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_const_recv_no.putMode(p, DEL, MCMode.ENABLE);
-		p.Hdr_wrk_pj_nm.putMode(p, DEL, MCMode.ENABLE);
 
 	}
 
@@ -12767,7 +10123,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_itm_p_PPanel.putStatus(DEL, mcframe.clientMAUB.MAUBP5030.MAUBP_Itm_D.READ_ONLY);
 		p.columnDtl_sundry_itm_flg.putMode(p, DEL, MCMode.READ_ONLY);
 		p.columnDtl_iv_itm_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.columnDtl_stk_mng_typ.putMode(p, DEL, MCMode.READ_ONLY);
+		p.columnDtl_stk_mng_typ.putMode(p, DEL, MCMode.INVISIBLE);
 		p.columnDtl_asset_mng_typ.putMode(p, DEL, MCMode.READ_ONLY);
 		p.columnDtl_asset_mng_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
 		p.columnDtl_lot_mng_typ.putMode(p, DEL, MCMode.INVISIBLE);
@@ -12792,12 +10148,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_cd.putMode(p, DEL, MCMode.READ_ONLY);
 		p.columnDtl_cntry_org_nm.putMode(p, DEL, MCMode.READ_ONLY);
 		p.columnDtl_vmi_flg.putMode(p, DEL, MCMode.READ_ONLY);
-		p.columnDtl_list_pri.putMode(p, DEL, MCMode.READ_ONLY);
-		p.columnDtl_wl_sale_upri.putMode(p, DEL, MCMode.READ_ONLY);
-		p.columnDtl_upri_typ.putMode(p, DEL, MCMode.INVISIBLE);
-		p.columnDtl_upri_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
-		p.columnDtl_upri_rate.putMode(p, DEL, MCMode.ENABLE);
-		p.columnDtl_dscnt_amt.putMode(p, DEL, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_cd.putMode(p, DEL, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_nm.putMode(p, DEL, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_dec_place.putMode(p, DEL, MCMode.INVISIBLE);
@@ -12809,10 +10159,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_trd_unit_qty_p_PPanel.putStatus(DEL, mcframe.clientMAUB.MAUBP5040.MAUBP_Qty_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.putStatus(DEL, mcframe.clientMSUB.MSUBP5070.MSUBP_TrdUpriAmt_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_upri_not_tgt_flg.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_trd_cur_upri.putMode(p, DEL, MCMode.READ_ONLY);
-		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(DEL, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
-		p.columnDtl_dlv_day_week_typ.putMode(p, DEL, MCMode.INVISIBLE);
-		p.columnDtl_dlv_day_week_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Dtl_cost_upri_p_PPanel.putStatus(DEL, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
 		p.Dtl_cost_amt_p_PPanel.putStatus(DEL, mcframe.clientMAUB.MAUBP5050.MAUBP_Amt_D.READ_ONLY);
 		p.Dtl_iv_upri_p_PPanel.putStatus(DEL, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
@@ -12839,6 +10185,9 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_sno_p_PPanel.columnSno_sno4_null_flg.putMode(p, DEL, MCMode.READ_ONLY);
 		p.columnDtl_set_itm_grp_no.putMode(p, DEL, MCMode.READ_ONLY);
 		p.Dtl_ship_rqst_dt_p_PPanel.putStatus(DEL, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
+		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(DEL, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
+		p.columnDtl_dlv_day_week_typ.putMode(p, DEL, MCMode.INVISIBLE);
+		p.columnDtl_dlv_day_week_typ_nm.putMode(p, DEL, MCMode.READ_ONLY);
 		p.columnDtl_sls_schd_dt.putMode(p, DEL, MCMode.READ_ONLY);
 		p.columnDtl_accpt_schd_dt.putMode(p, DEL, MCMode.READ_ONLY);
 		p.columnDtl_ship_schd_split_flg.putMode(p, DEL, MCMode.READ_ONLY);
@@ -12974,7 +10323,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_radd.putMode(p, DEL, MCMode.DISABLE);
 		p.Btn_rdel.putMode(p, DEL, MCMode.DISABLE);
 		p.Btn_rcopy.putMode(p, DEL, MCMode.DISABLE);
-		p.Btn_par_ship.putMode(p, DEL, MCMode.DISABLE);
 		p.Btn_ins.putMode(p, DEL, MCMode.INVISIBLE);
 		p.Btn_upd.putMode(p, DEL, MCMode.DISABLE);
 		p.Btn_del.putMode(p, DEL, MCMode.ENABLE);
@@ -12992,13 +10340,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [DEL]ステータスの[UpriSrch]ブロックのモードの設定
 	 */
 	protected static void statusInitDEL_UpriSrch(MSBBP_SloReg p){
-
-	}
-
-	/**
-	 * [DEL]ステータスの[MatchKeySrch]ブロックのモードの設定
-	 */
-	protected static void statusInitDEL_MatchKeySrch(MSBBP_SloReg p){
 
 	}
 
@@ -13035,15 +10376,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [FIX_D]ステータスの[Hdr]ブロックのモードの設定
 	 */
 	protected static void statusInitFIX__D_Hdr(MSBBP_SloReg p){
-		p.Hdr_addon_wrk_no.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_slo_no.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_slo_rev.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_latest_flg.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Hdr_trd_cd.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Hdr_trd_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Hdr_trd_ptn_typ.putMode(p, FIX_D, MCMode.INVISIBLE);
 		p.Hdr_srch_tgt_no.putMode(p, FIX_D, MCMode.INVISIBLE);
-		p.Hdr_slo_aprv_dt.putMode(p, FIX_D, MCMode.READ_ONLY);
+		p.Hdr_slo_no.putMode(p, FIX_D, MCMode.READ_ONLY);
+		p.Hdr_slo_rev.putMode(p, FIX_D, MCMode.READ_ONLY);
+		p.Hdr_latest_flg.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Hdr_slo_dt.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Hdr_slo_typ.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Hdr_slo_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
@@ -13055,7 +10394,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_aprv_upd_flg.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Hdr_aprv_can_flg.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Hdr_edi_flg.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_dlv_p_PPanel.putStatus(FIX_D, mcframe.clientMSBB.MSBBPA0030.MSBBPA_SloDlv_H.READ_ONLY);
+		p.Hdr_dlv_p_PPanel.putStatus(FIX_D, mcframe.clientMAUB.MAUBP0210.MAUBP_Dlv_H.READ_ONLY);
 		p.Hdr_def_cst_cd.putMode(p, FIX_D, MCMode.INVISIBLE);
 		p.Hdr_prnt_lcl_cd.putMode(p, FIX_D, MCMode.INVISIBLE);
 		p.Hdr_dest_cd1.putMode(p, FIX_D, MCMode.READ_ONLY);
@@ -13115,7 +10454,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_qtn_no.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Hdr_qtn_rev.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Hdr_wrk_no_p_PPanel.putStatus(FIX_D, mcframe.clientMSUB.MSUBP0010.MSUBP_WrkNo_H.READ_ONLY);
-		p.Hdr_wrk_no_p_PPanel.WrkNo_wrk_no.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Hdr_prof_rate.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Hdr_ttl_amt_p_PPanel.putStatus(FIX_D, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
 		p.Hdr_ttl_amt_no_cost_p_PPanel.putStatus(FIX_D, mcframe.clientMAUB.MAUBP0060.MAUBP_Amt_H.READ_ONLY);
@@ -13190,81 +10528,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Hdr_dlv_rqst_p_PPanel.putStatus(FIX_D, mcframe.clientMAUB.MAUBP0110.MAUBP_YmdHm_H.READ_ONLY);
 		p.Hdr_dlv_day_week_typ.putMode(p, FIX_D, MCMode.INVISIBLE);
 		p.Hdr_dlv_day_week_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_frc_rsn_cd_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_sls_cond_typ.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_sales_cond_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_cd.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub1.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub2.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_sub3.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_par_itm_p_PPanel.Itm_itm_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_bom_exp_btn.putMode(p, FIX_D, MCMode.INVISIBLE);
-		p.Hdr_exp_match_btn.putMode(p, FIX_D, MCMode.INVISIBLE);
-		p.Hdr_aprv_dt.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_rcpt_no.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_appl_doc_no.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_dlv_draw_no.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_slo_num_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_slo_num_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_slo_num.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_paint_clr.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_ship_sp_instr_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_spec_dlv_note_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_spec_dlv_note_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_ord_dlv_dt.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_mrkt_cd.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_mrkt_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_cntry_sign.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_cntry_sign_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_ves_natl.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_ves_natl_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_shipyard_cd.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_shipyard_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_ves_no.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_ves_nm.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_tonnage.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_ves_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_insp_std.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_royalty_trg_amt.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_royalty_psppl.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_ins_loc_1.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_ins_loc_2.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_sfi_no.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_ps_sal_aft_dt.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_wit_insp_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_equip_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_equip_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_spec_doc_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_spec_doc_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_model_jp_en_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_model_jp_en_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_insp_rep_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_insp_rep_qty.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_cons_draw_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_cons_draw_qty.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_const_draw_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_const_draw_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_const_draw_qty.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_comp_draw_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_comp_draw_qty.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_inst_manual_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_inst_manual_qty.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_aprv_draw_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_aprv_draw_qty.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_slo_cng_rsn.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_main_draw_no.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_jip_slo_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Hdr_const_fnsh_amt.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_const_recv_no.putMode(p, FIX_D, MCMode.ENABLE);
-		p.Hdr_wrk_pj_nm.putMode(p, FIX_D, MCMode.ENABLE);
 
 	}
 
@@ -13297,7 +10560,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_itm_p_PPanel.putStatus(FIX_D, mcframe.clientMAUB.MAUBP5030.MAUBP_Itm_D.READ_ONLY);
 		p.columnDtl_sundry_itm_flg.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.columnDtl_iv_itm_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.columnDtl_stk_mng_typ.putMode(p, FIX_D, MCMode.READ_ONLY);
+		p.columnDtl_stk_mng_typ.putMode(p, FIX_D, MCMode.INVISIBLE);
 		p.columnDtl_asset_mng_typ.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.columnDtl_asset_mng_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.columnDtl_lot_mng_typ.putMode(p, FIX_D, MCMode.INVISIBLE);
@@ -13322,12 +10585,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cntry_org_cd.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.columnDtl_cntry_org_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.columnDtl_vmi_flg.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.columnDtl_list_pri.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.columnDtl_wl_sale_upri.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.columnDtl_upri_typ.putMode(p, FIX_D, MCMode.INVISIBLE);
-		p.columnDtl_upri_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.columnDtl_upri_rate.putMode(p, FIX_D, MCMode.ENABLE);
-		p.columnDtl_dscnt_amt.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_cd.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.columnDtl_trd_unit_dec_place.putMode(p, FIX_D, MCMode.INVISIBLE);
@@ -13339,10 +10596,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_trd_unit_qty_p_PPanel.putStatus(FIX_D, mcframe.clientMAUB.MAUBP5040.MAUBP_Qty_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.putStatus(FIX_D, mcframe.clientMSUB.MSUBP5070.MSUBP_TrdUpriAmt_D.READ_ONLY);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_upri_not_tgt_flg.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_trd_cur_upri.putMode(p, FIX_D, MCMode.READ_ONLY);
-		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(FIX_D, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
-		p.columnDtl_dlv_day_week_typ.putMode(p, FIX_D, MCMode.INVISIBLE);
-		p.columnDtl_dlv_day_week_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Dtl_cost_upri_p_PPanel.putStatus(FIX_D, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
 		p.Dtl_cost_amt_p_PPanel.putStatus(FIX_D, mcframe.clientMAUB.MAUBP5050.MAUBP_Amt_D.READ_ONLY);
 		p.Dtl_iv_upri_p_PPanel.putStatus(FIX_D, mcframe.clientMAUB.MAUBP5060.MAUBP_Upri_D.READ_ONLY);
@@ -13369,6 +10622,9 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Dtl_sno_p_PPanel.columnSno_sno4_null_flg.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.columnDtl_set_itm_grp_no.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.Dtl_ship_rqst_dt_p_PPanel.putStatus(FIX_D, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
+		p.Dtl_dlv_rqst_dt_p_PPanel.putStatus(FIX_D, mcframe.clientMAUB.MAUBP5320.MAUBP_YmdHm_D.READ_ONLY);
+		p.columnDtl_dlv_day_week_typ.putMode(p, FIX_D, MCMode.INVISIBLE);
+		p.columnDtl_dlv_day_week_typ_nm.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.columnDtl_sls_schd_dt.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.columnDtl_accpt_schd_dt.putMode(p, FIX_D, MCMode.READ_ONLY);
 		p.columnDtl_ship_schd_split_flg.putMode(p, FIX_D, MCMode.READ_ONLY);
@@ -13504,7 +10760,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.Btn_radd.putMode(p, FIX_D, MCMode.DISABLE);
 		p.Btn_rdel.putMode(p, FIX_D, MCMode.DISABLE);
 		p.Btn_rcopy.putMode(p, FIX_D, MCMode.DISABLE);
-		p.Btn_par_ship.putMode(p, FIX_D, MCMode.DISABLE);
 		p.Btn_ins.putMode(p, FIX_D, MCMode.INVISIBLE);
 		p.Btn_upd.putMode(p, FIX_D, MCMode.DISABLE);
 		p.Btn_del.putMode(p, FIX_D, MCMode.DISABLE);
@@ -13522,13 +10777,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [FIX_D]ステータスの[UpriSrch]ブロックのモードの設定
 	 */
 	protected static void statusInitFIX__D_UpriSrch(MSBBP_SloReg p){
-
-	}
-
-	/**
-	 * [FIX_D]ステータスの[MatchKeySrch]ブロックのモードの設定
-	 */
-	protected static void statusInitFIX__D_MatchKeySrch(MSBBP_SloReg p){
 
 	}
 
@@ -13569,10 +10817,10 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_cst_itm_nm.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.cst_itm_nm_META);
 		p.DtlTable.addColumnConfig(p.columnDtl_cst_itm_nm);
 		p.DtlTable.addTable(p.Dtl_itm_p_PPanel.ItmTable);
-		p.Dtl_itm_p_PPanel.columnItm_itm_cd.setLinkBeans(p.columnDtl_itm_sub1, p.columnDtl_itm_sub2, p.columnDtl_itm_sub3, p.columnDtl_itm_nm, p.columnDtl_stk_mng_typ, p.columnDtl_asset_mng_typ_nm, p.columnDtl_asset_mng_typ, p.columnDtl_sundry_itm_flg, p.columnDtl_dscnt_itm_flg, p.columnDtl_base_unit_cd, p.columnDtl_base_unit_nm, p.columnDtl_base_unit_dec_place, p.columnDtl_base_unit_rnd_typ, p.columnDtl_trd_unit_nm, p.columnDtl_trd_unit_cd, p.columnDtl_trd_unit_dec_place, p.columnDtl_lot_mng_typ, p.columnDtl_lot_no_typ, p.columnDtl_sublot_mng_typ, p.columnDtl_sublot_no_typ, p.columnDtl_sno1_mng_typ, p.columnDtl_slo_sno1_flg, p.columnDtl_sno1_num_typ, p.columnDtl_sno2_mng_typ, p.columnDtl_slo_sno2_flg, p.columnDtl_sno2_num_typ, p.columnDtl_sno3_mng_typ, p.columnDtl_slo_sno3_flg, p.columnDtl_sno3_num_typ, p.columnDtl_sno4_mng_typ, p.columnDtl_slo_sno4_flg, p.columnDtl_sno4_num_typ, p.columnDtl_cntry_org_cd, p.columnDtl_cntry_org_nm, p.columnDtl_itm_bill_crryovr_times, p.columnDtl_slo_proc_flg, p.columnDtl_ver_flg, p.columnDtl_sls_upri_cng_flg, p.columnDtl_cst_itm_cd, p.columnDtl_cst_itm_nm, p.columnDtl_vmi_flg, p.columnDtl_iv_itm_nm, p.columnDtl_trd_cur_upri, p.columnDtl_wtax_rate, p.columnDtl_tax_cd, p.columnDtl_tax_nm, p.columnDtl_tax_rate, p.columnDtl_tax_typ, p.columnDtl_inc_tax_flg, p.columnDtl_trd_unit_conv_base_qty, p.columnDtl_trd_unit_conv_qty, p.columnDtl_trd_unit_qty, p.columnDtl_dscnt_rsn_cd, p.columnDtl_dscnt_rsn_nm, p.columnDtl_cost_upri, p.columnDtl_bill_crryovr_times, p.columnDtl_dest_cd1, p.columnDtl_dest_nm1, p.columnDtl_dest_cd2, p.columnDtl_dest_nm2, p.columnDtl_dest_cd3, p.columnDtl_dest_nm3, p.columnDtl_dlv_rqst_dt, p.columnDtl_dlv_rqst_hm, p.columnDtl_ship_rqst_dt, p.columnDtl_ship_rqst_hm, p.columnDtl_dlv_day_week_typ_nm, p.columnDtl_dlv_day_week_typ, p.columnDtl_via_dlv_typ_nm, p.columnDtl_via_dlv_typ, p.columnDtl_sls_cststk_flg, p.columnDtl_gd_nm, p.columnDtl_gd_cd, p.columnDtl_ship_schd_split_typ, p.columnDtl_alloc_scope_typ, p.columnDtl_alloc_typ, p.columnDtl_sls_upri_req_typ, p.columnDtl_def_ship_inst_typ, p.columnDtl_ship_inst_typ, p.columnDtl_ship_term_cd, p.columnDtl_ship_term_nm, p.columnDtl_def_proc_typ, p.columnDtl_proc_typ, p.columnDtl_dlv_cd, p.columnDtl_dlv_nm, p.columnDtl_dlv_sundry_flg, p.columnDtl_pri_prnt_flg, p.columnDtl_dlv_lg_grp_cd, p.columnDtl_dlv_lg_grp_nm, p.columnDtl_dlv_cntry_cd, p.columnDtl_dlv_cntry_nm, p.columnDtl_dlv_zip_cd, p.columnDtl_dlv_addr1, p.columnDtl_dlv_addr2, p.columnDtl_dlv_addr3, p.columnDtl_dlv_addr4, p.columnDtl_dlv_tel, p.columnDtl_dlv_fax, p.columnDtl_dlv_cntct_dpt, p.columnDtl_dlv_cntct_psn, p.columnDtl_prnt_lcl_cd, p.columnDtl_tdlv_req_flg, p.columnDtl_tdlv_cd, p.columnDtl_tdlv_nm, p.columnDtl_tdlv_sundry_flg, p.columnDtl_tdlv_lg_grp_cd, p.columnDtl_tdlv_lg_grp_nm, p.columnDtl_tdlv_cntry_cd, p.columnDtl_tdlv_cntry_nm, p.columnDtl_tdlv_zip_cd, p.columnDtl_tdlv_addr1, p.columnDtl_tdlv_addr2, p.columnDtl_tdlv_addr3, p.columnDtl_tdlv_addr4, p.columnDtl_tdlv_tel, p.columnDtl_tdlv_fax, p.columnDtl_tdlv_cntct_dpt, p.columnDtl_tdlv_cntct_psn, p.columnDtl_list_pri, p.columnDtl_wl_sale_upri, p.columnDtl_upri_typ, p.columnDtl_upri_typ_nm, p.columnDtl_upri_rate, p.columnDtl_trd_cur_dscnt_amt, p.columnDtl_trd_cur_amt);
-		p.Dtl_itm_p_PPanel.columnItm_itm_sub1.setLinkBeans(p.columnDtl_itm_sub2, p.columnDtl_itm_sub3, p.columnDtl_itm_nm, p.columnDtl_stk_mng_typ, p.columnDtl_asset_mng_typ_nm, p.columnDtl_asset_mng_typ, p.columnDtl_sundry_itm_flg, p.columnDtl_dscnt_itm_flg, p.columnDtl_base_unit_cd, p.columnDtl_base_unit_nm, p.columnDtl_base_unit_dec_place, p.columnDtl_base_unit_rnd_typ, p.columnDtl_trd_unit_nm, p.columnDtl_trd_unit_cd, p.columnDtl_trd_unit_dec_place, p.columnDtl_lot_mng_typ, p.columnDtl_lot_no_typ, p.columnDtl_sublot_mng_typ, p.columnDtl_sublot_no_typ, p.columnDtl_sno1_mng_typ, p.columnDtl_slo_sno1_flg, p.columnDtl_sno1_num_typ, p.columnDtl_sno2_mng_typ, p.columnDtl_slo_sno2_flg, p.columnDtl_sno2_num_typ, p.columnDtl_sno3_mng_typ, p.columnDtl_slo_sno3_flg, p.columnDtl_sno3_num_typ, p.columnDtl_sno4_mng_typ, p.columnDtl_slo_sno4_flg, p.columnDtl_sno4_num_typ, p.columnDtl_cntry_org_cd, p.columnDtl_cntry_org_nm, p.columnDtl_itm_bill_crryovr_times, p.columnDtl_slo_proc_flg, p.columnDtl_ver_flg, p.columnDtl_sls_upri_cng_flg, p.columnDtl_cst_itm_cd, p.columnDtl_cst_itm_nm, p.columnDtl_vmi_flg, p.columnDtl_iv_itm_nm, p.columnDtl_trd_cur_upri, p.columnDtl_wtax_rate, p.columnDtl_tax_cd, p.columnDtl_tax_nm, p.columnDtl_tax_rate, p.columnDtl_tax_typ, p.columnDtl_inc_tax_flg, p.columnDtl_trd_unit_conv_base_qty, p.columnDtl_trd_unit_conv_qty, p.columnDtl_trd_unit_qty, p.columnDtl_dscnt_rsn_cd, p.columnDtl_dscnt_rsn_nm, p.columnDtl_cost_upri, p.columnDtl_bill_crryovr_times, p.columnDtl_dest_cd1, p.columnDtl_dest_nm1, p.columnDtl_dest_cd2, p.columnDtl_dest_nm2, p.columnDtl_dest_cd3, p.columnDtl_dest_nm3, p.columnDtl_dlv_rqst_dt, p.columnDtl_dlv_rqst_hm, p.columnDtl_ship_rqst_dt, p.columnDtl_ship_rqst_hm, p.columnDtl_dlv_day_week_typ_nm, p.columnDtl_dlv_day_week_typ, p.columnDtl_via_dlv_typ_nm, p.columnDtl_via_dlv_typ, p.columnDtl_sls_cststk_flg, p.columnDtl_gd_nm, p.columnDtl_gd_cd, p.columnDtl_ship_schd_split_typ, p.columnDtl_alloc_scope_typ, p.columnDtl_alloc_typ, p.columnDtl_sls_upri_req_typ, p.columnDtl_def_ship_inst_typ, p.columnDtl_ship_inst_typ, p.columnDtl_ship_term_cd, p.columnDtl_ship_term_nm, p.columnDtl_def_proc_typ, p.columnDtl_proc_typ, p.columnDtl_dlv_cd, p.columnDtl_dlv_nm, p.columnDtl_dlv_sundry_flg, p.columnDtl_pri_prnt_flg, p.columnDtl_dlv_lg_grp_cd, p.columnDtl_dlv_lg_grp_nm, p.columnDtl_dlv_cntry_cd, p.columnDtl_dlv_cntry_nm, p.columnDtl_dlv_zip_cd, p.columnDtl_dlv_addr1, p.columnDtl_dlv_addr2, p.columnDtl_dlv_addr3, p.columnDtl_dlv_addr4, p.columnDtl_dlv_tel, p.columnDtl_dlv_fax, p.columnDtl_dlv_cntct_dpt, p.columnDtl_dlv_cntct_psn, p.columnDtl_prnt_lcl_cd, p.columnDtl_tdlv_req_flg, p.columnDtl_tdlv_cd, p.columnDtl_tdlv_nm, p.columnDtl_tdlv_sundry_flg, p.columnDtl_tdlv_lg_grp_cd, p.columnDtl_tdlv_lg_grp_nm, p.columnDtl_tdlv_cntry_cd, p.columnDtl_tdlv_cntry_nm, p.columnDtl_tdlv_zip_cd, p.columnDtl_tdlv_addr1, p.columnDtl_tdlv_addr2, p.columnDtl_tdlv_addr3, p.columnDtl_tdlv_addr4, p.columnDtl_tdlv_tel, p.columnDtl_tdlv_fax, p.columnDtl_tdlv_cntct_dpt, p.columnDtl_tdlv_cntct_psn, p.columnDtl_list_pri, p.columnDtl_wl_sale_upri, p.columnDtl_upri_typ, p.columnDtl_upri_typ_nm, p.columnDtl_upri_rate, p.columnDtl_trd_cur_dscnt_amt, p.columnDtl_trd_cur_amt);
-		p.Dtl_itm_p_PPanel.columnItm_itm_sub2.setLinkBeans(p.columnDtl_itm_sub3, p.columnDtl_itm_nm, p.columnDtl_stk_mng_typ, p.columnDtl_asset_mng_typ_nm, p.columnDtl_asset_mng_typ, p.columnDtl_sundry_itm_flg, p.columnDtl_dscnt_itm_flg, p.columnDtl_base_unit_cd, p.columnDtl_base_unit_nm, p.columnDtl_base_unit_dec_place, p.columnDtl_base_unit_rnd_typ, p.columnDtl_trd_unit_nm, p.columnDtl_trd_unit_cd, p.columnDtl_trd_unit_dec_place, p.columnDtl_lot_mng_typ, p.columnDtl_lot_no_typ, p.columnDtl_sublot_mng_typ, p.columnDtl_sublot_no_typ, p.columnDtl_sno1_mng_typ, p.columnDtl_slo_sno1_flg, p.columnDtl_sno1_num_typ, p.columnDtl_sno2_mng_typ, p.columnDtl_slo_sno2_flg, p.columnDtl_sno2_num_typ, p.columnDtl_sno3_mng_typ, p.columnDtl_slo_sno3_flg, p.columnDtl_sno3_num_typ, p.columnDtl_sno4_mng_typ, p.columnDtl_slo_sno4_flg, p.columnDtl_sno4_num_typ, p.columnDtl_cntry_org_cd, p.columnDtl_cntry_org_nm, p.columnDtl_itm_bill_crryovr_times, p.columnDtl_slo_proc_flg, p.columnDtl_ver_flg, p.columnDtl_sls_upri_cng_flg, p.columnDtl_cst_itm_cd, p.columnDtl_cst_itm_nm, p.columnDtl_vmi_flg, p.columnDtl_iv_itm_nm, p.columnDtl_trd_cur_upri, p.columnDtl_wtax_rate, p.columnDtl_tax_cd, p.columnDtl_tax_nm, p.columnDtl_tax_rate, p.columnDtl_tax_typ, p.columnDtl_inc_tax_flg, p.columnDtl_trd_unit_conv_base_qty, p.columnDtl_trd_unit_conv_qty, p.columnDtl_trd_unit_qty, p.columnDtl_dscnt_rsn_cd, p.columnDtl_dscnt_rsn_nm, p.columnDtl_cost_upri, p.columnDtl_bill_crryovr_times, p.columnDtl_dest_cd1, p.columnDtl_dest_nm1, p.columnDtl_dest_cd2, p.columnDtl_dest_nm2, p.columnDtl_dest_cd3, p.columnDtl_dest_nm3, p.columnDtl_dlv_rqst_dt, p.columnDtl_dlv_rqst_hm, p.columnDtl_ship_rqst_dt, p.columnDtl_ship_rqst_hm, p.columnDtl_dlv_day_week_typ_nm, p.columnDtl_dlv_day_week_typ, p.columnDtl_via_dlv_typ_nm, p.columnDtl_via_dlv_typ, p.columnDtl_sls_cststk_flg, p.columnDtl_gd_nm, p.columnDtl_gd_cd, p.columnDtl_ship_schd_split_typ, p.columnDtl_alloc_scope_typ, p.columnDtl_alloc_typ, p.columnDtl_sls_upri_req_typ, p.columnDtl_def_ship_inst_typ, p.columnDtl_ship_inst_typ, p.columnDtl_ship_term_cd, p.columnDtl_ship_term_nm, p.columnDtl_def_proc_typ, p.columnDtl_proc_typ, p.columnDtl_dlv_cd, p.columnDtl_dlv_nm, p.columnDtl_dlv_sundry_flg, p.columnDtl_pri_prnt_flg, p.columnDtl_dlv_lg_grp_cd, p.columnDtl_dlv_lg_grp_nm, p.columnDtl_dlv_cntry_cd, p.columnDtl_dlv_cntry_nm, p.columnDtl_dlv_zip_cd, p.columnDtl_dlv_addr1, p.columnDtl_dlv_addr2, p.columnDtl_dlv_addr3, p.columnDtl_dlv_addr4, p.columnDtl_dlv_tel, p.columnDtl_dlv_fax, p.columnDtl_dlv_cntct_dpt, p.columnDtl_dlv_cntct_psn, p.columnDtl_prnt_lcl_cd, p.columnDtl_tdlv_req_flg, p.columnDtl_tdlv_cd, p.columnDtl_tdlv_nm, p.columnDtl_tdlv_sundry_flg, p.columnDtl_tdlv_lg_grp_cd, p.columnDtl_tdlv_lg_grp_nm, p.columnDtl_tdlv_cntry_cd, p.columnDtl_tdlv_cntry_nm, p.columnDtl_tdlv_zip_cd, p.columnDtl_tdlv_addr1, p.columnDtl_tdlv_addr2, p.columnDtl_tdlv_addr3, p.columnDtl_tdlv_addr4, p.columnDtl_tdlv_tel, p.columnDtl_tdlv_fax, p.columnDtl_tdlv_cntct_dpt, p.columnDtl_tdlv_cntct_psn, p.columnDtl_list_pri, p.columnDtl_wl_sale_upri, p.columnDtl_upri_typ, p.columnDtl_upri_typ_nm, p.columnDtl_upri_rate, p.columnDtl_trd_cur_dscnt_amt, p.columnDtl_trd_cur_amt);
-		p.Dtl_itm_p_PPanel.columnItm_itm_sub3.setLinkBeans(p.columnDtl_itm_nm, p.columnDtl_stk_mng_typ, p.columnDtl_asset_mng_typ_nm, p.columnDtl_asset_mng_typ, p.columnDtl_sundry_itm_flg, p.columnDtl_dscnt_itm_flg, p.columnDtl_base_unit_cd, p.columnDtl_base_unit_nm, p.columnDtl_base_unit_dec_place, p.columnDtl_base_unit_rnd_typ, p.columnDtl_trd_unit_nm, p.columnDtl_trd_unit_cd, p.columnDtl_trd_unit_dec_place, p.columnDtl_lot_mng_typ, p.columnDtl_lot_no_typ, p.columnDtl_sublot_mng_typ, p.columnDtl_sublot_no_typ, p.columnDtl_sno1_mng_typ, p.columnDtl_slo_sno1_flg, p.columnDtl_sno1_num_typ, p.columnDtl_sno2_mng_typ, p.columnDtl_slo_sno2_flg, p.columnDtl_sno2_num_typ, p.columnDtl_sno3_mng_typ, p.columnDtl_slo_sno3_flg, p.columnDtl_sno3_num_typ, p.columnDtl_sno4_mng_typ, p.columnDtl_slo_sno4_flg, p.columnDtl_sno4_num_typ, p.columnDtl_cntry_org_cd, p.columnDtl_cntry_org_nm, p.columnDtl_itm_bill_crryovr_times, p.columnDtl_slo_proc_flg, p.columnDtl_ver_flg, p.columnDtl_sls_upri_cng_flg, p.columnDtl_cst_itm_cd, p.columnDtl_cst_itm_nm, p.columnDtl_vmi_flg, p.columnDtl_iv_itm_nm, p.columnDtl_trd_cur_upri, p.columnDtl_wtax_rate, p.columnDtl_tax_cd, p.columnDtl_tax_nm, p.columnDtl_tax_rate, p.columnDtl_tax_typ, p.columnDtl_inc_tax_flg, p.columnDtl_trd_unit_conv_base_qty, p.columnDtl_trd_unit_conv_qty, p.columnDtl_trd_unit_qty, p.columnDtl_dscnt_rsn_cd, p.columnDtl_dscnt_rsn_nm, p.columnDtl_cost_upri, p.columnDtl_bill_crryovr_times, p.columnDtl_dest_cd1, p.columnDtl_dest_nm1, p.columnDtl_dest_cd2, p.columnDtl_dest_nm2, p.columnDtl_dest_cd3, p.columnDtl_dest_nm3, p.columnDtl_dlv_rqst_dt, p.columnDtl_dlv_rqst_hm, p.columnDtl_ship_rqst_dt, p.columnDtl_ship_rqst_hm, p.columnDtl_dlv_day_week_typ_nm, p.columnDtl_dlv_day_week_typ, p.columnDtl_via_dlv_typ_nm, p.columnDtl_via_dlv_typ, p.columnDtl_sls_cststk_flg, p.columnDtl_gd_nm, p.columnDtl_gd_cd, p.columnDtl_ship_schd_split_typ, p.columnDtl_alloc_scope_typ, p.columnDtl_alloc_typ, p.columnDtl_sls_upri_req_typ, p.columnDtl_def_ship_inst_typ, p.columnDtl_ship_inst_typ, p.columnDtl_ship_term_cd, p.columnDtl_ship_term_nm, p.columnDtl_def_proc_typ, p.columnDtl_proc_typ, p.columnDtl_dlv_cd, p.columnDtl_dlv_nm, p.columnDtl_dlv_sundry_flg, p.columnDtl_pri_prnt_flg, p.columnDtl_dlv_lg_grp_cd, p.columnDtl_dlv_lg_grp_nm, p.columnDtl_dlv_cntry_cd, p.columnDtl_dlv_cntry_nm, p.columnDtl_dlv_zip_cd, p.columnDtl_dlv_addr1, p.columnDtl_dlv_addr2, p.columnDtl_dlv_addr3, p.columnDtl_dlv_addr4, p.columnDtl_dlv_tel, p.columnDtl_dlv_fax, p.columnDtl_dlv_cntct_dpt, p.columnDtl_dlv_cntct_psn, p.columnDtl_prnt_lcl_cd, p.columnDtl_tdlv_req_flg, p.columnDtl_tdlv_cd, p.columnDtl_tdlv_nm, p.columnDtl_tdlv_sundry_flg, p.columnDtl_tdlv_lg_grp_cd, p.columnDtl_tdlv_lg_grp_nm, p.columnDtl_tdlv_cntry_cd, p.columnDtl_tdlv_cntry_nm, p.columnDtl_tdlv_zip_cd, p.columnDtl_tdlv_addr1, p.columnDtl_tdlv_addr2, p.columnDtl_tdlv_addr3, p.columnDtl_tdlv_addr4, p.columnDtl_tdlv_tel, p.columnDtl_tdlv_fax, p.columnDtl_tdlv_cntct_dpt, p.columnDtl_tdlv_cntct_psn, p.columnDtl_list_pri, p.columnDtl_wl_sale_upri, p.columnDtl_upri_typ, p.columnDtl_upri_typ_nm, p.columnDtl_upri_rate, p.columnDtl_trd_cur_dscnt_amt, p.columnDtl_trd_cur_amt);
+		p.Dtl_itm_p_PPanel.columnItm_itm_cd.setLinkBeans(p.columnDtl_itm_sub1, p.columnDtl_itm_sub2, p.columnDtl_itm_sub3, p.columnDtl_itm_nm, p.columnDtl_stk_mng_typ, p.columnDtl_asset_mng_typ_nm, p.columnDtl_asset_mng_typ, p.columnDtl_sundry_itm_flg, p.columnDtl_dscnt_itm_flg, p.columnDtl_base_unit_cd, p.columnDtl_base_unit_nm, p.columnDtl_base_unit_dec_place, p.columnDtl_base_unit_rnd_typ, p.columnDtl_trd_unit_nm, p.columnDtl_trd_unit_cd, p.columnDtl_trd_unit_dec_place, p.columnDtl_lot_mng_typ, p.columnDtl_lot_no_typ, p.columnDtl_sublot_mng_typ, p.columnDtl_sublot_no_typ, p.columnDtl_sno1_mng_typ, p.columnDtl_slo_sno1_flg, p.columnDtl_sno1_num_typ, p.columnDtl_sno2_mng_typ, p.columnDtl_slo_sno2_flg, p.columnDtl_sno2_num_typ, p.columnDtl_sno3_mng_typ, p.columnDtl_slo_sno3_flg, p.columnDtl_sno3_num_typ, p.columnDtl_sno4_mng_typ, p.columnDtl_slo_sno4_flg, p.columnDtl_sno4_num_typ, p.columnDtl_cntry_org_cd, p.columnDtl_cntry_org_nm, p.columnDtl_itm_bill_crryovr_times, p.columnDtl_slo_proc_flg, p.columnDtl_ver_flg, p.columnDtl_sls_upri_cng_flg, p.columnDtl_cst_itm_cd, p.columnDtl_cst_itm_nm, p.columnDtl_vmi_flg, p.columnDtl_iv_itm_nm, p.columnDtl_trd_cur_upri, p.columnDtl_wtax_rate, p.columnDtl_tax_cd, p.columnDtl_tax_nm, p.columnDtl_tax_rate, p.columnDtl_tax_typ, p.columnDtl_inc_tax_flg, p.columnDtl_trd_unit_conv_base_qty, p.columnDtl_trd_unit_conv_qty, p.columnDtl_trd_unit_qty, p.columnDtl_dscnt_rsn_cd, p.columnDtl_dscnt_rsn_nm, p.columnDtl_cost_upri, p.columnDtl_bill_crryovr_times, p.columnDtl_dest_cd1, p.columnDtl_dest_nm1, p.columnDtl_dest_cd2, p.columnDtl_dest_nm2, p.columnDtl_dest_cd3, p.columnDtl_dest_nm3, p.columnDtl_dlv_rqst_dt, p.columnDtl_dlv_rqst_hm, p.columnDtl_ship_rqst_dt, p.columnDtl_ship_rqst_hm, p.columnDtl_dlv_day_week_typ_nm, p.columnDtl_dlv_day_week_typ, p.columnDtl_via_dlv_typ_nm, p.columnDtl_via_dlv_typ, p.columnDtl_sls_cststk_flg, p.columnDtl_gd_nm, p.columnDtl_gd_cd, p.columnDtl_ship_schd_split_typ, p.columnDtl_alloc_scope_typ, p.columnDtl_alloc_typ, p.columnDtl_sls_upri_req_typ, p.columnDtl_def_ship_inst_typ, p.columnDtl_ship_inst_typ, p.columnDtl_ship_term_cd, p.columnDtl_ship_term_nm, p.columnDtl_def_proc_typ, p.columnDtl_proc_typ, p.columnDtl_dlv_cd, p.columnDtl_dlv_nm, p.columnDtl_dlv_sundry_flg, p.columnDtl_pri_prnt_flg, p.columnDtl_dlv_lg_grp_cd, p.columnDtl_dlv_lg_grp_nm, p.columnDtl_dlv_cntry_cd, p.columnDtl_dlv_cntry_nm, p.columnDtl_dlv_zip_cd, p.columnDtl_dlv_addr1, p.columnDtl_dlv_addr2, p.columnDtl_dlv_addr3, p.columnDtl_dlv_addr4, p.columnDtl_dlv_tel, p.columnDtl_dlv_fax, p.columnDtl_dlv_cntct_dpt, p.columnDtl_dlv_cntct_psn, p.columnDtl_prnt_lcl_cd, p.columnDtl_tdlv_req_flg, p.columnDtl_tdlv_cd, p.columnDtl_tdlv_nm, p.columnDtl_tdlv_sundry_flg, p.columnDtl_tdlv_lg_grp_cd, p.columnDtl_tdlv_lg_grp_nm, p.columnDtl_tdlv_cntry_cd, p.columnDtl_tdlv_cntry_nm, p.columnDtl_tdlv_zip_cd, p.columnDtl_tdlv_addr1, p.columnDtl_tdlv_addr2, p.columnDtl_tdlv_addr3, p.columnDtl_tdlv_addr4, p.columnDtl_tdlv_tel, p.columnDtl_tdlv_fax, p.columnDtl_tdlv_cntct_dpt, p.columnDtl_tdlv_cntct_psn);
+		p.Dtl_itm_p_PPanel.columnItm_itm_sub1.setLinkBeans(p.columnDtl_itm_sub2, p.columnDtl_itm_sub3, p.columnDtl_itm_nm, p.columnDtl_stk_mng_typ, p.columnDtl_asset_mng_typ_nm, p.columnDtl_asset_mng_typ, p.columnDtl_sundry_itm_flg, p.columnDtl_dscnt_itm_flg, p.columnDtl_base_unit_cd, p.columnDtl_base_unit_nm, p.columnDtl_base_unit_dec_place, p.columnDtl_base_unit_rnd_typ, p.columnDtl_trd_unit_nm, p.columnDtl_trd_unit_cd, p.columnDtl_trd_unit_dec_place, p.columnDtl_lot_mng_typ, p.columnDtl_lot_no_typ, p.columnDtl_sublot_mng_typ, p.columnDtl_sublot_no_typ, p.columnDtl_sno1_mng_typ, p.columnDtl_slo_sno1_flg, p.columnDtl_sno1_num_typ, p.columnDtl_sno2_mng_typ, p.columnDtl_slo_sno2_flg, p.columnDtl_sno2_num_typ, p.columnDtl_sno3_mng_typ, p.columnDtl_slo_sno3_flg, p.columnDtl_sno3_num_typ, p.columnDtl_sno4_mng_typ, p.columnDtl_slo_sno4_flg, p.columnDtl_sno4_num_typ, p.columnDtl_cntry_org_cd, p.columnDtl_cntry_org_nm, p.columnDtl_itm_bill_crryovr_times, p.columnDtl_slo_proc_flg, p.columnDtl_ver_flg, p.columnDtl_sls_upri_cng_flg, p.columnDtl_cst_itm_cd, p.columnDtl_cst_itm_nm, p.columnDtl_vmi_flg, p.columnDtl_iv_itm_nm, p.columnDtl_trd_cur_upri, p.columnDtl_wtax_rate, p.columnDtl_tax_cd, p.columnDtl_tax_nm, p.columnDtl_tax_rate, p.columnDtl_tax_typ, p.columnDtl_inc_tax_flg, p.columnDtl_trd_unit_conv_base_qty, p.columnDtl_trd_unit_conv_qty, p.columnDtl_trd_unit_qty, p.columnDtl_dscnt_rsn_cd, p.columnDtl_dscnt_rsn_nm, p.columnDtl_cost_upri, p.columnDtl_bill_crryovr_times, p.columnDtl_dest_cd1, p.columnDtl_dest_nm1, p.columnDtl_dest_cd2, p.columnDtl_dest_nm2, p.columnDtl_dest_cd3, p.columnDtl_dest_nm3, p.columnDtl_dlv_rqst_dt, p.columnDtl_dlv_rqst_hm, p.columnDtl_ship_rqst_dt, p.columnDtl_ship_rqst_hm, p.columnDtl_dlv_day_week_typ_nm, p.columnDtl_dlv_day_week_typ, p.columnDtl_via_dlv_typ_nm, p.columnDtl_via_dlv_typ, p.columnDtl_sls_cststk_flg, p.columnDtl_gd_nm, p.columnDtl_gd_cd, p.columnDtl_ship_schd_split_typ, p.columnDtl_alloc_scope_typ, p.columnDtl_alloc_typ, p.columnDtl_sls_upri_req_typ, p.columnDtl_def_ship_inst_typ, p.columnDtl_ship_inst_typ, p.columnDtl_ship_term_cd, p.columnDtl_ship_term_nm, p.columnDtl_def_proc_typ, p.columnDtl_proc_typ, p.columnDtl_dlv_cd, p.columnDtl_dlv_nm, p.columnDtl_dlv_sundry_flg, p.columnDtl_pri_prnt_flg, p.columnDtl_dlv_lg_grp_cd, p.columnDtl_dlv_lg_grp_nm, p.columnDtl_dlv_cntry_cd, p.columnDtl_dlv_cntry_nm, p.columnDtl_dlv_zip_cd, p.columnDtl_dlv_addr1, p.columnDtl_dlv_addr2, p.columnDtl_dlv_addr3, p.columnDtl_dlv_addr4, p.columnDtl_dlv_tel, p.columnDtl_dlv_fax, p.columnDtl_dlv_cntct_dpt, p.columnDtl_dlv_cntct_psn, p.columnDtl_prnt_lcl_cd, p.columnDtl_tdlv_req_flg, p.columnDtl_tdlv_cd, p.columnDtl_tdlv_nm, p.columnDtl_tdlv_sundry_flg, p.columnDtl_tdlv_lg_grp_cd, p.columnDtl_tdlv_lg_grp_nm, p.columnDtl_tdlv_cntry_cd, p.columnDtl_tdlv_cntry_nm, p.columnDtl_tdlv_zip_cd, p.columnDtl_tdlv_addr1, p.columnDtl_tdlv_addr2, p.columnDtl_tdlv_addr3, p.columnDtl_tdlv_addr4, p.columnDtl_tdlv_tel, p.columnDtl_tdlv_fax, p.columnDtl_tdlv_cntct_dpt, p.columnDtl_tdlv_cntct_psn);
+		p.Dtl_itm_p_PPanel.columnItm_itm_sub2.setLinkBeans(p.columnDtl_itm_sub3, p.columnDtl_itm_nm, p.columnDtl_stk_mng_typ, p.columnDtl_asset_mng_typ_nm, p.columnDtl_asset_mng_typ, p.columnDtl_sundry_itm_flg, p.columnDtl_dscnt_itm_flg, p.columnDtl_base_unit_cd, p.columnDtl_base_unit_nm, p.columnDtl_base_unit_dec_place, p.columnDtl_base_unit_rnd_typ, p.columnDtl_trd_unit_nm, p.columnDtl_trd_unit_cd, p.columnDtl_trd_unit_dec_place, p.columnDtl_lot_mng_typ, p.columnDtl_lot_no_typ, p.columnDtl_sublot_mng_typ, p.columnDtl_sublot_no_typ, p.columnDtl_sno1_mng_typ, p.columnDtl_slo_sno1_flg, p.columnDtl_sno1_num_typ, p.columnDtl_sno2_mng_typ, p.columnDtl_slo_sno2_flg, p.columnDtl_sno2_num_typ, p.columnDtl_sno3_mng_typ, p.columnDtl_slo_sno3_flg, p.columnDtl_sno3_num_typ, p.columnDtl_sno4_mng_typ, p.columnDtl_slo_sno4_flg, p.columnDtl_sno4_num_typ, p.columnDtl_cntry_org_cd, p.columnDtl_cntry_org_nm, p.columnDtl_itm_bill_crryovr_times, p.columnDtl_slo_proc_flg, p.columnDtl_ver_flg, p.columnDtl_sls_upri_cng_flg, p.columnDtl_cst_itm_cd, p.columnDtl_cst_itm_nm, p.columnDtl_vmi_flg, p.columnDtl_iv_itm_nm, p.columnDtl_trd_cur_upri, p.columnDtl_wtax_rate, p.columnDtl_tax_cd, p.columnDtl_tax_nm, p.columnDtl_tax_rate, p.columnDtl_tax_typ, p.columnDtl_inc_tax_flg, p.columnDtl_trd_unit_conv_base_qty, p.columnDtl_trd_unit_conv_qty, p.columnDtl_trd_unit_qty, p.columnDtl_dscnt_rsn_cd, p.columnDtl_dscnt_rsn_nm, p.columnDtl_cost_upri, p.columnDtl_bill_crryovr_times, p.columnDtl_dest_cd1, p.columnDtl_dest_nm1, p.columnDtl_dest_cd2, p.columnDtl_dest_nm2, p.columnDtl_dest_cd3, p.columnDtl_dest_nm3, p.columnDtl_dlv_rqst_dt, p.columnDtl_dlv_rqst_hm, p.columnDtl_ship_rqst_dt, p.columnDtl_ship_rqst_hm, p.columnDtl_dlv_day_week_typ_nm, p.columnDtl_dlv_day_week_typ, p.columnDtl_via_dlv_typ_nm, p.columnDtl_via_dlv_typ, p.columnDtl_sls_cststk_flg, p.columnDtl_gd_nm, p.columnDtl_gd_cd, p.columnDtl_ship_schd_split_typ, p.columnDtl_alloc_scope_typ, p.columnDtl_alloc_typ, p.columnDtl_sls_upri_req_typ, p.columnDtl_def_ship_inst_typ, p.columnDtl_ship_inst_typ, p.columnDtl_ship_term_cd, p.columnDtl_ship_term_nm, p.columnDtl_def_proc_typ, p.columnDtl_proc_typ, p.columnDtl_dlv_cd, p.columnDtl_dlv_nm, p.columnDtl_dlv_sundry_flg, p.columnDtl_pri_prnt_flg, p.columnDtl_dlv_lg_grp_cd, p.columnDtl_dlv_lg_grp_nm, p.columnDtl_dlv_cntry_cd, p.columnDtl_dlv_cntry_nm, p.columnDtl_dlv_zip_cd, p.columnDtl_dlv_addr1, p.columnDtl_dlv_addr2, p.columnDtl_dlv_addr3, p.columnDtl_dlv_addr4, p.columnDtl_dlv_tel, p.columnDtl_dlv_fax, p.columnDtl_dlv_cntct_dpt, p.columnDtl_dlv_cntct_psn, p.columnDtl_prnt_lcl_cd, p.columnDtl_tdlv_req_flg, p.columnDtl_tdlv_cd, p.columnDtl_tdlv_nm, p.columnDtl_tdlv_sundry_flg, p.columnDtl_tdlv_lg_grp_cd, p.columnDtl_tdlv_lg_grp_nm, p.columnDtl_tdlv_cntry_cd, p.columnDtl_tdlv_cntry_nm, p.columnDtl_tdlv_zip_cd, p.columnDtl_tdlv_addr1, p.columnDtl_tdlv_addr2, p.columnDtl_tdlv_addr3, p.columnDtl_tdlv_addr4, p.columnDtl_tdlv_tel, p.columnDtl_tdlv_fax, p.columnDtl_tdlv_cntct_dpt, p.columnDtl_tdlv_cntct_psn);
+		p.Dtl_itm_p_PPanel.columnItm_itm_sub3.setLinkBeans(p.columnDtl_itm_nm, p.columnDtl_stk_mng_typ, p.columnDtl_asset_mng_typ_nm, p.columnDtl_asset_mng_typ, p.columnDtl_sundry_itm_flg, p.columnDtl_dscnt_itm_flg, p.columnDtl_base_unit_cd, p.columnDtl_base_unit_nm, p.columnDtl_base_unit_dec_place, p.columnDtl_base_unit_rnd_typ, p.columnDtl_trd_unit_nm, p.columnDtl_trd_unit_cd, p.columnDtl_trd_unit_dec_place, p.columnDtl_lot_mng_typ, p.columnDtl_lot_no_typ, p.columnDtl_sublot_mng_typ, p.columnDtl_sublot_no_typ, p.columnDtl_sno1_mng_typ, p.columnDtl_slo_sno1_flg, p.columnDtl_sno1_num_typ, p.columnDtl_sno2_mng_typ, p.columnDtl_slo_sno2_flg, p.columnDtl_sno2_num_typ, p.columnDtl_sno3_mng_typ, p.columnDtl_slo_sno3_flg, p.columnDtl_sno3_num_typ, p.columnDtl_sno4_mng_typ, p.columnDtl_slo_sno4_flg, p.columnDtl_sno4_num_typ, p.columnDtl_cntry_org_cd, p.columnDtl_cntry_org_nm, p.columnDtl_itm_bill_crryovr_times, p.columnDtl_slo_proc_flg, p.columnDtl_ver_flg, p.columnDtl_sls_upri_cng_flg, p.columnDtl_cst_itm_cd, p.columnDtl_cst_itm_nm, p.columnDtl_vmi_flg, p.columnDtl_iv_itm_nm, p.columnDtl_trd_cur_upri, p.columnDtl_wtax_rate, p.columnDtl_tax_cd, p.columnDtl_tax_nm, p.columnDtl_tax_rate, p.columnDtl_tax_typ, p.columnDtl_inc_tax_flg, p.columnDtl_trd_unit_conv_base_qty, p.columnDtl_trd_unit_conv_qty, p.columnDtl_trd_unit_qty, p.columnDtl_dscnt_rsn_cd, p.columnDtl_dscnt_rsn_nm, p.columnDtl_cost_upri, p.columnDtl_bill_crryovr_times, p.columnDtl_dest_cd1, p.columnDtl_dest_nm1, p.columnDtl_dest_cd2, p.columnDtl_dest_nm2, p.columnDtl_dest_cd3, p.columnDtl_dest_nm3, p.columnDtl_dlv_rqst_dt, p.columnDtl_dlv_rqst_hm, p.columnDtl_ship_rqst_dt, p.columnDtl_ship_rqst_hm, p.columnDtl_dlv_day_week_typ_nm, p.columnDtl_dlv_day_week_typ, p.columnDtl_via_dlv_typ_nm, p.columnDtl_via_dlv_typ, p.columnDtl_sls_cststk_flg, p.columnDtl_gd_nm, p.columnDtl_gd_cd, p.columnDtl_ship_schd_split_typ, p.columnDtl_alloc_scope_typ, p.columnDtl_alloc_typ, p.columnDtl_sls_upri_req_typ, p.columnDtl_def_ship_inst_typ, p.columnDtl_ship_inst_typ, p.columnDtl_ship_term_cd, p.columnDtl_ship_term_nm, p.columnDtl_def_proc_typ, p.columnDtl_proc_typ, p.columnDtl_dlv_cd, p.columnDtl_dlv_nm, p.columnDtl_dlv_sundry_flg, p.columnDtl_pri_prnt_flg, p.columnDtl_dlv_lg_grp_cd, p.columnDtl_dlv_lg_grp_nm, p.columnDtl_dlv_cntry_cd, p.columnDtl_dlv_cntry_nm, p.columnDtl_dlv_zip_cd, p.columnDtl_dlv_addr1, p.columnDtl_dlv_addr2, p.columnDtl_dlv_addr3, p.columnDtl_dlv_addr4, p.columnDtl_dlv_tel, p.columnDtl_dlv_fax, p.columnDtl_dlv_cntct_dpt, p.columnDtl_dlv_cntct_psn, p.columnDtl_prnt_lcl_cd, p.columnDtl_tdlv_req_flg, p.columnDtl_tdlv_cd, p.columnDtl_tdlv_nm, p.columnDtl_tdlv_sundry_flg, p.columnDtl_tdlv_lg_grp_cd, p.columnDtl_tdlv_lg_grp_nm, p.columnDtl_tdlv_cntry_cd, p.columnDtl_tdlv_cntry_nm, p.columnDtl_tdlv_zip_cd, p.columnDtl_tdlv_addr1, p.columnDtl_tdlv_addr2, p.columnDtl_tdlv_addr3, p.columnDtl_tdlv_addr4, p.columnDtl_tdlv_tel, p.columnDtl_tdlv_fax, p.columnDtl_tdlv_cntct_dpt, p.columnDtl_tdlv_cntct_psn);
 		p.columnDtl_sundry_itm_flg.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.sundry_itm_flg_META);
 		p.DtlTable.addColumnConfig(p.columnDtl_sundry_itm_flg);
 		p.columnDtl_iv_itm_nm.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.iv_itm_nm_META);
@@ -13628,18 +10876,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.DtlTable.addColumnConfig(p.columnDtl_cntry_org_nm);
 		p.columnDtl_vmi_flg.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.vmi_flg_META);
 		p.DtlTable.addColumnConfig(p.columnDtl_vmi_flg);
-		p.columnDtl_list_pri.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.list_pri_META);
-		p.DtlTable.addColumnConfig(p.columnDtl_list_pri);
-		p.columnDtl_wl_sale_upri.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.wl_sale_upri_META);
-		p.DtlTable.addColumnConfig(p.columnDtl_wl_sale_upri);
-		p.columnDtl_upri_typ.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.upri_typ_META);
-		p.DtlTable.addColumnConfig(p.columnDtl_upri_typ);
-		p.columnDtl_upri_typ_nm.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.upri_typ_nm_META);
-		p.DtlTable.addColumnConfig(p.columnDtl_upri_typ_nm);
-		p.columnDtl_upri_rate.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.upri_rate_META);
-		p.DtlTable.addColumnConfig(p.columnDtl_upri_rate);
-		p.columnDtl_dscnt_amt.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.dscnt_amt_META);
-		p.DtlTable.addColumnConfig(p.columnDtl_dscnt_amt);
 		p.columnDtl_trd_unit_cd.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.trd_unit_cd_META);
 		p.columnDtl_trd_unit_cd.addLinkBeans(p.columnDtl_trd_unit_nm,p.columnDtl_trd_unit_dec_place,p.columnDtl_trd_unit_conv_base_qty,p.columnDtl_trd_unit_conv_qty);
 		p.DtlTable.addColumnConfig(p.columnDtl_trd_unit_cd);
@@ -13661,12 +10897,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.DtlTable.addTable(p.Dtl_trd_cur_upri_amt_p_PPanel.TrdUpriAmtTable);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_tax_cd.setLinkBeans(p.columnDtl_tax_nm, p.columnDtl_tax_rate, p.columnDtl_tax_typ, p.columnDtl_inc_tax_flg);
 		p.Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_dscnt_rsn_cd.setLinkBeans(p.columnDtl_dscnt_rsn_nm);
-		p.DtlTable.addTable(p.Dtl_dlv_rqst_dt_p_PPanel.YmdHmTable);
-		p.columnDtl_dlv_day_week_typ.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.dlv_day_week_typ_META);
-		p.DtlTable.addColumnConfig(p.columnDtl_dlv_day_week_typ);
-		p.columnDtl_dlv_day_week_typ_nm.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.dlv_day_week_typ_nm_META);
-		p.columnDtl_dlv_day_week_typ_nm.addLinkBeans(p.columnDtl_dlv_day_week_typ);
-		p.DtlTable.addColumnConfig(p.columnDtl_dlv_day_week_typ_nm);
 		p.DtlTable.addTable(p.Dtl_cost_upri_p_PPanel.UpriTable);
 		p.DtlTable.addTable(p.Dtl_cost_amt_p_PPanel.AmtTable);
 		p.DtlTable.addTable(p.Dtl_iv_upri_p_PPanel.UpriTable);
@@ -13697,6 +10927,12 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_set_itm_grp_no.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.set_itm_grp_no_META);
 		p.DtlTable.addColumnConfig(p.columnDtl_set_itm_grp_no);
 		p.DtlTable.addTable(p.Dtl_ship_rqst_dt_p_PPanel.YmdHmTable);
+		p.DtlTable.addTable(p.Dtl_dlv_rqst_dt_p_PPanel.YmdHmTable);
+		p.columnDtl_dlv_day_week_typ.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.dlv_day_week_typ_META);
+		p.DtlTable.addColumnConfig(p.columnDtl_dlv_day_week_typ);
+		p.columnDtl_dlv_day_week_typ_nm.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.dlv_day_week_typ_nm_META);
+		p.columnDtl_dlv_day_week_typ_nm.addLinkBeans(p.columnDtl_dlv_day_week_typ);
+		p.DtlTable.addColumnConfig(p.columnDtl_dlv_day_week_typ_nm);
 		p.columnDtl_sls_schd_dt.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.sls_schd_dt_META);
 		p.columnDtl_sls_schd_dt.setFormatID(mcframe.commonMA.meta.MA_META.DT_FORMAT);
 		p.DtlTable.addColumnConfig(p.columnDtl_sls_schd_dt);
@@ -13918,16 +11154,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		p.columnDtl_disp_seq.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.disp_seq_META);
 		p.DtlTable.addColumnConfig(p.columnDtl_disp_seq);
 		p.DtlTable.addTable(p.Dtl_old_trd_cur_upri_p_PPanel.UpriTable);
-		p.columnDtl_mst_memo1.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.mst_memo1_META);
-		p.DtlTable.addColumnConfig(p.columnDtl_mst_memo1);
-		p.columnDtl_mst_memo2.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.mst_memo2_META);
-		p.DtlTable.addColumnConfig(p.columnDtl_mst_memo2);
-		p.columnDtl_mst_memo3.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.mst_memo3_META);
-		p.DtlTable.addColumnConfig(p.columnDtl_mst_memo3);
-		p.columnDtl_mst_memo4.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.mst_memo4_META);
-		p.DtlTable.addColumnConfig(p.columnDtl_mst_memo4);
-		p.columnDtl_mst_memo5.setMeta(mcframe.clientMSBB.MSBBP1210.DtlR.mst_memo5_META);
-		p.DtlTable.addColumnConfig(p.columnDtl_mst_memo5);
 	}
 
 	/**
@@ -13940,8 +11166,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		Hdr_trd_cd.getListConfig().setPutter(getHdr_trd_cd_ListPutter());
 		Hdr_slo_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
 		Hdr_slo_typ.getListConfig().setPutter(getHdr_slo_typ_ListPutter());
-		Hdr_dlv_p_PPanel.SloDlv_bp_cd.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_dlv_p_PPanel.SloDlv_bp_cd.getListConfig().setPutter(getHdr_dlv_p_PPanel_SloDlv_bp_cd_ListPutter());
+		Hdr_dlv_p_PPanel.Dlv_bp_cd.getListConfig().setPutter(getHdr_dlv_p_PPanel_Dlv_bp_cd_ListPutter());
 		Hdr_dest_cd1.getListConfig().setPutter(getHdr_dest_cd1_ListPutter());
 		Hdr_dest_cd2.getListConfig().setPutter(getHdr_dest_cd2_ListPutter());
 		Hdr_dest_cd3.getListConfig().setPutter(getHdr_dest_cd3_ListPutter());
@@ -13978,42 +11203,8 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		Hdr_tterm_cd3.getListConfig().setPutter(getHdr_tterm_cd3_ListPutter());
 		Hdr_can_rsn_cd.setListVisibleColumn(MCListLogic.getViewColumnName());
 		Hdr_can_rsn_cd.getListConfig().setPutter(getHdr_can_rsn_cd_ListPutter());
-		Hdr_ins_func_nm.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_ins_func_nm.getListConfig().setPutter(getHdr_ins_func_nm_ListPutter());
 		Hdr_dlv_day_week_typ_nm.setListVisibleColumn(MCListLogic.getViewColumnName());
 		Hdr_dlv_day_week_typ_nm.getListConfig().setPutter(getHdr_dlv_day_week_typ_nm_ListPutter());
-		Hdr_frc_rsn_cd.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_frc_rsn_cd.getListConfig().setPutter(getHdr_frc_rsn_cd_ListPutter());
-		Hdr_sls_cond_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_sls_cond_typ.getListConfig().setPutter(getHdr_sls_cond_typ_ListPutter());
-		Hdr_slo_num_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_slo_num_typ.getListConfig().setPutter(getHdr_slo_num_typ_ListPutter());
-		Hdr_ship_sp_instr_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_ship_sp_instr_typ.getListConfig().setPutter(getHdr_ship_sp_instr_typ_ListPutter());
-		Hdr_spec_dlv_note_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_spec_dlv_note_typ.getListConfig().setPutter(getHdr_spec_dlv_note_typ_ListPutter());
-		Hdr_wit_insp_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_wit_insp_typ.getListConfig().setPutter(getHdr_wit_insp_typ_ListPutter());
-		Hdr_equip_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_equip_typ.getListConfig().setPutter(getHdr_equip_typ_ListPutter());
-		Hdr_spec_doc_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_spec_doc_typ.getListConfig().setPutter(getHdr_spec_doc_typ_ListPutter());
-		Hdr_model_jp_en_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_model_jp_en_typ.getListConfig().setPutter(getHdr_model_jp_en_typ_ListPutter());
-		Hdr_insp_rep_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_insp_rep_typ.getListConfig().setPutter(getHdr_insp_rep_typ_ListPutter());
-		Hdr_cons_draw_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_cons_draw_typ.getListConfig().setPutter(getHdr_cons_draw_typ_ListPutter());
-		Hdr_const_draw_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_const_draw_typ.getListConfig().setPutter(getHdr_const_draw_typ_ListPutter());
-		Hdr_comp_draw_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_comp_draw_typ.getListConfig().setPutter(getHdr_comp_draw_typ_ListPutter());
-		Hdr_inst_manual_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_inst_manual_typ.getListConfig().setPutter(getHdr_inst_manual_typ_ListPutter());
-		Hdr_aprv_draw_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_aprv_draw_typ.getListConfig().setPutter(getHdr_aprv_draw_typ_ListPutter());
-		Hdr_jip_slo_typ.setListVisibleColumn(MCListLogic.getViewColumnName());
-		Hdr_jip_slo_typ.getListConfig().setPutter(getHdr_jip_slo_typ_ListPutter());
 		columnDtl_cst_itm_cd.getListConfig().setPutter(getDtl_cst_itm_cd_ListPutter());
 		Dtl_itm_p_PPanel.columnItm_itm_cd.getListConfig().setPutter(getDtl_itm_p_PPanel_columnItm_itm_cd_ListPutter());
 		Dtl_itm_p_PPanel.columnItm_itm_sub1.setListVisibleColumn(MCListLogic.getViewColumnName());
@@ -14030,10 +11221,10 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_tax_cd.getListConfig().setPutter(getDtl_trd_cur_upri_amt_p_PPanel_columnTrdUpriAmt_tax_cd_ListPutter());
 		Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_dscnt_rsn_cd.setListVisibleColumn(MCListLogic.getViewColumnName());
 		Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_dscnt_rsn_cd.getListConfig().setPutter(getDtl_trd_cur_upri_amt_p_PPanel_columnTrdUpriAmt_dscnt_rsn_cd_ListPutter());
-		columnDtl_dlv_day_week_typ_nm.setListVisibleColumn(MCListLogic.getViewColumnName());
-		columnDtl_dlv_day_week_typ_nm.getListConfig().setPutter(getDtl_dlv_day_week_typ_nm_ListPutter());
 		columnDtl_gd_cd.setListVisibleColumn(MCListLogic.getViewColumnName());
 		columnDtl_gd_cd.getListConfig().setPutter(getDtl_gd_cd_ListPutter());
+		columnDtl_dlv_day_week_typ_nm.setListVisibleColumn(MCListLogic.getViewColumnName());
+		columnDtl_dlv_day_week_typ_nm.getListConfig().setPutter(getDtl_dlv_day_week_typ_nm_ListPutter());
 		Dtl_dlv_p_PPanel.columnDlv_bp_cd.setListVisibleColumn(MCListLogic.getViewColumnName());
 		Dtl_dlv_p_PPanel.columnDlv_bp_cd.getListConfig().setPutter(getDtl_dlv_p_PPanel_columnDlv_bp_cd_ListPutter());
 		columnDtl_dest_cd1.getListConfig().setPutter(getDtl_dest_cd1_ListPutter());
@@ -14243,7 +11434,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 */
 	protected MCListPutter createHdr_trd_cd_ListPutter(MCLinkBeans compo, String... columns) {
 		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0030.SloTrd");
+		lp.setListLogicId("MA.MAUAP0010.Trd");
 		return lp;
 	}
 	 
@@ -14257,11 +11448,11 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 	 
 	/**
-	 * [Hdr_dlv_p_PPanel_SloDlv_bp_cd_ListPutter]の作成
+	 * [Hdr_dlv_p_PPanel_Dlv_bp_cd_ListPutter]の作成
 	 */
-	protected MCListPutter createHdr_dlv_p_PPanel_SloDlv_bp_cd_ListPutter(MCLinkBeans compo, String... columns) {
+	protected MCListPutter createHdr_dlv_p_PPanel_Dlv_bp_cd_ListPutter(MCLinkBeans compo, String... columns) {
 		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0030.SloDlv");
+		lp.setListLogicId("MA.MAUAP0010.Bp");
 		return lp;
 	}
 
@@ -14315,7 +11506,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 */
 	protected MCListPutter createHdr_cst_cd_ListPutter(MCLinkBeans compo, String... columns) {
 		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0030.SloBp");
+		lp.setListLogicId("MA.MAUAP0010.Bp");
 		return lp;
 	}
 	 
@@ -14455,164 +11646,11 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 	 
 	/**
-	 * [Hdr_ins_func_nm_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_ins_func_nm_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("");
-		return lp;
-	}
-	 
-	/**
 	 * [Hdr_dlv_day_week_typ_nm_ListPutter]の作成
 	 */
 	protected MCListPutter createHdr_dlv_day_week_typ_nm_ListPutter(MCLinkBeans compo, String... columns) {
 		MCListPutter lp = new MCListPutter(compo, columns);
 		lp.setListLogicId("MA.MAUAP0010.DayWeekTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_frc_rsn_cd_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_frc_rsn_cd_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.FreeRsnTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_sls_cond_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_sls_cond_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.SlsCondTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_slo_num_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_slo_num_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.SloNoTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_ship_sp_instr_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_ship_sp_instr_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.ShipSpclInstTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_spec_dlv_note_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_spec_dlv_note_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.SpecDlvNoteTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_wit_insp_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_wit_insp_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.WitInspTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_equip_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_equip_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.EquipTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_spec_doc_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_spec_doc_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.SpecDocTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_model_jp_en_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_model_jp_en_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.ModelJpEnTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_insp_rep_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_insp_rep_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.InspRepTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_cons_draw_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_cons_draw_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.ConsDrawTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_const_draw_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_const_draw_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.ConstDrawTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_comp_draw_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_comp_draw_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.CompDrawTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_inst_manual_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_inst_manual_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.InstManualTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_aprv_draw_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_aprv_draw_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.AprvDrawTyp");
-		return lp;
-	}
-	 
-	/**
-	 * [Hdr_jip_slo_typ_ListPutter]の作成
-	 */
-	protected MCListPutter createHdr_jip_slo_typ_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MS.MSUAP0010.JipSloTyp");
 		return lp;
 	}
 	 
@@ -14698,20 +11736,20 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl_dlv_day_week_typ_nm_ListPutter]の作成
-	 */
-	protected MCListPutter createDtl_dlv_day_week_typ_nm_ListPutter(MCLinkBeans compo, String... columns) {
-		MCListPutter lp = new MCListPutter(compo, columns);
-		lp.setListLogicId("MA.MAUAP0010.DayWeekTyp");
-		return lp;
-	}
-	 
-	/**
 	 * [Dtl_gd_cd_ListPutter]の作成
 	 */
 	protected MCListPutter createDtl_gd_cd_ListPutter(MCLinkBeans compo, String... columns) {
 		MCListPutter lp = new MCListPutter(compo, columns);
 		lp.setListLogicId("MS.MSUAP0030.CstSloStkGd");
+		return lp;
+	}
+	 
+	/**
+	 * [Dtl_dlv_day_week_typ_nm_ListPutter]の作成
+	 */
+	protected MCListPutter createDtl_dlv_day_week_typ_nm_ListPutter(MCLinkBeans compo, String... columns) {
+		MCListPutter lp = new MCListPutter(compo, columns);
+		lp.setListLogicId("MA.MAUAP0010.DayWeekTyp");
 		return lp;
 	}
 	 
@@ -14923,7 +11961,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if(combo == Cnd_srch_tgt_typ_nm) return getCnd_srch_tgt_typ_nm(row, info);
 		if(combo == Hdr_trd_cd) return getHdr_trd_cd(row, info);
 		if(combo == Hdr_slo_typ) return getHdr_slo_typ(row, info);
-		if(combo == Hdr_dlv_p_PPanel.SloDlv_bp_cd) return getHdr_dlv_p_PPanel_SloDlv_bp_cd(row, info);
+		if(combo == Hdr_dlv_p_PPanel.Dlv_bp_cd) return getHdr_dlv_p_PPanel_Dlv_bp_cd(row, info);
 		if(combo == Hdr_dest_cd1) return getHdr_dest_cd1(row, info);
 		if(combo == Hdr_dest_cd2) return getHdr_dest_cd2(row, info);
 		if(combo == Hdr_dest_cd3) return getHdr_dest_cd3(row, info);
@@ -14945,28 +11983,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if(combo == Hdr_tterm_cd2) return getHdr_tterm_cd2(row, info);
 		if(combo == Hdr_tterm_cd3) return getHdr_tterm_cd3(row, info);
 		if(combo == Hdr_can_rsn_cd) return getHdr_can_rsn_cd(row, info);
-		if(combo == Hdr_ins_func_nm) return getHdr_ins_func_nm(row, info);
 		if(combo == Hdr_dlv_day_week_typ_nm) return getHdr_dlv_day_week_typ_nm(row, info);
-		if(combo == Hdr_frc_rsn_cd) return getHdr_frc_rsn_cd(row, info);
-		if(combo == Hdr_sls_cond_typ) return getHdr_sls_cond_typ(row, info);
-		if(combo == Hdr_par_itm_p_PPanel.Itm_itm_cd) return getHdr_par_itm_p_PPanel_Itm_itm_cd(row, info);
-		if(combo == Hdr_par_itm_p_PPanel.Itm_itm_sub1) return getHdr_par_itm_p_PPanel_Itm_itm_sub1(row, info);
-		if(combo == Hdr_par_itm_p_PPanel.Itm_itm_sub2) return getHdr_par_itm_p_PPanel_Itm_itm_sub2(row, info);
-		if(combo == Hdr_par_itm_p_PPanel.Itm_itm_sub3) return getHdr_par_itm_p_PPanel_Itm_itm_sub3(row, info);
-		if(combo == Hdr_slo_num_typ) return getHdr_slo_num_typ(row, info);
-		if(combo == Hdr_ship_sp_instr_typ) return getHdr_ship_sp_instr_typ(row, info);
-		if(combo == Hdr_spec_dlv_note_typ) return getHdr_spec_dlv_note_typ(row, info);
-		if(combo == Hdr_wit_insp_typ) return getHdr_wit_insp_typ(row, info);
-		if(combo == Hdr_equip_typ) return getHdr_equip_typ(row, info);
-		if(combo == Hdr_spec_doc_typ) return getHdr_spec_doc_typ(row, info);
-		if(combo == Hdr_model_jp_en_typ) return getHdr_model_jp_en_typ(row, info);
-		if(combo == Hdr_insp_rep_typ) return getHdr_insp_rep_typ(row, info);
-		if(combo == Hdr_cons_draw_typ) return getHdr_cons_draw_typ(row, info);
-		if(combo == Hdr_const_draw_typ) return getHdr_const_draw_typ(row, info);
-		if(combo == Hdr_comp_draw_typ) return getHdr_comp_draw_typ(row, info);
-		if(combo == Hdr_inst_manual_typ) return getHdr_inst_manual_typ(row, info);
-		if(combo == Hdr_aprv_draw_typ) return getHdr_aprv_draw_typ(row, info);
-		if(combo == Hdr_jip_slo_typ) return getHdr_jip_slo_typ(row, info);
 		if(combo == columnDtl_cst_itm_cd) return getDtl_cst_itm_cd(row, info);
 		if(combo == Dtl_itm_p_PPanel.columnItm_itm_cd) return getDtl_itm_p_PPanel_columnItm_itm_cd(row, info);
 		if(combo == Dtl_itm_p_PPanel.columnItm_itm_sub1) return getDtl_itm_p_PPanel_columnItm_itm_sub1(row, info);
@@ -14976,8 +11993,8 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if(combo == columnDtl_trd_unit_cd) return getDtl_trd_unit_cd(row, info);
 		if(combo == Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_tax_cd) return getDtl_trd_cur_upri_amt_p_PPanel_columnTrdUpriAmt_tax_cd(row, info);
 		if(combo == Dtl_trd_cur_upri_amt_p_PPanel.columnTrdUpriAmt_dscnt_rsn_cd) return getDtl_trd_cur_upri_amt_p_PPanel_columnTrdUpriAmt_dscnt_rsn_cd(row, info);
-		if(combo == columnDtl_dlv_day_week_typ_nm) return getDtl_dlv_day_week_typ_nm(row, info);
 		if(combo == columnDtl_gd_cd) return getDtl_gd_cd(row, info);
+		if(combo == columnDtl_dlv_day_week_typ_nm) return getDtl_dlv_day_week_typ_nm(row, info);
 		if(combo == Dtl_dlv_p_PPanel.columnDlv_bp_cd) return getDtl_dlv_p_PPanel_columnDlv_bp_cd(row, info);
 		if(combo == columnDtl_dest_cd1) return getDtl_dest_cd1(row, info);
 		if(combo == columnDtl_dest_cd2) return getDtl_dest_cd2(row, info);
@@ -15012,14 +12029,11 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		super.doAPEvent(ap, info);
 		if (ap == Cnd_srch_slo) doCnd_srch_slo(info);
 		else if (ap == Cnd_srch_qtn) doCnd_srch_qtn(info);
-		else if (ap == Hdr_bom_exp_btn) doHdr_bom_exp_btn(info);
-		else if (ap == Hdr_exp_match_btn) doHdr_exp_match_btn(info);
 		else if (ap == Btn_open_MSBBP1230) doBtn_open_MSBBP1230(info);
 		else if (ap == Btn_sprt) doBtn_sprt(info);
 		else if (ap == Btn_radd) doBtn_radd(info);
 		else if (ap == Btn_rdel) doBtn_rdel(info);
 		else if (ap == Btn_rcopy) doBtn_rcopy(info);
-		else if (ap == Btn_par_ship) doBtn_par_ship(info);
 		else if (ap == Btn_ins) doBtn_ins(info);
 		else if (ap == Btn_upd) doBtn_upd(info);
 		else if (ap == Btn_del) doBtn_del(info);
@@ -15034,16 +12048,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [Cnd]パネルの[srch_qtn]ボタンが押下されたときに呼び出されます。
 	 */
 	abstract public void doCnd_srch_qtn(MCEventInfo info);
-
-	/**
-	 * [Hdr]パネルの[bom_exp_btn]ボタンが押下されたときに呼び出されます。
-	 */
-	abstract public void doHdr_bom_exp_btn(MCEventInfo info);
-
-	/**
-	 * [Hdr]パネルの[exp_match_btn]ボタンが押下されたときに呼び出されます。
-	 */
-	abstract public void doHdr_exp_match_btn(MCEventInfo info);
 
 	/**
 	 * [Btn]パネルの[open_MSBBP1230]ボタンが押下されたときに呼び出されます。
@@ -15069,11 +12073,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * [Btn]パネルの[rcopy]ボタンが押下されたときに呼び出されます。
 	 */
 	abstract public void doBtn_rcopy(MCEventInfo info);
-
-	/**
-	 * [Btn]パネルの[par_ship]ボタンが押下されたときに呼び出されます。
-	 */
-	abstract public void doBtn_par_ship(MCEventInfo info);
 
 	/**
 	 * [Btn]パネルの[ins]ボタンが押下されたときに呼び出されます。
@@ -15109,15 +12108,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if (vc == Cnd_srch_tgt_no) return doCnd_srch_tgt_no_VC(info);
 		if (vc == Cnd_srch_tgt_rev) return doCnd_srch_tgt_rev_VC(info);
 		if (vc == Cnd_latest_flg) return doCnd_latest_flg_VC(info);
-		if (vc == Hdr_addon_wrk_no) return doHdr_addon_wrk_no_VC(info);
-		if (vc == Hdr_slo_no) return doHdr_slo_no_VC(info);
-		if (vc == Hdr_slo_rev) return doHdr_slo_rev_VC(info);
-		if (vc == Hdr_latest_flg) return doHdr_latest_flg_VC(info);
 		if (vc == Hdr_trd_cd) return doHdr_trd_cd_VC(info);
 		if (vc == Hdr_trd_nm) return doHdr_trd_nm_VC(info);
 		if (vc == Hdr_trd_ptn_typ) return doHdr_trd_ptn_typ_VC(info);
 		if (vc == Hdr_srch_tgt_no) return doHdr_srch_tgt_no_VC(info);
-		if (vc == Hdr_slo_aprv_dt) return doHdr_slo_aprv_dt_VC(info);
+		if (vc == Hdr_slo_no) return doHdr_slo_no_VC(info);
+		if (vc == Hdr_slo_rev) return doHdr_slo_rev_VC(info);
+		if (vc == Hdr_latest_flg) return doHdr_latest_flg_VC(info);
 		if (vc == Hdr_slo_dt) return doHdr_slo_dt_VC(info);
 		if (vc == Hdr_slo_typ) return doHdr_slo_typ_VC(info);
 		if (vc == Hdr_slo_typ_nm) return doHdr_slo_typ_nm_VC(info);
@@ -15181,7 +12178,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if (vc == Hdr_qtn_no) return doHdr_qtn_no_VC(info);
 		if (vc == Hdr_qtn_rev) return doHdr_qtn_rev_VC(info);
 		if (vc == Hdr_prof_rate) return doHdr_prof_rate_VC(info);
-		if (vc == Hdr_trd_cur_amt_no_dscnt) return doHdr_trd_cur_amt_no_dscnt_VC(info);
 		if (vc == Hdr_assort_typ) return doHdr_assort_typ_VC(info);
 		if (vc == Hdr_assort_typ_nm) return doHdr_assort_typ_nm_VC(info);
 		if (vc == Hdr_adv_ship_ctrl_typ) return doHdr_adv_ship_ctrl_typ_VC(info);
@@ -15247,89 +12243,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if (vc == Hdr_upd_srv_req_no) return doHdr_upd_srv_req_no_VC(info);
 		if (vc == Hdr_dlv_day_week_typ) return doHdr_dlv_day_week_typ_VC(info);
 		if (vc == Hdr_dlv_day_week_typ_nm) return doHdr_dlv_day_week_typ_nm_VC(info);
-		if (vc == Hdr_frc_rsn_cd) return doHdr_frc_rsn_cd_VC(info);
-		if (vc == Hdr_frc_rsn_cd_nm) return doHdr_frc_rsn_cd_nm_VC(info);
-		if (vc == Hdr_sls_cond_typ) return doHdr_sls_cond_typ_VC(info);
-		if (vc == Hdr_sales_cond_nm) return doHdr_sales_cond_nm_VC(info);
-		if (vc == Hdr_sls_dt) return doHdr_sls_dt_VC(info);
-		if (vc == Hdr_ship_prnt_no_cst_nm_flg) return doHdr_ship_prnt_no_cst_nm_flg_VC(info);
-		if (vc == Hdr_src_wrk_no) return doHdr_src_wrk_no_VC(info);
-		if (vc == Hdr_zoho_sls_schd_no) return doHdr_zoho_sls_schd_no_VC(info);
-		if (vc == Hdr_slo_last_sls_flg) return doHdr_slo_last_sls_flg_VC(info);
-		if (vc == Hdr_mst_memo1) return doHdr_mst_memo1_VC(info);
-		if (vc == Hdr_mst_memo2) return doHdr_mst_memo2_VC(info);
-		if (vc == Hdr_mst_memo3) return doHdr_mst_memo3_VC(info);
-		if (vc == Hdr_mst_memo4) return doHdr_mst_memo4_VC(info);
-		if (vc == Hdr_mst_memo5) return doHdr_mst_memo5_VC(info);
-		if (vc == Hdr_hdr_qty) return doHdr_hdr_qty_VC(info);
-		if (vc == Hdr_surv_line_qty) return doHdr_surv_line_qty_VC(info);
-		if (vc == Hdr_diameter) return doHdr_diameter_VC(info);
-		if (vc == Hdr_match_key) return doHdr_match_key_VC(info);
-		if (vc == Hdr_aprv_dt) return doHdr_aprv_dt_VC(info);
-		if (vc == Hdr_rcpt_no) return doHdr_rcpt_no_VC(info);
-		if (vc == Hdr_appl_doc_no) return doHdr_appl_doc_no_VC(info);
-		if (vc == Hdr_dlv_draw_no) return doHdr_dlv_draw_no_VC(info);
-		if (vc == Hdr_slo_num_typ) return doHdr_slo_num_typ_VC(info);
-		if (vc == Hdr_slo_num_typ_nm) return doHdr_slo_num_typ_nm_VC(info);
-		if (vc == Hdr_slo_num) return doHdr_slo_num_VC(info);
-		if (vc == Hdr_paint_clr) return doHdr_paint_clr_VC(info);
-		if (vc == Hdr_ship_sp_instr_typ) return doHdr_ship_sp_instr_typ_VC(info);
-		if (vc == Hdr_ship_sp_instr_typ_nm) return doHdr_ship_sp_instr_typ_nm_VC(info);
-		if (vc == Hdr_spec_dlv_note_typ) return doHdr_spec_dlv_note_typ_VC(info);
-		if (vc == Hdr_spec_dlv_note_typ_nm) return doHdr_spec_dlv_note_typ_nm_VC(info);
-		if (vc == Hdr_ord_dlv_dt) return doHdr_ord_dlv_dt_VC(info);
-		if (vc == Hdr_mrkt_cd) return doHdr_mrkt_cd_VC(info);
-		if (vc == Hdr_mrkt_nm) return doHdr_mrkt_nm_VC(info);
-		if (vc == Hdr_cntry_sign) return doHdr_cntry_sign_VC(info);
-		if (vc == Hdr_cntry_sign_nm) return doHdr_cntry_sign_nm_VC(info);
-		if (vc == Hdr_ves_natl) return doHdr_ves_natl_VC(info);
-		if (vc == Hdr_ves_natl_nm) return doHdr_ves_natl_nm_VC(info);
-		if (vc == Hdr_shipyard_cd) return doHdr_shipyard_cd_VC(info);
-		if (vc == Hdr_shipyard_nm) return doHdr_shipyard_nm_VC(info);
-		if (vc == Hdr_ves_no) return doHdr_ves_no_VC(info);
-		if (vc == Hdr_ves_nm) return doHdr_ves_nm_VC(info);
-		if (vc == Hdr_tonnage) return doHdr_tonnage_VC(info);
-		if (vc == Hdr_ves_typ) return doHdr_ves_typ_VC(info);
-		if (vc == Hdr_insp_std) return doHdr_insp_std_VC(info);
-		if (vc == Hdr_royalty_trg_amt) return doHdr_royalty_trg_amt_VC(info);
-		if (vc == Hdr_royalty_psppl) return doHdr_royalty_psppl_VC(info);
-		if (vc == Hdr_ins_loc_1) return doHdr_ins_loc_1_VC(info);
-		if (vc == Hdr_ins_loc_2) return doHdr_ins_loc_2_VC(info);
-		if (vc == Hdr_sfi_no) return doHdr_sfi_no_VC(info);
-		if (vc == Hdr_ps_sal_aft_dt) return doHdr_ps_sal_aft_dt_VC(info);
-		if (vc == Hdr_wit_insp_typ) return doHdr_wit_insp_typ_VC(info);
-		if (vc == Hdr_wit_insp_typ_nm) return doHdr_wit_insp_typ_nm_VC(info);
-		if (vc == Hdr_equip_typ) return doHdr_equip_typ_VC(info);
-		if (vc == Hdr_equip_typ_nm) return doHdr_equip_typ_nm_VC(info);
-		if (vc == Hdr_spec_doc_typ) return doHdr_spec_doc_typ_VC(info);
-		if (vc == Hdr_spec_doc_typ_nm) return doHdr_spec_doc_typ_nm_VC(info);
-		if (vc == Hdr_model_jp_en_typ) return doHdr_model_jp_en_typ_VC(info);
-		if (vc == Hdr_model_jp_en_typ_nm) return doHdr_model_jp_en_typ_nm_VC(info);
-		if (vc == Hdr_insp_rep_typ) return doHdr_insp_rep_typ_VC(info);
-		if (vc == Hdr_insp_rep_typ_nm) return doHdr_insp_rep_typ_nm_VC(info);
-		if (vc == Hdr_insp_rep_qty) return doHdr_insp_rep_qty_VC(info);
-		if (vc == Hdr_cons_draw_typ) return doHdr_cons_draw_typ_VC(info);
-		if (vc == Hdr_cons_draw_typ_nm) return doHdr_cons_draw_typ_nm_VC(info);
-		if (vc == Hdr_cons_draw_qty) return doHdr_cons_draw_qty_VC(info);
-		if (vc == Hdr_const_draw_typ) return doHdr_const_draw_typ_VC(info);
-		if (vc == Hdr_const_draw_typ_nm) return doHdr_const_draw_typ_nm_VC(info);
-		if (vc == Hdr_const_draw_qty) return doHdr_const_draw_qty_VC(info);
-		if (vc == Hdr_comp_draw_typ) return doHdr_comp_draw_typ_VC(info);
-		if (vc == Hdr_comp_draw_typ_nm) return doHdr_comp_draw_typ_nm_VC(info);
-		if (vc == Hdr_comp_draw_qty) return doHdr_comp_draw_qty_VC(info);
-		if (vc == Hdr_inst_manual_typ) return doHdr_inst_manual_typ_VC(info);
-		if (vc == Hdr_inst_manual_typ_nm) return doHdr_inst_manual_typ_nm_VC(info);
-		if (vc == Hdr_inst_manual_qty) return doHdr_inst_manual_qty_VC(info);
-		if (vc == Hdr_aprv_draw_typ) return doHdr_aprv_draw_typ_VC(info);
-		if (vc == Hdr_aprv_draw_typ_nm) return doHdr_aprv_draw_typ_nm_VC(info);
-		if (vc == Hdr_aprv_draw_qty) return doHdr_aprv_draw_qty_VC(info);
-		if (vc == Hdr_slo_cng_rsn) return doHdr_slo_cng_rsn_VC(info);
-		if (vc == Hdr_main_draw_no) return doHdr_main_draw_no_VC(info);
-		if (vc == Hdr_jip_slo_typ) return doHdr_jip_slo_typ_VC(info);
-		if (vc == Hdr_jip_slo_typ_nm) return doHdr_jip_slo_typ_nm_VC(info);
-		if (vc == Hdr_const_fnsh_amt) return doHdr_const_fnsh_amt_VC(info);
-		if (vc == Hdr_const_recv_no) return doHdr_const_recv_no_VC(info);
-		if (vc == Hdr_wrk_pj_nm) return doHdr_wrk_pj_nm_VC(info);
 		if (vc == columnDtl_abort_flg) return doDtl_abort_flg_VC(info);
 		if (vc == columnDtl_sls_sts_typ) return doDtl_sls_sts_typ_VC(info);
 		if (vc == columnDtl_sls_sts_typ_nm) return doDtl_sls_sts_typ_nm_VC(info);
@@ -15365,12 +12278,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if (vc == columnDtl_cntry_org_cd) return doDtl_cntry_org_cd_VC(info);
 		if (vc == columnDtl_cntry_org_nm) return doDtl_cntry_org_nm_VC(info);
 		if (vc == columnDtl_vmi_flg) return doDtl_vmi_flg_VC(info);
-		if (vc == columnDtl_list_pri) return doDtl_list_pri_VC(info);
-		if (vc == columnDtl_wl_sale_upri) return doDtl_wl_sale_upri_VC(info);
-		if (vc == columnDtl_upri_typ) return doDtl_upri_typ_VC(info);
-		if (vc == columnDtl_upri_typ_nm) return doDtl_upri_typ_nm_VC(info);
-		if (vc == columnDtl_upri_rate) return doDtl_upri_rate_VC(info);
-		if (vc == columnDtl_dscnt_amt) return doDtl_dscnt_amt_VC(info);
 		if (vc == columnDtl_trd_unit_cd) return doDtl_trd_unit_cd_VC(info);
 		if (vc == columnDtl_trd_unit_nm) return doDtl_trd_unit_nm_VC(info);
 		if (vc == columnDtl_trd_unit_dec_place) return doDtl_trd_unit_dec_place_VC(info);
@@ -15379,8 +12286,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if (vc == columnDtl_trd_unit_rnd_typ) return doDtl_trd_unit_rnd_typ_VC(info);
 		if (vc == columnDtl_sls_upri_cng_flg) return doDtl_sls_upri_cng_flg_VC(info);
 		if (vc == columnDtl_ver_flg) return doDtl_ver_flg_VC(info);
-		if (vc == columnDtl_dlv_day_week_typ) return doDtl_dlv_day_week_typ_VC(info);
-		if (vc == columnDtl_dlv_day_week_typ_nm) return doDtl_dlv_day_week_typ_nm_VC(info);
 		if (vc == columnDtl_prof_rate) return doDtl_prof_rate_VC(info);
 		if (vc == columnDtl_wtax_rate) return doDtl_wtax_rate_VC(info);
 		if (vc == columnDtl_bill_crryovr_times) return doDtl_bill_crryovr_times_VC(info);
@@ -15388,6 +12293,8 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if (vc == columnDtl_gd_nm) return doDtl_gd_nm_VC(info);
 		if (vc == columnDtl_sno_num_flg) return doDtl_sno_num_flg_VC(info);
 		if (vc == columnDtl_set_itm_grp_no) return doDtl_set_itm_grp_no_VC(info);
+		if (vc == columnDtl_dlv_day_week_typ) return doDtl_dlv_day_week_typ_VC(info);
+		if (vc == columnDtl_dlv_day_week_typ_nm) return doDtl_dlv_day_week_typ_nm_VC(info);
 		if (vc == columnDtl_sls_schd_dt) return doDtl_sls_schd_dt_VC(info);
 		if (vc == columnDtl_accpt_schd_dt) return doDtl_accpt_schd_dt_VC(info);
 		if (vc == columnDtl_ship_schd_split_flg) return doDtl_ship_schd_split_flg_VC(info);
@@ -15473,11 +12380,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		if (vc == columnDtl_base_unit_rnd_typ) return doDtl_base_unit_rnd_typ_VC(info);
 		if (vc == columnDtl_qtn_d_no) return doDtl_qtn_d_no_VC(info);
 		if (vc == columnDtl_disp_seq) return doDtl_disp_seq_VC(info);
-		if (vc == columnDtl_mst_memo1) return doDtl_mst_memo1_VC(info);
-		if (vc == columnDtl_mst_memo2) return doDtl_mst_memo2_VC(info);
-		if (vc == columnDtl_mst_memo3) return doDtl_mst_memo3_VC(info);
-		if (vc == columnDtl_mst_memo4) return doDtl_mst_memo4_VC(info);
-		if (vc == columnDtl_mst_memo5) return doDtl_mst_memo5_VC(info);
 		return true;
 	}
 
@@ -15562,46 +12464,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[addon_wrk_no]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_addon_wrk_no_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_no]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_slo_no_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_rev]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_slo_rev_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[latest_flg]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_latest_flg_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
 	 * [Hdr]パネルの[trd_cd]のValidationChangeイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -15642,12 +12504,32 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[slo_aprv_dt]のValidationChangeイベントが実行されたときに呼び出されます。
+	 * [Hdr]パネルの[slo_no]のValidationChangeイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
 	 * @return ValidationChangeイベントの結果
 	 */
-	public boolean doHdr_slo_aprv_dt_VC(MCEventInfo info){
+	public boolean doHdr_slo_no_VC(MCEventInfo info){
+		return true;
+	}
+
+	/**
+	 * [Hdr]パネルの[slo_rev]のValidationChangeイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 * @return ValidationChangeイベントの結果
+	 */
+	public boolean doHdr_slo_rev_VC(MCEventInfo info){
+		return true;
+	}
+
+	/**
+	 * [Hdr]パネルの[latest_flg]のValidationChangeイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 * @return ValidationChangeイベントの結果
+	 */
+	public boolean doHdr_latest_flg_VC(MCEventInfo info){
 		return true;
 	}
 
@@ -16278,16 +13160,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * @return ValidationChangeイベントの結果
 	 */
 	public boolean doHdr_prof_rate_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[trd_cur_amt_no_dscnt]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_trd_cur_amt_no_dscnt_VC(MCEventInfo info){
 		return true;
 	}
 
@@ -16942,836 +13814,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[frc_rsn_cd]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_frc_rsn_cd_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[frc_rsn_cd_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_frc_rsn_cd_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[sls_cond_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_sls_cond_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[sales_cond_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_sales_cond_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[sls_dt]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_sls_dt_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_prnt_no_cst_nm_flg]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_ship_prnt_no_cst_nm_flg_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[src_wrk_no]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_src_wrk_no_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[zoho_sls_schd_no]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_zoho_sls_schd_no_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_last_sls_flg]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_slo_last_sls_flg_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo1]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_mst_memo1_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo2]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_mst_memo2_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo3]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_mst_memo3_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo4]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_mst_memo4_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo5]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_mst_memo5_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[hdr_qty]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_hdr_qty_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[surv_line_qty]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_surv_line_qty_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[diameter]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_diameter_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[match_key]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_match_key_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_dt]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_aprv_dt_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[rcpt_no]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_rcpt_no_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[appl_doc_no]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_appl_doc_no_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[dlv_draw_no]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_dlv_draw_no_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_slo_num_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_slo_num_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_slo_num_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[paint_clr]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_paint_clr_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_sp_instr_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_ship_sp_instr_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_sp_instr_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_ship_sp_instr_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_dlv_note_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_spec_dlv_note_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_dlv_note_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_spec_dlv_note_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[ord_dlv_dt]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_ord_dlv_dt_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[mrkt_cd]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_mrkt_cd_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[mrkt_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_mrkt_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[cntry_sign]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_cntry_sign_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[cntry_sign_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_cntry_sign_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_natl]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_ves_natl_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_natl_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_ves_natl_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[shipyard_cd]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_shipyard_cd_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[shipyard_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_shipyard_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_no]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_ves_no_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_ves_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[tonnage]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_tonnage_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_ves_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_std]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_insp_std_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[royalty_trg_amt]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_royalty_trg_amt_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[royalty_psppl]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_royalty_psppl_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[ins_loc_1]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_ins_loc_1_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[ins_loc_2]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_ins_loc_2_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[sfi_no]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_sfi_no_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[ps_sal_aft_dt]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_ps_sal_aft_dt_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[wit_insp_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_wit_insp_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[wit_insp_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_wit_insp_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[equip_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_equip_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[equip_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_equip_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_doc_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_spec_doc_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_doc_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_spec_doc_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[model_jp_en_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_model_jp_en_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[model_jp_en_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_model_jp_en_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_insp_rep_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_insp_rep_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_qty]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_insp_rep_qty_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_cons_draw_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_cons_draw_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_qty]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_cons_draw_qty_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_const_draw_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_const_draw_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_qty]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_const_draw_qty_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_comp_draw_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_comp_draw_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_qty]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_comp_draw_qty_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_inst_manual_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_inst_manual_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_qty]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_inst_manual_qty_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_aprv_draw_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_aprv_draw_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_qty]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_aprv_draw_qty_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_cng_rsn]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_slo_cng_rsn_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[main_draw_no]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_main_draw_no_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[jip_slo_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_jip_slo_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[jip_slo_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_jip_slo_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[const_fnsh_amt]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_const_fnsh_amt_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[const_recv_no]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_const_recv_no_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Hdr]パネルの[wrk_pj_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doHdr_wrk_pj_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
 	 * [Dtl]パネルの[abort_flg]のValidationChangeイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -18122,66 +14164,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[list_pri]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_list_pri_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Dtl]パネルの[wl_sale_upri]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_wl_sale_upri_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_upri_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_upri_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_rate]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_upri_rate_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Dtl]パネルの[dscnt_amt]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_dscnt_amt_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
 	 * [Dtl]パネルの[trd_unit_cd]のValidationChangeイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -18262,26 +14244,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[dlv_day_week_typ]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_dlv_day_week_typ_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Dtl]パネルの[dlv_day_week_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_dlv_day_week_typ_nm_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
 	 * [Dtl]パネルの[prof_rate]のValidationChangeイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -18348,6 +14310,26 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * @return ValidationChangeイベントの結果
 	 */
 	public boolean doDtl_set_itm_grp_no_VC(MCEventInfo info){
+		return true;
+	}
+
+	/**
+	 * [Dtl]パネルの[dlv_day_week_typ]のValidationChangeイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 * @return ValidationChangeイベントの結果
+	 */
+	public boolean doDtl_dlv_day_week_typ_VC(MCEventInfo info){
+		return true;
+	}
+
+	/**
+	 * [Dtl]パネルの[dlv_day_week_typ_nm]のValidationChangeイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 * @return ValidationChangeイベントの結果
+	 */
+	public boolean doDtl_dlv_day_week_typ_nm_VC(MCEventInfo info){
 		return true;
 	}
 
@@ -19202,56 +15184,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[mst_memo1]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_mst_memo1_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo2]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_mst_memo2_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo3]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_mst_memo3_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo4]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_mst_memo4_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo5]のValidationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 * @return ValidationChangeイベントの結果
-	 */
-	public boolean doDtl_mst_memo5_VC(MCEventInfo info){
-		return true;
-	}
-
-	/**
 	 * NotificationChangeイベントが実行されたときに呼び出されます。
 	 *
 	 * @param nc イベント対象のGUI部品
@@ -19267,15 +15199,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nc == Cnd_srch_tgt_no) doCnd_srch_tgt_no_NC(info);
 		else if (nc == Cnd_srch_tgt_rev) doCnd_srch_tgt_rev_NC(info);
 		else if (nc == Cnd_latest_flg) doCnd_latest_flg_NC(info);
-		else if (nc == Hdr_addon_wrk_no) doHdr_addon_wrk_no_NC(info);
-		else if (nc == Hdr_slo_no) doHdr_slo_no_NC(info);
-		else if (nc == Hdr_slo_rev) doHdr_slo_rev_NC(info);
-		else if (nc == Hdr_latest_flg) doHdr_latest_flg_NC(info);
 		else if (nc == Hdr_trd_cd) doHdr_trd_cd_NC(info);
 		else if (nc == Hdr_trd_nm) doHdr_trd_nm_NC(info);
 		else if (nc == Hdr_trd_ptn_typ) doHdr_trd_ptn_typ_NC(info);
 		else if (nc == Hdr_srch_tgt_no) doHdr_srch_tgt_no_NC(info);
-		else if (nc == Hdr_slo_aprv_dt) doHdr_slo_aprv_dt_NC(info);
+		else if (nc == Hdr_slo_no) doHdr_slo_no_NC(info);
+		else if (nc == Hdr_slo_rev) doHdr_slo_rev_NC(info);
+		else if (nc == Hdr_latest_flg) doHdr_latest_flg_NC(info);
 		else if (nc == Hdr_slo_dt) doHdr_slo_dt_NC(info);
 		else if (nc == Hdr_slo_typ) doHdr_slo_typ_NC(info);
 		else if (nc == Hdr_slo_typ_nm) doHdr_slo_typ_nm_NC(info);
@@ -19339,7 +15269,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nc == Hdr_qtn_no) doHdr_qtn_no_NC(info);
 		else if (nc == Hdr_qtn_rev) doHdr_qtn_rev_NC(info);
 		else if (nc == Hdr_prof_rate) doHdr_prof_rate_NC(info);
-		else if (nc == Hdr_trd_cur_amt_no_dscnt) doHdr_trd_cur_amt_no_dscnt_NC(info);
 		else if (nc == Hdr_assort_typ) doHdr_assort_typ_NC(info);
 		else if (nc == Hdr_assort_typ_nm) doHdr_assort_typ_nm_NC(info);
 		else if (nc == Hdr_adv_ship_ctrl_typ) doHdr_adv_ship_ctrl_typ_NC(info);
@@ -19405,89 +15334,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nc == Hdr_upd_srv_req_no) doHdr_upd_srv_req_no_NC(info);
 		else if (nc == Hdr_dlv_day_week_typ) doHdr_dlv_day_week_typ_NC(info);
 		else if (nc == Hdr_dlv_day_week_typ_nm) doHdr_dlv_day_week_typ_nm_NC(info);
-		else if (nc == Hdr_frc_rsn_cd) doHdr_frc_rsn_cd_NC(info);
-		else if (nc == Hdr_frc_rsn_cd_nm) doHdr_frc_rsn_cd_nm_NC(info);
-		else if (nc == Hdr_sls_cond_typ) doHdr_sls_cond_typ_NC(info);
-		else if (nc == Hdr_sales_cond_nm) doHdr_sales_cond_nm_NC(info);
-		else if (nc == Hdr_sls_dt) doHdr_sls_dt_NC(info);
-		else if (nc == Hdr_ship_prnt_no_cst_nm_flg) doHdr_ship_prnt_no_cst_nm_flg_NC(info);
-		else if (nc == Hdr_src_wrk_no) doHdr_src_wrk_no_NC(info);
-		else if (nc == Hdr_zoho_sls_schd_no) doHdr_zoho_sls_schd_no_NC(info);
-		else if (nc == Hdr_slo_last_sls_flg) doHdr_slo_last_sls_flg_NC(info);
-		else if (nc == Hdr_mst_memo1) doHdr_mst_memo1_NC(info);
-		else if (nc == Hdr_mst_memo2) doHdr_mst_memo2_NC(info);
-		else if (nc == Hdr_mst_memo3) doHdr_mst_memo3_NC(info);
-		else if (nc == Hdr_mst_memo4) doHdr_mst_memo4_NC(info);
-		else if (nc == Hdr_mst_memo5) doHdr_mst_memo5_NC(info);
-		else if (nc == Hdr_hdr_qty) doHdr_hdr_qty_NC(info);
-		else if (nc == Hdr_surv_line_qty) doHdr_surv_line_qty_NC(info);
-		else if (nc == Hdr_diameter) doHdr_diameter_NC(info);
-		else if (nc == Hdr_match_key) doHdr_match_key_NC(info);
-		else if (nc == Hdr_aprv_dt) doHdr_aprv_dt_NC(info);
-		else if (nc == Hdr_rcpt_no) doHdr_rcpt_no_NC(info);
-		else if (nc == Hdr_appl_doc_no) doHdr_appl_doc_no_NC(info);
-		else if (nc == Hdr_dlv_draw_no) doHdr_dlv_draw_no_NC(info);
-		else if (nc == Hdr_slo_num_typ) doHdr_slo_num_typ_NC(info);
-		else if (nc == Hdr_slo_num_typ_nm) doHdr_slo_num_typ_nm_NC(info);
-		else if (nc == Hdr_slo_num) doHdr_slo_num_NC(info);
-		else if (nc == Hdr_paint_clr) doHdr_paint_clr_NC(info);
-		else if (nc == Hdr_ship_sp_instr_typ) doHdr_ship_sp_instr_typ_NC(info);
-		else if (nc == Hdr_ship_sp_instr_typ_nm) doHdr_ship_sp_instr_typ_nm_NC(info);
-		else if (nc == Hdr_spec_dlv_note_typ) doHdr_spec_dlv_note_typ_NC(info);
-		else if (nc == Hdr_spec_dlv_note_typ_nm) doHdr_spec_dlv_note_typ_nm_NC(info);
-		else if (nc == Hdr_ord_dlv_dt) doHdr_ord_dlv_dt_NC(info);
-		else if (nc == Hdr_mrkt_cd) doHdr_mrkt_cd_NC(info);
-		else if (nc == Hdr_mrkt_nm) doHdr_mrkt_nm_NC(info);
-		else if (nc == Hdr_cntry_sign) doHdr_cntry_sign_NC(info);
-		else if (nc == Hdr_cntry_sign_nm) doHdr_cntry_sign_nm_NC(info);
-		else if (nc == Hdr_ves_natl) doHdr_ves_natl_NC(info);
-		else if (nc == Hdr_ves_natl_nm) doHdr_ves_natl_nm_NC(info);
-		else if (nc == Hdr_shipyard_cd) doHdr_shipyard_cd_NC(info);
-		else if (nc == Hdr_shipyard_nm) doHdr_shipyard_nm_NC(info);
-		else if (nc == Hdr_ves_no) doHdr_ves_no_NC(info);
-		else if (nc == Hdr_ves_nm) doHdr_ves_nm_NC(info);
-		else if (nc == Hdr_tonnage) doHdr_tonnage_NC(info);
-		else if (nc == Hdr_ves_typ) doHdr_ves_typ_NC(info);
-		else if (nc == Hdr_insp_std) doHdr_insp_std_NC(info);
-		else if (nc == Hdr_royalty_trg_amt) doHdr_royalty_trg_amt_NC(info);
-		else if (nc == Hdr_royalty_psppl) doHdr_royalty_psppl_NC(info);
-		else if (nc == Hdr_ins_loc_1) doHdr_ins_loc_1_NC(info);
-		else if (nc == Hdr_ins_loc_2) doHdr_ins_loc_2_NC(info);
-		else if (nc == Hdr_sfi_no) doHdr_sfi_no_NC(info);
-		else if (nc == Hdr_ps_sal_aft_dt) doHdr_ps_sal_aft_dt_NC(info);
-		else if (nc == Hdr_wit_insp_typ) doHdr_wit_insp_typ_NC(info);
-		else if (nc == Hdr_wit_insp_typ_nm) doHdr_wit_insp_typ_nm_NC(info);
-		else if (nc == Hdr_equip_typ) doHdr_equip_typ_NC(info);
-		else if (nc == Hdr_equip_typ_nm) doHdr_equip_typ_nm_NC(info);
-		else if (nc == Hdr_spec_doc_typ) doHdr_spec_doc_typ_NC(info);
-		else if (nc == Hdr_spec_doc_typ_nm) doHdr_spec_doc_typ_nm_NC(info);
-		else if (nc == Hdr_model_jp_en_typ) doHdr_model_jp_en_typ_NC(info);
-		else if (nc == Hdr_model_jp_en_typ_nm) doHdr_model_jp_en_typ_nm_NC(info);
-		else if (nc == Hdr_insp_rep_typ) doHdr_insp_rep_typ_NC(info);
-		else if (nc == Hdr_insp_rep_typ_nm) doHdr_insp_rep_typ_nm_NC(info);
-		else if (nc == Hdr_insp_rep_qty) doHdr_insp_rep_qty_NC(info);
-		else if (nc == Hdr_cons_draw_typ) doHdr_cons_draw_typ_NC(info);
-		else if (nc == Hdr_cons_draw_typ_nm) doHdr_cons_draw_typ_nm_NC(info);
-		else if (nc == Hdr_cons_draw_qty) doHdr_cons_draw_qty_NC(info);
-		else if (nc == Hdr_const_draw_typ) doHdr_const_draw_typ_NC(info);
-		else if (nc == Hdr_const_draw_typ_nm) doHdr_const_draw_typ_nm_NC(info);
-		else if (nc == Hdr_const_draw_qty) doHdr_const_draw_qty_NC(info);
-		else if (nc == Hdr_comp_draw_typ) doHdr_comp_draw_typ_NC(info);
-		else if (nc == Hdr_comp_draw_typ_nm) doHdr_comp_draw_typ_nm_NC(info);
-		else if (nc == Hdr_comp_draw_qty) doHdr_comp_draw_qty_NC(info);
-		else if (nc == Hdr_inst_manual_typ) doHdr_inst_manual_typ_NC(info);
-		else if (nc == Hdr_inst_manual_typ_nm) doHdr_inst_manual_typ_nm_NC(info);
-		else if (nc == Hdr_inst_manual_qty) doHdr_inst_manual_qty_NC(info);
-		else if (nc == Hdr_aprv_draw_typ) doHdr_aprv_draw_typ_NC(info);
-		else if (nc == Hdr_aprv_draw_typ_nm) doHdr_aprv_draw_typ_nm_NC(info);
-		else if (nc == Hdr_aprv_draw_qty) doHdr_aprv_draw_qty_NC(info);
-		else if (nc == Hdr_slo_cng_rsn) doHdr_slo_cng_rsn_NC(info);
-		else if (nc == Hdr_main_draw_no) doHdr_main_draw_no_NC(info);
-		else if (nc == Hdr_jip_slo_typ) doHdr_jip_slo_typ_NC(info);
-		else if (nc == Hdr_jip_slo_typ_nm) doHdr_jip_slo_typ_nm_NC(info);
-		else if (nc == Hdr_const_fnsh_amt) doHdr_const_fnsh_amt_NC(info);
-		else if (nc == Hdr_const_recv_no) doHdr_const_recv_no_NC(info);
-		else if (nc == Hdr_wrk_pj_nm) doHdr_wrk_pj_nm_NC(info);
 		else if (nc == columnDtl_abort_flg) doDtl_abort_flg_NC(info);
 		else if (nc == columnDtl_sls_sts_typ) doDtl_sls_sts_typ_NC(info);
 		else if (nc == columnDtl_sls_sts_typ_nm) doDtl_sls_sts_typ_nm_NC(info);
@@ -19523,12 +15369,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nc == columnDtl_cntry_org_cd) doDtl_cntry_org_cd_NC(info);
 		else if (nc == columnDtl_cntry_org_nm) doDtl_cntry_org_nm_NC(info);
 		else if (nc == columnDtl_vmi_flg) doDtl_vmi_flg_NC(info);
-		else if (nc == columnDtl_list_pri) doDtl_list_pri_NC(info);
-		else if (nc == columnDtl_wl_sale_upri) doDtl_wl_sale_upri_NC(info);
-		else if (nc == columnDtl_upri_typ) doDtl_upri_typ_NC(info);
-		else if (nc == columnDtl_upri_typ_nm) doDtl_upri_typ_nm_NC(info);
-		else if (nc == columnDtl_upri_rate) doDtl_upri_rate_NC(info);
-		else if (nc == columnDtl_dscnt_amt) doDtl_dscnt_amt_NC(info);
 		else if (nc == columnDtl_trd_unit_cd) doDtl_trd_unit_cd_NC(info);
 		else if (nc == columnDtl_trd_unit_nm) doDtl_trd_unit_nm_NC(info);
 		else if (nc == columnDtl_trd_unit_dec_place) doDtl_trd_unit_dec_place_NC(info);
@@ -19537,8 +15377,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nc == columnDtl_trd_unit_rnd_typ) doDtl_trd_unit_rnd_typ_NC(info);
 		else if (nc == columnDtl_sls_upri_cng_flg) doDtl_sls_upri_cng_flg_NC(info);
 		else if (nc == columnDtl_ver_flg) doDtl_ver_flg_NC(info);
-		else if (nc == columnDtl_dlv_day_week_typ) doDtl_dlv_day_week_typ_NC(info);
-		else if (nc == columnDtl_dlv_day_week_typ_nm) doDtl_dlv_day_week_typ_nm_NC(info);
 		else if (nc == columnDtl_prof_rate) doDtl_prof_rate_NC(info);
 		else if (nc == columnDtl_wtax_rate) doDtl_wtax_rate_NC(info);
 		else if (nc == columnDtl_bill_crryovr_times) doDtl_bill_crryovr_times_NC(info);
@@ -19546,6 +15384,8 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nc == columnDtl_gd_nm) doDtl_gd_nm_NC(info);
 		else if (nc == columnDtl_sno_num_flg) doDtl_sno_num_flg_NC(info);
 		else if (nc == columnDtl_set_itm_grp_no) doDtl_set_itm_grp_no_NC(info);
+		else if (nc == columnDtl_dlv_day_week_typ) doDtl_dlv_day_week_typ_NC(info);
+		else if (nc == columnDtl_dlv_day_week_typ_nm) doDtl_dlv_day_week_typ_nm_NC(info);
 		else if (nc == columnDtl_sls_schd_dt) doDtl_sls_schd_dt_NC(info);
 		else if (nc == columnDtl_accpt_schd_dt) doDtl_accpt_schd_dt_NC(info);
 		else if (nc == columnDtl_ship_schd_split_flg) doDtl_ship_schd_split_flg_NC(info);
@@ -19631,11 +15471,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nc == columnDtl_base_unit_rnd_typ) doDtl_base_unit_rnd_typ_NC(info);
 		else if (nc == columnDtl_qtn_d_no) doDtl_qtn_d_no_NC(info);
 		else if (nc == columnDtl_disp_seq) doDtl_disp_seq_NC(info);
-		else if (nc == columnDtl_mst_memo1) doDtl_mst_memo1_NC(info);
-		else if (nc == columnDtl_mst_memo2) doDtl_mst_memo2_NC(info);
-		else if (nc == columnDtl_mst_memo3) doDtl_mst_memo3_NC(info);
-		else if (nc == columnDtl_mst_memo4) doDtl_mst_memo4_NC(info);
-		else if (nc == columnDtl_mst_memo5) doDtl_mst_memo5_NC(info);
 	}
 
 	/**
@@ -19703,38 +15538,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[addon_wrk_no]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_addon_wrk_no_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_no]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_no_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_rev]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_rev_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[latest_flg]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_latest_flg_NC(MCEventInfo info){
-	}
-
-	/**
 	 * [Hdr]パネルの[trd_cd]のNotificationChangeイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -19767,11 +15570,27 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[slo_aprv_dt]のNotificationChangeイベントが実行されたときに呼び出されます。
+	 * [Hdr]パネルの[slo_no]のNotificationChangeイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
 	 */
-	public void doHdr_slo_aprv_dt_NC(MCEventInfo info){
+	public void doHdr_slo_no_NC(MCEventInfo info){
+	}
+
+	/**
+	 * [Hdr]パネルの[slo_rev]のNotificationChangeイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doHdr_slo_rev_NC(MCEventInfo info){
+	}
+
+	/**
+	 * [Hdr]パネルの[latest_flg]のNotificationChangeイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doHdr_latest_flg_NC(MCEventInfo info){
 	}
 
 	/**
@@ -20276,14 +16095,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * @param info イベント情報
 	 */
 	public void doHdr_prof_rate_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[trd_cur_amt_no_dscnt]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_trd_cur_amt_no_dscnt_NC(MCEventInfo info){
 	}
 
 	/**
@@ -20807,670 +16618,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[frc_rsn_cd]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_frc_rsn_cd_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[frc_rsn_cd_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_frc_rsn_cd_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sls_cond_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sls_cond_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sales_cond_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sales_cond_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sls_dt]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sls_dt_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_prnt_no_cst_nm_flg]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ship_prnt_no_cst_nm_flg_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[src_wrk_no]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_src_wrk_no_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[zoho_sls_schd_no]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_zoho_sls_schd_no_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_last_sls_flg]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_last_sls_flg_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo1]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo1_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo2]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo2_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo3]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo3_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo4]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo4_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo5]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo5_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[hdr_qty]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_hdr_qty_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[surv_line_qty]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_surv_line_qty_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[diameter]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_diameter_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[match_key]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_match_key_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_dt]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_dt_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[rcpt_no]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_rcpt_no_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[appl_doc_no]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_appl_doc_no_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[dlv_draw_no]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_dlv_draw_no_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_num_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_num_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_num_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[paint_clr]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_paint_clr_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_sp_instr_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ship_sp_instr_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_sp_instr_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ship_sp_instr_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_dlv_note_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_dlv_note_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_dlv_note_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_dlv_note_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ord_dlv_dt]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ord_dlv_dt_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mrkt_cd]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mrkt_cd_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mrkt_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mrkt_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cntry_sign]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cntry_sign_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cntry_sign_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cntry_sign_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_natl]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_natl_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_natl_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_natl_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[shipyard_cd]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_shipyard_cd_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[shipyard_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_shipyard_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_no]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_no_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[tonnage]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_tonnage_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_std]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_std_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[royalty_trg_amt]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_royalty_trg_amt_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[royalty_psppl]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_royalty_psppl_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ins_loc_1]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ins_loc_1_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ins_loc_2]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ins_loc_2_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sfi_no]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sfi_no_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ps_sal_aft_dt]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ps_sal_aft_dt_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[wit_insp_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_wit_insp_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[wit_insp_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_wit_insp_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[equip_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_equip_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[equip_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_equip_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_doc_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_doc_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_doc_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_doc_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[model_jp_en_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_model_jp_en_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[model_jp_en_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_model_jp_en_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_rep_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_rep_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_qty]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_rep_qty_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cons_draw_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cons_draw_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_qty]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cons_draw_qty_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_draw_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_draw_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_qty]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_draw_qty_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_comp_draw_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_comp_draw_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_qty]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_comp_draw_qty_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_inst_manual_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_inst_manual_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_qty]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_inst_manual_qty_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_draw_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_draw_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_qty]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_draw_qty_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_cng_rsn]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_cng_rsn_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[main_draw_no]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_main_draw_no_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[jip_slo_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_jip_slo_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[jip_slo_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_jip_slo_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_fnsh_amt]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_fnsh_amt_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_recv_no]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_recv_no_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[wrk_pj_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_wrk_pj_nm_NC(MCEventInfo info){
-	}
-
-	/**
 	 * [Dtl]パネルの[abort_flg]のNotificationChangeイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -21751,54 +16898,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[list_pri]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_list_pri_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[wl_sale_upri]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_wl_sale_upri_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_upri_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_upri_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_rate]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_upri_rate_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[dscnt_amt]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_dscnt_amt_NC(MCEventInfo info){
-	}
-
-	/**
 	 * [Dtl]パネルの[trd_unit_cd]のNotificationChangeイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -21863,22 +16962,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[dlv_day_week_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_dlv_day_week_typ_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[dlv_day_week_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_dlv_day_week_typ_nm_NC(MCEventInfo info){
-	}
-
-	/**
 	 * [Dtl]パネルの[prof_rate]のNotificationChangeイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -21932,6 +17015,22 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * @param info イベント情報
 	 */
 	public void doDtl_set_itm_grp_no_NC(MCEventInfo info){
+	}
+
+	/**
+	 * [Dtl]パネルの[dlv_day_week_typ]のNotificationChangeイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doDtl_dlv_day_week_typ_NC(MCEventInfo info){
+	}
+
+	/**
+	 * [Dtl]パネルの[dlv_day_week_typ_nm]のNotificationChangeイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doDtl_dlv_day_week_typ_nm_NC(MCEventInfo info){
 	}
 
 	/**
@@ -22615,46 +17714,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[mst_memo1]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo1_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo2]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo2_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo3]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo3_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo4]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo4_NC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo5]のNotificationChangeイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo5_NC(MCEventInfo info){
-	}
-
-	/**
 	 * NotificationEntryイベントが実行されたときに呼び出されます。
 	 *
 	 * @param ne イベント対象のGUI部品
@@ -22670,15 +17729,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (ne == Cnd_srch_tgt_no) doCnd_srch_tgt_no_NE(info);
 		else if (ne == Cnd_srch_tgt_rev) doCnd_srch_tgt_rev_NE(info);
 		else if (ne == Cnd_latest_flg) doCnd_latest_flg_NE(info);
-		else if (ne == Hdr_addon_wrk_no) doHdr_addon_wrk_no_NE(info);
-		else if (ne == Hdr_slo_no) doHdr_slo_no_NE(info);
-		else if (ne == Hdr_slo_rev) doHdr_slo_rev_NE(info);
-		else if (ne == Hdr_latest_flg) doHdr_latest_flg_NE(info);
 		else if (ne == Hdr_trd_cd) doHdr_trd_cd_NE(info);
 		else if (ne == Hdr_trd_nm) doHdr_trd_nm_NE(info);
 		else if (ne == Hdr_trd_ptn_typ) doHdr_trd_ptn_typ_NE(info);
 		else if (ne == Hdr_srch_tgt_no) doHdr_srch_tgt_no_NE(info);
-		else if (ne == Hdr_slo_aprv_dt) doHdr_slo_aprv_dt_NE(info);
+		else if (ne == Hdr_slo_no) doHdr_slo_no_NE(info);
+		else if (ne == Hdr_slo_rev) doHdr_slo_rev_NE(info);
+		else if (ne == Hdr_latest_flg) doHdr_latest_flg_NE(info);
 		else if (ne == Hdr_slo_dt) doHdr_slo_dt_NE(info);
 		else if (ne == Hdr_slo_typ) doHdr_slo_typ_NE(info);
 		else if (ne == Hdr_slo_typ_nm) doHdr_slo_typ_nm_NE(info);
@@ -22742,7 +17799,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (ne == Hdr_qtn_no) doHdr_qtn_no_NE(info);
 		else if (ne == Hdr_qtn_rev) doHdr_qtn_rev_NE(info);
 		else if (ne == Hdr_prof_rate) doHdr_prof_rate_NE(info);
-		else if (ne == Hdr_trd_cur_amt_no_dscnt) doHdr_trd_cur_amt_no_dscnt_NE(info);
 		else if (ne == Hdr_assort_typ) doHdr_assort_typ_NE(info);
 		else if (ne == Hdr_assort_typ_nm) doHdr_assort_typ_nm_NE(info);
 		else if (ne == Hdr_adv_ship_ctrl_typ) doHdr_adv_ship_ctrl_typ_NE(info);
@@ -22808,89 +17864,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (ne == Hdr_upd_srv_req_no) doHdr_upd_srv_req_no_NE(info);
 		else if (ne == Hdr_dlv_day_week_typ) doHdr_dlv_day_week_typ_NE(info);
 		else if (ne == Hdr_dlv_day_week_typ_nm) doHdr_dlv_day_week_typ_nm_NE(info);
-		else if (ne == Hdr_frc_rsn_cd) doHdr_frc_rsn_cd_NE(info);
-		else if (ne == Hdr_frc_rsn_cd_nm) doHdr_frc_rsn_cd_nm_NE(info);
-		else if (ne == Hdr_sls_cond_typ) doHdr_sls_cond_typ_NE(info);
-		else if (ne == Hdr_sales_cond_nm) doHdr_sales_cond_nm_NE(info);
-		else if (ne == Hdr_sls_dt) doHdr_sls_dt_NE(info);
-		else if (ne == Hdr_ship_prnt_no_cst_nm_flg) doHdr_ship_prnt_no_cst_nm_flg_NE(info);
-		else if (ne == Hdr_src_wrk_no) doHdr_src_wrk_no_NE(info);
-		else if (ne == Hdr_zoho_sls_schd_no) doHdr_zoho_sls_schd_no_NE(info);
-		else if (ne == Hdr_slo_last_sls_flg) doHdr_slo_last_sls_flg_NE(info);
-		else if (ne == Hdr_mst_memo1) doHdr_mst_memo1_NE(info);
-		else if (ne == Hdr_mst_memo2) doHdr_mst_memo2_NE(info);
-		else if (ne == Hdr_mst_memo3) doHdr_mst_memo3_NE(info);
-		else if (ne == Hdr_mst_memo4) doHdr_mst_memo4_NE(info);
-		else if (ne == Hdr_mst_memo5) doHdr_mst_memo5_NE(info);
-		else if (ne == Hdr_hdr_qty) doHdr_hdr_qty_NE(info);
-		else if (ne == Hdr_surv_line_qty) doHdr_surv_line_qty_NE(info);
-		else if (ne == Hdr_diameter) doHdr_diameter_NE(info);
-		else if (ne == Hdr_match_key) doHdr_match_key_NE(info);
-		else if (ne == Hdr_aprv_dt) doHdr_aprv_dt_NE(info);
-		else if (ne == Hdr_rcpt_no) doHdr_rcpt_no_NE(info);
-		else if (ne == Hdr_appl_doc_no) doHdr_appl_doc_no_NE(info);
-		else if (ne == Hdr_dlv_draw_no) doHdr_dlv_draw_no_NE(info);
-		else if (ne == Hdr_slo_num_typ) doHdr_slo_num_typ_NE(info);
-		else if (ne == Hdr_slo_num_typ_nm) doHdr_slo_num_typ_nm_NE(info);
-		else if (ne == Hdr_slo_num) doHdr_slo_num_NE(info);
-		else if (ne == Hdr_paint_clr) doHdr_paint_clr_NE(info);
-		else if (ne == Hdr_ship_sp_instr_typ) doHdr_ship_sp_instr_typ_NE(info);
-		else if (ne == Hdr_ship_sp_instr_typ_nm) doHdr_ship_sp_instr_typ_nm_NE(info);
-		else if (ne == Hdr_spec_dlv_note_typ) doHdr_spec_dlv_note_typ_NE(info);
-		else if (ne == Hdr_spec_dlv_note_typ_nm) doHdr_spec_dlv_note_typ_nm_NE(info);
-		else if (ne == Hdr_ord_dlv_dt) doHdr_ord_dlv_dt_NE(info);
-		else if (ne == Hdr_mrkt_cd) doHdr_mrkt_cd_NE(info);
-		else if (ne == Hdr_mrkt_nm) doHdr_mrkt_nm_NE(info);
-		else if (ne == Hdr_cntry_sign) doHdr_cntry_sign_NE(info);
-		else if (ne == Hdr_cntry_sign_nm) doHdr_cntry_sign_nm_NE(info);
-		else if (ne == Hdr_ves_natl) doHdr_ves_natl_NE(info);
-		else if (ne == Hdr_ves_natl_nm) doHdr_ves_natl_nm_NE(info);
-		else if (ne == Hdr_shipyard_cd) doHdr_shipyard_cd_NE(info);
-		else if (ne == Hdr_shipyard_nm) doHdr_shipyard_nm_NE(info);
-		else if (ne == Hdr_ves_no) doHdr_ves_no_NE(info);
-		else if (ne == Hdr_ves_nm) doHdr_ves_nm_NE(info);
-		else if (ne == Hdr_tonnage) doHdr_tonnage_NE(info);
-		else if (ne == Hdr_ves_typ) doHdr_ves_typ_NE(info);
-		else if (ne == Hdr_insp_std) doHdr_insp_std_NE(info);
-		else if (ne == Hdr_royalty_trg_amt) doHdr_royalty_trg_amt_NE(info);
-		else if (ne == Hdr_royalty_psppl) doHdr_royalty_psppl_NE(info);
-		else if (ne == Hdr_ins_loc_1) doHdr_ins_loc_1_NE(info);
-		else if (ne == Hdr_ins_loc_2) doHdr_ins_loc_2_NE(info);
-		else if (ne == Hdr_sfi_no) doHdr_sfi_no_NE(info);
-		else if (ne == Hdr_ps_sal_aft_dt) doHdr_ps_sal_aft_dt_NE(info);
-		else if (ne == Hdr_wit_insp_typ) doHdr_wit_insp_typ_NE(info);
-		else if (ne == Hdr_wit_insp_typ_nm) doHdr_wit_insp_typ_nm_NE(info);
-		else if (ne == Hdr_equip_typ) doHdr_equip_typ_NE(info);
-		else if (ne == Hdr_equip_typ_nm) doHdr_equip_typ_nm_NE(info);
-		else if (ne == Hdr_spec_doc_typ) doHdr_spec_doc_typ_NE(info);
-		else if (ne == Hdr_spec_doc_typ_nm) doHdr_spec_doc_typ_nm_NE(info);
-		else if (ne == Hdr_model_jp_en_typ) doHdr_model_jp_en_typ_NE(info);
-		else if (ne == Hdr_model_jp_en_typ_nm) doHdr_model_jp_en_typ_nm_NE(info);
-		else if (ne == Hdr_insp_rep_typ) doHdr_insp_rep_typ_NE(info);
-		else if (ne == Hdr_insp_rep_typ_nm) doHdr_insp_rep_typ_nm_NE(info);
-		else if (ne == Hdr_insp_rep_qty) doHdr_insp_rep_qty_NE(info);
-		else if (ne == Hdr_cons_draw_typ) doHdr_cons_draw_typ_NE(info);
-		else if (ne == Hdr_cons_draw_typ_nm) doHdr_cons_draw_typ_nm_NE(info);
-		else if (ne == Hdr_cons_draw_qty) doHdr_cons_draw_qty_NE(info);
-		else if (ne == Hdr_const_draw_typ) doHdr_const_draw_typ_NE(info);
-		else if (ne == Hdr_const_draw_typ_nm) doHdr_const_draw_typ_nm_NE(info);
-		else if (ne == Hdr_const_draw_qty) doHdr_const_draw_qty_NE(info);
-		else if (ne == Hdr_comp_draw_typ) doHdr_comp_draw_typ_NE(info);
-		else if (ne == Hdr_comp_draw_typ_nm) doHdr_comp_draw_typ_nm_NE(info);
-		else if (ne == Hdr_comp_draw_qty) doHdr_comp_draw_qty_NE(info);
-		else if (ne == Hdr_inst_manual_typ) doHdr_inst_manual_typ_NE(info);
-		else if (ne == Hdr_inst_manual_typ_nm) doHdr_inst_manual_typ_nm_NE(info);
-		else if (ne == Hdr_inst_manual_qty) doHdr_inst_manual_qty_NE(info);
-		else if (ne == Hdr_aprv_draw_typ) doHdr_aprv_draw_typ_NE(info);
-		else if (ne == Hdr_aprv_draw_typ_nm) doHdr_aprv_draw_typ_nm_NE(info);
-		else if (ne == Hdr_aprv_draw_qty) doHdr_aprv_draw_qty_NE(info);
-		else if (ne == Hdr_slo_cng_rsn) doHdr_slo_cng_rsn_NE(info);
-		else if (ne == Hdr_main_draw_no) doHdr_main_draw_no_NE(info);
-		else if (ne == Hdr_jip_slo_typ) doHdr_jip_slo_typ_NE(info);
-		else if (ne == Hdr_jip_slo_typ_nm) doHdr_jip_slo_typ_nm_NE(info);
-		else if (ne == Hdr_const_fnsh_amt) doHdr_const_fnsh_amt_NE(info);
-		else if (ne == Hdr_const_recv_no) doHdr_const_recv_no_NE(info);
-		else if (ne == Hdr_wrk_pj_nm) doHdr_wrk_pj_nm_NE(info);
 		else if (ne == columnDtl_abort_flg) doDtl_abort_flg_NE(info);
 		else if (ne == columnDtl_sls_sts_typ) doDtl_sls_sts_typ_NE(info);
 		else if (ne == columnDtl_sls_sts_typ_nm) doDtl_sls_sts_typ_nm_NE(info);
@@ -22926,12 +17899,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (ne == columnDtl_cntry_org_cd) doDtl_cntry_org_cd_NE(info);
 		else if (ne == columnDtl_cntry_org_nm) doDtl_cntry_org_nm_NE(info);
 		else if (ne == columnDtl_vmi_flg) doDtl_vmi_flg_NE(info);
-		else if (ne == columnDtl_list_pri) doDtl_list_pri_NE(info);
-		else if (ne == columnDtl_wl_sale_upri) doDtl_wl_sale_upri_NE(info);
-		else if (ne == columnDtl_upri_typ) doDtl_upri_typ_NE(info);
-		else if (ne == columnDtl_upri_typ_nm) doDtl_upri_typ_nm_NE(info);
-		else if (ne == columnDtl_upri_rate) doDtl_upri_rate_NE(info);
-		else if (ne == columnDtl_dscnt_amt) doDtl_dscnt_amt_NE(info);
 		else if (ne == columnDtl_trd_unit_cd) doDtl_trd_unit_cd_NE(info);
 		else if (ne == columnDtl_trd_unit_nm) doDtl_trd_unit_nm_NE(info);
 		else if (ne == columnDtl_trd_unit_dec_place) doDtl_trd_unit_dec_place_NE(info);
@@ -22940,8 +17907,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (ne == columnDtl_trd_unit_rnd_typ) doDtl_trd_unit_rnd_typ_NE(info);
 		else if (ne == columnDtl_sls_upri_cng_flg) doDtl_sls_upri_cng_flg_NE(info);
 		else if (ne == columnDtl_ver_flg) doDtl_ver_flg_NE(info);
-		else if (ne == columnDtl_dlv_day_week_typ) doDtl_dlv_day_week_typ_NE(info);
-		else if (ne == columnDtl_dlv_day_week_typ_nm) doDtl_dlv_day_week_typ_nm_NE(info);
 		else if (ne == columnDtl_prof_rate) doDtl_prof_rate_NE(info);
 		else if (ne == columnDtl_wtax_rate) doDtl_wtax_rate_NE(info);
 		else if (ne == columnDtl_bill_crryovr_times) doDtl_bill_crryovr_times_NE(info);
@@ -22949,6 +17914,8 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (ne == columnDtl_gd_nm) doDtl_gd_nm_NE(info);
 		else if (ne == columnDtl_sno_num_flg) doDtl_sno_num_flg_NE(info);
 		else if (ne == columnDtl_set_itm_grp_no) doDtl_set_itm_grp_no_NE(info);
+		else if (ne == columnDtl_dlv_day_week_typ) doDtl_dlv_day_week_typ_NE(info);
+		else if (ne == columnDtl_dlv_day_week_typ_nm) doDtl_dlv_day_week_typ_nm_NE(info);
 		else if (ne == columnDtl_sls_schd_dt) doDtl_sls_schd_dt_NE(info);
 		else if (ne == columnDtl_accpt_schd_dt) doDtl_accpt_schd_dt_NE(info);
 		else if (ne == columnDtl_ship_schd_split_flg) doDtl_ship_schd_split_flg_NE(info);
@@ -23034,11 +18001,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (ne == columnDtl_base_unit_rnd_typ) doDtl_base_unit_rnd_typ_NE(info);
 		else if (ne == columnDtl_qtn_d_no) doDtl_qtn_d_no_NE(info);
 		else if (ne == columnDtl_disp_seq) doDtl_disp_seq_NE(info);
-		else if (ne == columnDtl_mst_memo1) doDtl_mst_memo1_NE(info);
-		else if (ne == columnDtl_mst_memo2) doDtl_mst_memo2_NE(info);
-		else if (ne == columnDtl_mst_memo3) doDtl_mst_memo3_NE(info);
-		else if (ne == columnDtl_mst_memo4) doDtl_mst_memo4_NE(info);
-		else if (ne == columnDtl_mst_memo5) doDtl_mst_memo5_NE(info);
 	}
 
 	/**
@@ -23106,38 +18068,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[addon_wrk_no]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_addon_wrk_no_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_no]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_no_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_rev]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_rev_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[latest_flg]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_latest_flg_NE(MCEventInfo info){
-	}
-
-	/**
 	 * [Hdr]パネルの[trd_cd]のNotificationEntryイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -23170,11 +18100,27 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[slo_aprv_dt]のNotificationEntryイベントが実行されたときに呼び出されます。
+	 * [Hdr]パネルの[slo_no]のNotificationEntryイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
 	 */
-	public void doHdr_slo_aprv_dt_NE(MCEventInfo info){
+	public void doHdr_slo_no_NE(MCEventInfo info){
+	}
+
+	/**
+	 * [Hdr]パネルの[slo_rev]のNotificationEntryイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doHdr_slo_rev_NE(MCEventInfo info){
+	}
+
+	/**
+	 * [Hdr]パネルの[latest_flg]のNotificationEntryイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doHdr_latest_flg_NE(MCEventInfo info){
 	}
 
 	/**
@@ -23679,14 +18625,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * @param info イベント情報
 	 */
 	public void doHdr_prof_rate_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[trd_cur_amt_no_dscnt]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_trd_cur_amt_no_dscnt_NE(MCEventInfo info){
 	}
 
 	/**
@@ -24210,670 +19148,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[frc_rsn_cd]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_frc_rsn_cd_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[frc_rsn_cd_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_frc_rsn_cd_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sls_cond_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sls_cond_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sales_cond_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sales_cond_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sls_dt]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sls_dt_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_prnt_no_cst_nm_flg]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ship_prnt_no_cst_nm_flg_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[src_wrk_no]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_src_wrk_no_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[zoho_sls_schd_no]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_zoho_sls_schd_no_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_last_sls_flg]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_last_sls_flg_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo1]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo1_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo2]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo2_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo3]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo3_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo4]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo4_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo5]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo5_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[hdr_qty]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_hdr_qty_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[surv_line_qty]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_surv_line_qty_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[diameter]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_diameter_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[match_key]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_match_key_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_dt]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_dt_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[rcpt_no]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_rcpt_no_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[appl_doc_no]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_appl_doc_no_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[dlv_draw_no]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_dlv_draw_no_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_num_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_num_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_num_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[paint_clr]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_paint_clr_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_sp_instr_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ship_sp_instr_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_sp_instr_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ship_sp_instr_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_dlv_note_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_dlv_note_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_dlv_note_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_dlv_note_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ord_dlv_dt]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ord_dlv_dt_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mrkt_cd]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mrkt_cd_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mrkt_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mrkt_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cntry_sign]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cntry_sign_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cntry_sign_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cntry_sign_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_natl]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_natl_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_natl_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_natl_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[shipyard_cd]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_shipyard_cd_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[shipyard_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_shipyard_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_no]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_no_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[tonnage]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_tonnage_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_std]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_std_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[royalty_trg_amt]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_royalty_trg_amt_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[royalty_psppl]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_royalty_psppl_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ins_loc_1]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ins_loc_1_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ins_loc_2]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ins_loc_2_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sfi_no]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sfi_no_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ps_sal_aft_dt]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ps_sal_aft_dt_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[wit_insp_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_wit_insp_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[wit_insp_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_wit_insp_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[equip_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_equip_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[equip_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_equip_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_doc_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_doc_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_doc_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_doc_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[model_jp_en_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_model_jp_en_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[model_jp_en_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_model_jp_en_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_rep_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_rep_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_qty]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_rep_qty_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cons_draw_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cons_draw_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_qty]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cons_draw_qty_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_draw_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_draw_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_qty]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_draw_qty_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_comp_draw_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_comp_draw_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_qty]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_comp_draw_qty_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_inst_manual_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_inst_manual_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_qty]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_inst_manual_qty_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_draw_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_draw_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_qty]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_draw_qty_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_cng_rsn]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_cng_rsn_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[main_draw_no]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_main_draw_no_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[jip_slo_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_jip_slo_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[jip_slo_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_jip_slo_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_fnsh_amt]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_fnsh_amt_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_recv_no]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_recv_no_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[wrk_pj_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_wrk_pj_nm_NE(MCEventInfo info){
-	}
-
-	/**
 	 * [Dtl]パネルの[abort_flg]のNotificationEntryイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -25154,54 +19428,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[list_pri]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_list_pri_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[wl_sale_upri]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_wl_sale_upri_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_upri_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_upri_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_rate]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_upri_rate_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[dscnt_amt]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_dscnt_amt_NE(MCEventInfo info){
-	}
-
-	/**
 	 * [Dtl]パネルの[trd_unit_cd]のNotificationEntryイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -25266,22 +19492,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[dlv_day_week_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_dlv_day_week_typ_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[dlv_day_week_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_dlv_day_week_typ_nm_NE(MCEventInfo info){
-	}
-
-	/**
 	 * [Dtl]パネルの[prof_rate]のNotificationEntryイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -25335,6 +19545,22 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * @param info イベント情報
 	 */
 	public void doDtl_set_itm_grp_no_NE(MCEventInfo info){
+	}
+
+	/**
+	 * [Dtl]パネルの[dlv_day_week_typ]のNotificationEntryイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doDtl_dlv_day_week_typ_NE(MCEventInfo info){
+	}
+
+	/**
+	 * [Dtl]パネルの[dlv_day_week_typ_nm]のNotificationEntryイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doDtl_dlv_day_week_typ_nm_NE(MCEventInfo info){
 	}
 
 	/**
@@ -26018,46 +20244,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[mst_memo1]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo1_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo2]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo2_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo3]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo3_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo4]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo4_NE(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo5]のNotificationEntryイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo5_NE(MCEventInfo info){
-	}
-
-	/**
 	 * NotificationExitイベントが実行されたときに呼び出されます。
 	 *
 	 * @param nx イベント対象のGUI部品
@@ -26073,15 +20259,13 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nx == Cnd_srch_tgt_no) doCnd_srch_tgt_no_NX(info);
 		else if (nx == Cnd_srch_tgt_rev) doCnd_srch_tgt_rev_NX(info);
 		else if (nx == Cnd_latest_flg) doCnd_latest_flg_NX(info);
-		else if (nx == Hdr_addon_wrk_no) doHdr_addon_wrk_no_NX(info);
-		else if (nx == Hdr_slo_no) doHdr_slo_no_NX(info);
-		else if (nx == Hdr_slo_rev) doHdr_slo_rev_NX(info);
-		else if (nx == Hdr_latest_flg) doHdr_latest_flg_NX(info);
 		else if (nx == Hdr_trd_cd) doHdr_trd_cd_NX(info);
 		else if (nx == Hdr_trd_nm) doHdr_trd_nm_NX(info);
 		else if (nx == Hdr_trd_ptn_typ) doHdr_trd_ptn_typ_NX(info);
 		else if (nx == Hdr_srch_tgt_no) doHdr_srch_tgt_no_NX(info);
-		else if (nx == Hdr_slo_aprv_dt) doHdr_slo_aprv_dt_NX(info);
+		else if (nx == Hdr_slo_no) doHdr_slo_no_NX(info);
+		else if (nx == Hdr_slo_rev) doHdr_slo_rev_NX(info);
+		else if (nx == Hdr_latest_flg) doHdr_latest_flg_NX(info);
 		else if (nx == Hdr_slo_dt) doHdr_slo_dt_NX(info);
 		else if (nx == Hdr_slo_typ) doHdr_slo_typ_NX(info);
 		else if (nx == Hdr_slo_typ_nm) doHdr_slo_typ_nm_NX(info);
@@ -26145,7 +20329,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nx == Hdr_qtn_no) doHdr_qtn_no_NX(info);
 		else if (nx == Hdr_qtn_rev) doHdr_qtn_rev_NX(info);
 		else if (nx == Hdr_prof_rate) doHdr_prof_rate_NX(info);
-		else if (nx == Hdr_trd_cur_amt_no_dscnt) doHdr_trd_cur_amt_no_dscnt_NX(info);
 		else if (nx == Hdr_assort_typ) doHdr_assort_typ_NX(info);
 		else if (nx == Hdr_assort_typ_nm) doHdr_assort_typ_nm_NX(info);
 		else if (nx == Hdr_adv_ship_ctrl_typ) doHdr_adv_ship_ctrl_typ_NX(info);
@@ -26211,89 +20394,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nx == Hdr_upd_srv_req_no) doHdr_upd_srv_req_no_NX(info);
 		else if (nx == Hdr_dlv_day_week_typ) doHdr_dlv_day_week_typ_NX(info);
 		else if (nx == Hdr_dlv_day_week_typ_nm) doHdr_dlv_day_week_typ_nm_NX(info);
-		else if (nx == Hdr_frc_rsn_cd) doHdr_frc_rsn_cd_NX(info);
-		else if (nx == Hdr_frc_rsn_cd_nm) doHdr_frc_rsn_cd_nm_NX(info);
-		else if (nx == Hdr_sls_cond_typ) doHdr_sls_cond_typ_NX(info);
-		else if (nx == Hdr_sales_cond_nm) doHdr_sales_cond_nm_NX(info);
-		else if (nx == Hdr_sls_dt) doHdr_sls_dt_NX(info);
-		else if (nx == Hdr_ship_prnt_no_cst_nm_flg) doHdr_ship_prnt_no_cst_nm_flg_NX(info);
-		else if (nx == Hdr_src_wrk_no) doHdr_src_wrk_no_NX(info);
-		else if (nx == Hdr_zoho_sls_schd_no) doHdr_zoho_sls_schd_no_NX(info);
-		else if (nx == Hdr_slo_last_sls_flg) doHdr_slo_last_sls_flg_NX(info);
-		else if (nx == Hdr_mst_memo1) doHdr_mst_memo1_NX(info);
-		else if (nx == Hdr_mst_memo2) doHdr_mst_memo2_NX(info);
-		else if (nx == Hdr_mst_memo3) doHdr_mst_memo3_NX(info);
-		else if (nx == Hdr_mst_memo4) doHdr_mst_memo4_NX(info);
-		else if (nx == Hdr_mst_memo5) doHdr_mst_memo5_NX(info);
-		else if (nx == Hdr_hdr_qty) doHdr_hdr_qty_NX(info);
-		else if (nx == Hdr_surv_line_qty) doHdr_surv_line_qty_NX(info);
-		else if (nx == Hdr_diameter) doHdr_diameter_NX(info);
-		else if (nx == Hdr_match_key) doHdr_match_key_NX(info);
-		else if (nx == Hdr_aprv_dt) doHdr_aprv_dt_NX(info);
-		else if (nx == Hdr_rcpt_no) doHdr_rcpt_no_NX(info);
-		else if (nx == Hdr_appl_doc_no) doHdr_appl_doc_no_NX(info);
-		else if (nx == Hdr_dlv_draw_no) doHdr_dlv_draw_no_NX(info);
-		else if (nx == Hdr_slo_num_typ) doHdr_slo_num_typ_NX(info);
-		else if (nx == Hdr_slo_num_typ_nm) doHdr_slo_num_typ_nm_NX(info);
-		else if (nx == Hdr_slo_num) doHdr_slo_num_NX(info);
-		else if (nx == Hdr_paint_clr) doHdr_paint_clr_NX(info);
-		else if (nx == Hdr_ship_sp_instr_typ) doHdr_ship_sp_instr_typ_NX(info);
-		else if (nx == Hdr_ship_sp_instr_typ_nm) doHdr_ship_sp_instr_typ_nm_NX(info);
-		else if (nx == Hdr_spec_dlv_note_typ) doHdr_spec_dlv_note_typ_NX(info);
-		else if (nx == Hdr_spec_dlv_note_typ_nm) doHdr_spec_dlv_note_typ_nm_NX(info);
-		else if (nx == Hdr_ord_dlv_dt) doHdr_ord_dlv_dt_NX(info);
-		else if (nx == Hdr_mrkt_cd) doHdr_mrkt_cd_NX(info);
-		else if (nx == Hdr_mrkt_nm) doHdr_mrkt_nm_NX(info);
-		else if (nx == Hdr_cntry_sign) doHdr_cntry_sign_NX(info);
-		else if (nx == Hdr_cntry_sign_nm) doHdr_cntry_sign_nm_NX(info);
-		else if (nx == Hdr_ves_natl) doHdr_ves_natl_NX(info);
-		else if (nx == Hdr_ves_natl_nm) doHdr_ves_natl_nm_NX(info);
-		else if (nx == Hdr_shipyard_cd) doHdr_shipyard_cd_NX(info);
-		else if (nx == Hdr_shipyard_nm) doHdr_shipyard_nm_NX(info);
-		else if (nx == Hdr_ves_no) doHdr_ves_no_NX(info);
-		else if (nx == Hdr_ves_nm) doHdr_ves_nm_NX(info);
-		else if (nx == Hdr_tonnage) doHdr_tonnage_NX(info);
-		else if (nx == Hdr_ves_typ) doHdr_ves_typ_NX(info);
-		else if (nx == Hdr_insp_std) doHdr_insp_std_NX(info);
-		else if (nx == Hdr_royalty_trg_amt) doHdr_royalty_trg_amt_NX(info);
-		else if (nx == Hdr_royalty_psppl) doHdr_royalty_psppl_NX(info);
-		else if (nx == Hdr_ins_loc_1) doHdr_ins_loc_1_NX(info);
-		else if (nx == Hdr_ins_loc_2) doHdr_ins_loc_2_NX(info);
-		else if (nx == Hdr_sfi_no) doHdr_sfi_no_NX(info);
-		else if (nx == Hdr_ps_sal_aft_dt) doHdr_ps_sal_aft_dt_NX(info);
-		else if (nx == Hdr_wit_insp_typ) doHdr_wit_insp_typ_NX(info);
-		else if (nx == Hdr_wit_insp_typ_nm) doHdr_wit_insp_typ_nm_NX(info);
-		else if (nx == Hdr_equip_typ) doHdr_equip_typ_NX(info);
-		else if (nx == Hdr_equip_typ_nm) doHdr_equip_typ_nm_NX(info);
-		else if (nx == Hdr_spec_doc_typ) doHdr_spec_doc_typ_NX(info);
-		else if (nx == Hdr_spec_doc_typ_nm) doHdr_spec_doc_typ_nm_NX(info);
-		else if (nx == Hdr_model_jp_en_typ) doHdr_model_jp_en_typ_NX(info);
-		else if (nx == Hdr_model_jp_en_typ_nm) doHdr_model_jp_en_typ_nm_NX(info);
-		else if (nx == Hdr_insp_rep_typ) doHdr_insp_rep_typ_NX(info);
-		else if (nx == Hdr_insp_rep_typ_nm) doHdr_insp_rep_typ_nm_NX(info);
-		else if (nx == Hdr_insp_rep_qty) doHdr_insp_rep_qty_NX(info);
-		else if (nx == Hdr_cons_draw_typ) doHdr_cons_draw_typ_NX(info);
-		else if (nx == Hdr_cons_draw_typ_nm) doHdr_cons_draw_typ_nm_NX(info);
-		else if (nx == Hdr_cons_draw_qty) doHdr_cons_draw_qty_NX(info);
-		else if (nx == Hdr_const_draw_typ) doHdr_const_draw_typ_NX(info);
-		else if (nx == Hdr_const_draw_typ_nm) doHdr_const_draw_typ_nm_NX(info);
-		else if (nx == Hdr_const_draw_qty) doHdr_const_draw_qty_NX(info);
-		else if (nx == Hdr_comp_draw_typ) doHdr_comp_draw_typ_NX(info);
-		else if (nx == Hdr_comp_draw_typ_nm) doHdr_comp_draw_typ_nm_NX(info);
-		else if (nx == Hdr_comp_draw_qty) doHdr_comp_draw_qty_NX(info);
-		else if (nx == Hdr_inst_manual_typ) doHdr_inst_manual_typ_NX(info);
-		else if (nx == Hdr_inst_manual_typ_nm) doHdr_inst_manual_typ_nm_NX(info);
-		else if (nx == Hdr_inst_manual_qty) doHdr_inst_manual_qty_NX(info);
-		else if (nx == Hdr_aprv_draw_typ) doHdr_aprv_draw_typ_NX(info);
-		else if (nx == Hdr_aprv_draw_typ_nm) doHdr_aprv_draw_typ_nm_NX(info);
-		else if (nx == Hdr_aprv_draw_qty) doHdr_aprv_draw_qty_NX(info);
-		else if (nx == Hdr_slo_cng_rsn) doHdr_slo_cng_rsn_NX(info);
-		else if (nx == Hdr_main_draw_no) doHdr_main_draw_no_NX(info);
-		else if (nx == Hdr_jip_slo_typ) doHdr_jip_slo_typ_NX(info);
-		else if (nx == Hdr_jip_slo_typ_nm) doHdr_jip_slo_typ_nm_NX(info);
-		else if (nx == Hdr_const_fnsh_amt) doHdr_const_fnsh_amt_NX(info);
-		else if (nx == Hdr_const_recv_no) doHdr_const_recv_no_NX(info);
-		else if (nx == Hdr_wrk_pj_nm) doHdr_wrk_pj_nm_NX(info);
 		else if (nx == columnDtl_abort_flg) doDtl_abort_flg_NX(info);
 		else if (nx == columnDtl_sls_sts_typ) doDtl_sls_sts_typ_NX(info);
 		else if (nx == columnDtl_sls_sts_typ_nm) doDtl_sls_sts_typ_nm_NX(info);
@@ -26329,12 +20429,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nx == columnDtl_cntry_org_cd) doDtl_cntry_org_cd_NX(info);
 		else if (nx == columnDtl_cntry_org_nm) doDtl_cntry_org_nm_NX(info);
 		else if (nx == columnDtl_vmi_flg) doDtl_vmi_flg_NX(info);
-		else if (nx == columnDtl_list_pri) doDtl_list_pri_NX(info);
-		else if (nx == columnDtl_wl_sale_upri) doDtl_wl_sale_upri_NX(info);
-		else if (nx == columnDtl_upri_typ) doDtl_upri_typ_NX(info);
-		else if (nx == columnDtl_upri_typ_nm) doDtl_upri_typ_nm_NX(info);
-		else if (nx == columnDtl_upri_rate) doDtl_upri_rate_NX(info);
-		else if (nx == columnDtl_dscnt_amt) doDtl_dscnt_amt_NX(info);
 		else if (nx == columnDtl_trd_unit_cd) doDtl_trd_unit_cd_NX(info);
 		else if (nx == columnDtl_trd_unit_nm) doDtl_trd_unit_nm_NX(info);
 		else if (nx == columnDtl_trd_unit_dec_place) doDtl_trd_unit_dec_place_NX(info);
@@ -26343,8 +20437,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nx == columnDtl_trd_unit_rnd_typ) doDtl_trd_unit_rnd_typ_NX(info);
 		else if (nx == columnDtl_sls_upri_cng_flg) doDtl_sls_upri_cng_flg_NX(info);
 		else if (nx == columnDtl_ver_flg) doDtl_ver_flg_NX(info);
-		else if (nx == columnDtl_dlv_day_week_typ) doDtl_dlv_day_week_typ_NX(info);
-		else if (nx == columnDtl_dlv_day_week_typ_nm) doDtl_dlv_day_week_typ_nm_NX(info);
 		else if (nx == columnDtl_prof_rate) doDtl_prof_rate_NX(info);
 		else if (nx == columnDtl_wtax_rate) doDtl_wtax_rate_NX(info);
 		else if (nx == columnDtl_bill_crryovr_times) doDtl_bill_crryovr_times_NX(info);
@@ -26352,6 +20444,8 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nx == columnDtl_gd_nm) doDtl_gd_nm_NX(info);
 		else if (nx == columnDtl_sno_num_flg) doDtl_sno_num_flg_NX(info);
 		else if (nx == columnDtl_set_itm_grp_no) doDtl_set_itm_grp_no_NX(info);
+		else if (nx == columnDtl_dlv_day_week_typ) doDtl_dlv_day_week_typ_NX(info);
+		else if (nx == columnDtl_dlv_day_week_typ_nm) doDtl_dlv_day_week_typ_nm_NX(info);
 		else if (nx == columnDtl_sls_schd_dt) doDtl_sls_schd_dt_NX(info);
 		else if (nx == columnDtl_accpt_schd_dt) doDtl_accpt_schd_dt_NX(info);
 		else if (nx == columnDtl_ship_schd_split_flg) doDtl_ship_schd_split_flg_NX(info);
@@ -26437,11 +20531,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (nx == columnDtl_base_unit_rnd_typ) doDtl_base_unit_rnd_typ_NX(info);
 		else if (nx == columnDtl_qtn_d_no) doDtl_qtn_d_no_NX(info);
 		else if (nx == columnDtl_disp_seq) doDtl_disp_seq_NX(info);
-		else if (nx == columnDtl_mst_memo1) doDtl_mst_memo1_NX(info);
-		else if (nx == columnDtl_mst_memo2) doDtl_mst_memo2_NX(info);
-		else if (nx == columnDtl_mst_memo3) doDtl_mst_memo3_NX(info);
-		else if (nx == columnDtl_mst_memo4) doDtl_mst_memo4_NX(info);
-		else if (nx == columnDtl_mst_memo5) doDtl_mst_memo5_NX(info);
 	}
 
 	/**
@@ -26509,38 +20598,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[addon_wrk_no]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_addon_wrk_no_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_no]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_no_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_rev]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_rev_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[latest_flg]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_latest_flg_NX(MCEventInfo info){
-	}
-
-	/**
 	 * [Hdr]パネルの[trd_cd]のNotificationExitイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -26573,11 +20630,27 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[slo_aprv_dt]のNotificationExitイベントが実行されたときに呼び出されます。
+	 * [Hdr]パネルの[slo_no]のNotificationExitイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
 	 */
-	public void doHdr_slo_aprv_dt_NX(MCEventInfo info){
+	public void doHdr_slo_no_NX(MCEventInfo info){
+	}
+
+	/**
+	 * [Hdr]パネルの[slo_rev]のNotificationExitイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doHdr_slo_rev_NX(MCEventInfo info){
+	}
+
+	/**
+	 * [Hdr]パネルの[latest_flg]のNotificationExitイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doHdr_latest_flg_NX(MCEventInfo info){
 	}
 
 	/**
@@ -27082,14 +21155,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * @param info イベント情報
 	 */
 	public void doHdr_prof_rate_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[trd_cur_amt_no_dscnt]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_trd_cur_amt_no_dscnt_NX(MCEventInfo info){
 	}
 
 	/**
@@ -27613,670 +21678,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[frc_rsn_cd]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_frc_rsn_cd_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[frc_rsn_cd_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_frc_rsn_cd_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sls_cond_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sls_cond_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sales_cond_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sales_cond_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sls_dt]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sls_dt_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_prnt_no_cst_nm_flg]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ship_prnt_no_cst_nm_flg_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[src_wrk_no]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_src_wrk_no_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[zoho_sls_schd_no]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_zoho_sls_schd_no_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_last_sls_flg]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_last_sls_flg_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo1]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo1_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo2]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo2_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo3]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo3_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo4]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo4_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo5]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo5_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[hdr_qty]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_hdr_qty_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[surv_line_qty]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_surv_line_qty_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[diameter]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_diameter_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[match_key]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_match_key_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_dt]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_dt_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[rcpt_no]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_rcpt_no_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[appl_doc_no]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_appl_doc_no_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[dlv_draw_no]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_dlv_draw_no_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_num_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_num_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_num_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[paint_clr]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_paint_clr_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_sp_instr_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ship_sp_instr_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_sp_instr_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ship_sp_instr_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_dlv_note_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_dlv_note_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_dlv_note_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_dlv_note_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ord_dlv_dt]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ord_dlv_dt_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mrkt_cd]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mrkt_cd_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mrkt_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mrkt_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cntry_sign]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cntry_sign_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cntry_sign_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cntry_sign_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_natl]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_natl_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_natl_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_natl_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[shipyard_cd]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_shipyard_cd_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[shipyard_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_shipyard_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_no]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_no_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[tonnage]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_tonnage_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_std]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_std_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[royalty_trg_amt]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_royalty_trg_amt_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[royalty_psppl]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_royalty_psppl_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ins_loc_1]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ins_loc_1_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ins_loc_2]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ins_loc_2_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sfi_no]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sfi_no_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ps_sal_aft_dt]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ps_sal_aft_dt_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[wit_insp_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_wit_insp_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[wit_insp_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_wit_insp_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[equip_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_equip_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[equip_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_equip_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_doc_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_doc_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_doc_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_doc_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[model_jp_en_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_model_jp_en_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[model_jp_en_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_model_jp_en_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_rep_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_rep_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_qty]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_rep_qty_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cons_draw_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cons_draw_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_qty]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cons_draw_qty_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_draw_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_draw_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_qty]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_draw_qty_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_comp_draw_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_comp_draw_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_qty]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_comp_draw_qty_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_inst_manual_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_inst_manual_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_qty]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_inst_manual_qty_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_draw_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_draw_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_qty]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_draw_qty_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_cng_rsn]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_cng_rsn_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[main_draw_no]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_main_draw_no_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[jip_slo_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_jip_slo_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[jip_slo_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_jip_slo_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_fnsh_amt]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_fnsh_amt_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_recv_no]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_recv_no_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[wrk_pj_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_wrk_pj_nm_NX(MCEventInfo info){
-	}
-
-	/**
 	 * [Dtl]パネルの[abort_flg]のNotificationExitイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -28557,54 +21958,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[list_pri]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_list_pri_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[wl_sale_upri]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_wl_sale_upri_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_upri_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_upri_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_rate]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_upri_rate_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[dscnt_amt]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_dscnt_amt_NX(MCEventInfo info){
-	}
-
-	/**
 	 * [Dtl]パネルの[trd_unit_cd]のNotificationExitイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -28669,22 +22022,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[dlv_day_week_typ]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_dlv_day_week_typ_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[dlv_day_week_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_dlv_day_week_typ_nm_NX(MCEventInfo info){
-	}
-
-	/**
 	 * [Dtl]パネルの[prof_rate]のNotificationExitイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -28738,6 +22075,22 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * @param info イベント情報
 	 */
 	public void doDtl_set_itm_grp_no_NX(MCEventInfo info){
+	}
+
+	/**
+	 * [Dtl]パネルの[dlv_day_week_typ]のNotificationExitイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doDtl_dlv_day_week_typ_NX(MCEventInfo info){
+	}
+
+	/**
+	 * [Dtl]パネルの[dlv_day_week_typ_nm]のNotificationExitイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doDtl_dlv_day_week_typ_nm_NX(MCEventInfo info){
 	}
 
 	/**
@@ -29421,46 +22774,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[mst_memo1]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo1_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo2]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo2_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo3]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo3_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo4]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo4_NX(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo5]のNotificationExitイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo5_NX(MCEventInfo info){
-	}
-
-	/**
 	 * ListChangedイベントが実行されたときに呼び出されます。
 	 *
 	 * @param lc イベント対象のGUI部品
@@ -29472,14 +22785,12 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (lc == Cnd_srch_tgt_typ_nm) doCnd_srch_tgt_typ_nm_LC(info);
 		else if (lc == Cnd_srch_tgt_no) doCnd_srch_tgt_no_LC(info);
 		else if (lc == Cnd_srch_tgt_rev) doCnd_srch_tgt_rev_LC(info);
-		else if (lc == Hdr_addon_wrk_no) doHdr_addon_wrk_no_LC(info);
-		else if (lc == Hdr_slo_no) doHdr_slo_no_LC(info);
-		else if (lc == Hdr_slo_rev) doHdr_slo_rev_LC(info);
 		else if (lc == Hdr_trd_cd) doHdr_trd_cd_LC(info);
 		else if (lc == Hdr_trd_nm) doHdr_trd_nm_LC(info);
 		else if (lc == Hdr_trd_ptn_typ) doHdr_trd_ptn_typ_LC(info);
 		else if (lc == Hdr_srch_tgt_no) doHdr_srch_tgt_no_LC(info);
-		else if (lc == Hdr_slo_aprv_dt) doHdr_slo_aprv_dt_LC(info);
+		else if (lc == Hdr_slo_no) doHdr_slo_no_LC(info);
+		else if (lc == Hdr_slo_rev) doHdr_slo_rev_LC(info);
 		else if (lc == Hdr_slo_dt) doHdr_slo_dt_LC(info);
 		else if (lc == Hdr_slo_typ) doHdr_slo_typ_LC(info);
 		else if (lc == Hdr_slo_typ_nm) doHdr_slo_typ_nm_LC(info);
@@ -29530,7 +22841,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (lc == Hdr_qtn_no) doHdr_qtn_no_LC(info);
 		else if (lc == Hdr_qtn_rev) doHdr_qtn_rev_LC(info);
 		else if (lc == Hdr_prof_rate) doHdr_prof_rate_LC(info);
-		else if (lc == Hdr_trd_cur_amt_no_dscnt) doHdr_trd_cur_amt_no_dscnt_LC(info);
 		else if (lc == Hdr_assort_typ) doHdr_assort_typ_LC(info);
 		else if (lc == Hdr_assort_typ_nm) doHdr_assort_typ_nm_LC(info);
 		else if (lc == Hdr_adv_ship_ctrl_typ) doHdr_adv_ship_ctrl_typ_LC(info);
@@ -29595,87 +22905,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (lc == Hdr_upd_srv_req_no) doHdr_upd_srv_req_no_LC(info);
 		else if (lc == Hdr_dlv_day_week_typ) doHdr_dlv_day_week_typ_LC(info);
 		else if (lc == Hdr_dlv_day_week_typ_nm) doHdr_dlv_day_week_typ_nm_LC(info);
-		else if (lc == Hdr_frc_rsn_cd) doHdr_frc_rsn_cd_LC(info);
-		else if (lc == Hdr_frc_rsn_cd_nm) doHdr_frc_rsn_cd_nm_LC(info);
-		else if (lc == Hdr_sls_cond_typ) doHdr_sls_cond_typ_LC(info);
-		else if (lc == Hdr_sales_cond_nm) doHdr_sales_cond_nm_LC(info);
-		else if (lc == Hdr_sls_dt) doHdr_sls_dt_LC(info);
-		else if (lc == Hdr_src_wrk_no) doHdr_src_wrk_no_LC(info);
-		else if (lc == Hdr_zoho_sls_schd_no) doHdr_zoho_sls_schd_no_LC(info);
-		else if (lc == Hdr_mst_memo1) doHdr_mst_memo1_LC(info);
-		else if (lc == Hdr_mst_memo2) doHdr_mst_memo2_LC(info);
-		else if (lc == Hdr_mst_memo3) doHdr_mst_memo3_LC(info);
-		else if (lc == Hdr_mst_memo4) doHdr_mst_memo4_LC(info);
-		else if (lc == Hdr_mst_memo5) doHdr_mst_memo5_LC(info);
-		else if (lc == Hdr_hdr_qty) doHdr_hdr_qty_LC(info);
-		else if (lc == Hdr_surv_line_qty) doHdr_surv_line_qty_LC(info);
-		else if (lc == Hdr_diameter) doHdr_diameter_LC(info);
-		else if (lc == Hdr_match_key) doHdr_match_key_LC(info);
-		else if (lc == Hdr_aprv_dt) doHdr_aprv_dt_LC(info);
-		else if (lc == Hdr_rcpt_no) doHdr_rcpt_no_LC(info);
-		else if (lc == Hdr_appl_doc_no) doHdr_appl_doc_no_LC(info);
-		else if (lc == Hdr_dlv_draw_no) doHdr_dlv_draw_no_LC(info);
-		else if (lc == Hdr_slo_num_typ) doHdr_slo_num_typ_LC(info);
-		else if (lc == Hdr_slo_num_typ_nm) doHdr_slo_num_typ_nm_LC(info);
-		else if (lc == Hdr_slo_num) doHdr_slo_num_LC(info);
-		else if (lc == Hdr_paint_clr) doHdr_paint_clr_LC(info);
-		else if (lc == Hdr_ship_sp_instr_typ) doHdr_ship_sp_instr_typ_LC(info);
-		else if (lc == Hdr_ship_sp_instr_typ_nm) doHdr_ship_sp_instr_typ_nm_LC(info);
-		else if (lc == Hdr_spec_dlv_note_typ) doHdr_spec_dlv_note_typ_LC(info);
-		else if (lc == Hdr_spec_dlv_note_typ_nm) doHdr_spec_dlv_note_typ_nm_LC(info);
-		else if (lc == Hdr_ord_dlv_dt) doHdr_ord_dlv_dt_LC(info);
-		else if (lc == Hdr_mrkt_cd) doHdr_mrkt_cd_LC(info);
-		else if (lc == Hdr_mrkt_nm) doHdr_mrkt_nm_LC(info);
-		else if (lc == Hdr_cntry_sign) doHdr_cntry_sign_LC(info);
-		else if (lc == Hdr_cntry_sign_nm) doHdr_cntry_sign_nm_LC(info);
-		else if (lc == Hdr_ves_natl) doHdr_ves_natl_LC(info);
-		else if (lc == Hdr_ves_natl_nm) doHdr_ves_natl_nm_LC(info);
-		else if (lc == Hdr_shipyard_cd) doHdr_shipyard_cd_LC(info);
-		else if (lc == Hdr_shipyard_nm) doHdr_shipyard_nm_LC(info);
-		else if (lc == Hdr_ves_no) doHdr_ves_no_LC(info);
-		else if (lc == Hdr_ves_nm) doHdr_ves_nm_LC(info);
-		else if (lc == Hdr_tonnage) doHdr_tonnage_LC(info);
-		else if (lc == Hdr_ves_typ) doHdr_ves_typ_LC(info);
-		else if (lc == Hdr_insp_std) doHdr_insp_std_LC(info);
-		else if (lc == Hdr_royalty_trg_amt) doHdr_royalty_trg_amt_LC(info);
-		else if (lc == Hdr_royalty_psppl) doHdr_royalty_psppl_LC(info);
-		else if (lc == Hdr_ins_loc_1) doHdr_ins_loc_1_LC(info);
-		else if (lc == Hdr_ins_loc_2) doHdr_ins_loc_2_LC(info);
-		else if (lc == Hdr_sfi_no) doHdr_sfi_no_LC(info);
-		else if (lc == Hdr_ps_sal_aft_dt) doHdr_ps_sal_aft_dt_LC(info);
-		else if (lc == Hdr_wit_insp_typ) doHdr_wit_insp_typ_LC(info);
-		else if (lc == Hdr_wit_insp_typ_nm) doHdr_wit_insp_typ_nm_LC(info);
-		else if (lc == Hdr_equip_typ) doHdr_equip_typ_LC(info);
-		else if (lc == Hdr_equip_typ_nm) doHdr_equip_typ_nm_LC(info);
-		else if (lc == Hdr_spec_doc_typ) doHdr_spec_doc_typ_LC(info);
-		else if (lc == Hdr_spec_doc_typ_nm) doHdr_spec_doc_typ_nm_LC(info);
-		else if (lc == Hdr_model_jp_en_typ) doHdr_model_jp_en_typ_LC(info);
-		else if (lc == Hdr_model_jp_en_typ_nm) doHdr_model_jp_en_typ_nm_LC(info);
-		else if (lc == Hdr_insp_rep_typ) doHdr_insp_rep_typ_LC(info);
-		else if (lc == Hdr_insp_rep_typ_nm) doHdr_insp_rep_typ_nm_LC(info);
-		else if (lc == Hdr_insp_rep_qty) doHdr_insp_rep_qty_LC(info);
-		else if (lc == Hdr_cons_draw_typ) doHdr_cons_draw_typ_LC(info);
-		else if (lc == Hdr_cons_draw_typ_nm) doHdr_cons_draw_typ_nm_LC(info);
-		else if (lc == Hdr_cons_draw_qty) doHdr_cons_draw_qty_LC(info);
-		else if (lc == Hdr_const_draw_typ) doHdr_const_draw_typ_LC(info);
-		else if (lc == Hdr_const_draw_typ_nm) doHdr_const_draw_typ_nm_LC(info);
-		else if (lc == Hdr_const_draw_qty) doHdr_const_draw_qty_LC(info);
-		else if (lc == Hdr_comp_draw_typ) doHdr_comp_draw_typ_LC(info);
-		else if (lc == Hdr_comp_draw_typ_nm) doHdr_comp_draw_typ_nm_LC(info);
-		else if (lc == Hdr_comp_draw_qty) doHdr_comp_draw_qty_LC(info);
-		else if (lc == Hdr_inst_manual_typ) doHdr_inst_manual_typ_LC(info);
-		else if (lc == Hdr_inst_manual_typ_nm) doHdr_inst_manual_typ_nm_LC(info);
-		else if (lc == Hdr_inst_manual_qty) doHdr_inst_manual_qty_LC(info);
-		else if (lc == Hdr_aprv_draw_typ) doHdr_aprv_draw_typ_LC(info);
-		else if (lc == Hdr_aprv_draw_typ_nm) doHdr_aprv_draw_typ_nm_LC(info);
-		else if (lc == Hdr_aprv_draw_qty) doHdr_aprv_draw_qty_LC(info);
-		else if (lc == Hdr_slo_cng_rsn) doHdr_slo_cng_rsn_LC(info);
-		else if (lc == Hdr_main_draw_no) doHdr_main_draw_no_LC(info);
-		else if (lc == Hdr_jip_slo_typ) doHdr_jip_slo_typ_LC(info);
-		else if (lc == Hdr_jip_slo_typ_nm) doHdr_jip_slo_typ_nm_LC(info);
-		else if (lc == Hdr_const_fnsh_amt) doHdr_const_fnsh_amt_LC(info);
-		else if (lc == Hdr_const_recv_no) doHdr_const_recv_no_LC(info);
-		else if (lc == Hdr_wrk_pj_nm) doHdr_wrk_pj_nm_LC(info);
 		else if (lc == columnDtl_sls_sts_typ) doDtl_sls_sts_typ_LC(info);
 		else if (lc == columnDtl_sls_sts_typ_nm) doDtl_sls_sts_typ_nm_LC(info);
 		else if (lc == columnDtl_alloc_sts_typ) doDtl_alloc_sts_typ_LC(info);
@@ -29702,26 +22931,20 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (lc == columnDtl_itm_bill_crryovr_times) doDtl_itm_bill_crryovr_times_LC(info);
 		else if (lc == columnDtl_cntry_org_cd) doDtl_cntry_org_cd_LC(info);
 		else if (lc == columnDtl_cntry_org_nm) doDtl_cntry_org_nm_LC(info);
-		else if (lc == columnDtl_list_pri) doDtl_list_pri_LC(info);
-		else if (lc == columnDtl_wl_sale_upri) doDtl_wl_sale_upri_LC(info);
-		else if (lc == columnDtl_upri_typ) doDtl_upri_typ_LC(info);
-		else if (lc == columnDtl_upri_typ_nm) doDtl_upri_typ_nm_LC(info);
-		else if (lc == columnDtl_upri_rate) doDtl_upri_rate_LC(info);
-		else if (lc == columnDtl_dscnt_amt) doDtl_dscnt_amt_LC(info);
 		else if (lc == columnDtl_trd_unit_cd) doDtl_trd_unit_cd_LC(info);
 		else if (lc == columnDtl_trd_unit_nm) doDtl_trd_unit_nm_LC(info);
 		else if (lc == columnDtl_trd_unit_dec_place) doDtl_trd_unit_dec_place_LC(info);
 		else if (lc == columnDtl_trd_unit_conv_base_qty) doDtl_trd_unit_conv_base_qty_LC(info);
 		else if (lc == columnDtl_trd_unit_conv_qty) doDtl_trd_unit_conv_qty_LC(info);
 		else if (lc == columnDtl_trd_unit_rnd_typ) doDtl_trd_unit_rnd_typ_LC(info);
-		else if (lc == columnDtl_dlv_day_week_typ) doDtl_dlv_day_week_typ_LC(info);
-		else if (lc == columnDtl_dlv_day_week_typ_nm) doDtl_dlv_day_week_typ_nm_LC(info);
 		else if (lc == columnDtl_prof_rate) doDtl_prof_rate_LC(info);
 		else if (lc == columnDtl_wtax_rate) doDtl_wtax_rate_LC(info);
 		else if (lc == columnDtl_bill_crryovr_times) doDtl_bill_crryovr_times_LC(info);
 		else if (lc == columnDtl_gd_cd) doDtl_gd_cd_LC(info);
 		else if (lc == columnDtl_gd_nm) doDtl_gd_nm_LC(info);
 		else if (lc == columnDtl_set_itm_grp_no) doDtl_set_itm_grp_no_LC(info);
+		else if (lc == columnDtl_dlv_day_week_typ) doDtl_dlv_day_week_typ_LC(info);
+		else if (lc == columnDtl_dlv_day_week_typ_nm) doDtl_dlv_day_week_typ_nm_LC(info);
 		else if (lc == columnDtl_sls_schd_dt) doDtl_sls_schd_dt_LC(info);
 		else if (lc == columnDtl_accpt_schd_dt) doDtl_accpt_schd_dt_LC(info);
 		else if (lc == columnDtl_prnt_lcl_cd) doDtl_prnt_lcl_cd_LC(info);
@@ -29795,11 +23018,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		else if (lc == columnDtl_base_unit_rnd_typ) doDtl_base_unit_rnd_typ_LC(info);
 		else if (lc == columnDtl_qtn_d_no) doDtl_qtn_d_no_LC(info);
 		else if (lc == columnDtl_disp_seq) doDtl_disp_seq_LC(info);
-		else if (lc == columnDtl_mst_memo1) doDtl_mst_memo1_LC(info);
-		else if (lc == columnDtl_mst_memo2) doDtl_mst_memo2_LC(info);
-		else if (lc == columnDtl_mst_memo3) doDtl_mst_memo3_LC(info);
-		else if (lc == columnDtl_mst_memo4) doDtl_mst_memo4_LC(info);
-		else if (lc == columnDtl_mst_memo5) doDtl_mst_memo5_LC(info);
 	}
 
 	/**
@@ -29835,30 +23053,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[addon_wrk_no]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_addon_wrk_no_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_no]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_no_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_rev]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_rev_LC(MCEventInfo info){
-	}
-
-	/**
 	 * [Hdr]パネルの[trd_cd]のListChangedイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -29891,11 +23085,19 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[slo_aprv_dt]のListChangedイベントが実行されたときに呼び出されます。
+	 * [Hdr]パネルの[slo_no]のListChangedイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
 	 */
-	public void doHdr_slo_aprv_dt_LC(MCEventInfo info){
+	public void doHdr_slo_no_LC(MCEventInfo info){
+	}
+
+	/**
+	 * [Hdr]パネルの[slo_rev]のListChangedイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doHdr_slo_rev_LC(MCEventInfo info){
 	}
 
 	/**
@@ -30296,14 +23498,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * @param info イベント情報
 	 */
 	public void doHdr_prof_rate_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[trd_cur_amt_no_dscnt]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_trd_cur_amt_no_dscnt_LC(MCEventInfo info){
 	}
 
 	/**
@@ -30819,654 +24013,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Hdr]パネルの[frc_rsn_cd]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_frc_rsn_cd_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[frc_rsn_cd_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_frc_rsn_cd_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sls_cond_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sls_cond_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sales_cond_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sales_cond_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sls_dt]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sls_dt_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[src_wrk_no]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_src_wrk_no_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[zoho_sls_schd_no]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_zoho_sls_schd_no_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo1]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo1_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo2]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo2_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo3]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo3_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo4]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo4_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mst_memo5]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mst_memo5_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[hdr_qty]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_hdr_qty_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[surv_line_qty]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_surv_line_qty_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[diameter]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_diameter_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[match_key]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_match_key_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_dt]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_dt_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[rcpt_no]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_rcpt_no_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[appl_doc_no]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_appl_doc_no_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[dlv_draw_no]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_dlv_draw_no_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_num_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_num_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_num]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_num_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[paint_clr]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_paint_clr_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_sp_instr_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ship_sp_instr_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ship_sp_instr_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ship_sp_instr_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_dlv_note_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_dlv_note_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_dlv_note_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_dlv_note_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ord_dlv_dt]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ord_dlv_dt_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mrkt_cd]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mrkt_cd_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[mrkt_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_mrkt_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cntry_sign]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cntry_sign_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cntry_sign_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cntry_sign_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_natl]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_natl_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_natl_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_natl_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[shipyard_cd]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_shipyard_cd_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[shipyard_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_shipyard_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_no]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_no_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[tonnage]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_tonnage_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ves_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ves_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_std]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_std_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[royalty_trg_amt]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_royalty_trg_amt_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[royalty_psppl]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_royalty_psppl_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ins_loc_1]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ins_loc_1_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ins_loc_2]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ins_loc_2_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[sfi_no]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_sfi_no_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[ps_sal_aft_dt]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_ps_sal_aft_dt_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[wit_insp_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_wit_insp_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[wit_insp_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_wit_insp_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[equip_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_equip_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[equip_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_equip_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_doc_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_doc_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[spec_doc_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_spec_doc_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[model_jp_en_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_model_jp_en_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[model_jp_en_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_model_jp_en_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_rep_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_rep_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[insp_rep_qty]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_insp_rep_qty_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cons_draw_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cons_draw_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[cons_draw_qty]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_cons_draw_qty_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_draw_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_draw_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_draw_qty]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_draw_qty_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_comp_draw_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_comp_draw_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[comp_draw_qty]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_comp_draw_qty_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_inst_manual_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_inst_manual_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[inst_manual_qty]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_inst_manual_qty_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_draw_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_draw_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[aprv_draw_qty]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_aprv_draw_qty_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[slo_cng_rsn]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_slo_cng_rsn_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[main_draw_no]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_main_draw_no_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[jip_slo_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_jip_slo_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[jip_slo_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_jip_slo_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_fnsh_amt]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_fnsh_amt_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[const_recv_no]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_const_recv_no_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Hdr]パネルの[wrk_pj_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doHdr_wrk_pj_nm_LC(MCEventInfo info){
-	}
-
-	/**
 	 * [Dtl]パネルの[sls_sts_typ]のListChangedイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -31675,54 +24221,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[list_pri]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_list_pri_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[wl_sale_upri]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_wl_sale_upri_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_upri_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_upri_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[upri_rate]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_upri_rate_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[dscnt_amt]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_dscnt_amt_LC(MCEventInfo info){
-	}
-
-	/**
 	 * [Dtl]パネルの[trd_unit_cd]のListChangedイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -31771,22 +24269,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[dlv_day_week_typ]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_dlv_day_week_typ_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[dlv_day_week_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_dlv_day_week_typ_nm_LC(MCEventInfo info){
-	}
-
-	/**
 	 * [Dtl]パネルの[prof_rate]のListChangedイベントが実行されたときに呼び出されます。
 	 *
 	 * @param info イベント情報
@@ -31832,6 +24314,22 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * @param info イベント情報
 	 */
 	public void doDtl_set_itm_grp_no_LC(MCEventInfo info){
+	}
+
+	/**
+	 * [Dtl]パネルの[dlv_day_week_typ]のListChangedイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doDtl_dlv_day_week_typ_LC(MCEventInfo info){
+	}
+
+	/**
+	 * [Dtl]パネルの[dlv_day_week_typ_nm]のListChangedイベントが実行されたときに呼び出されます。
+	 *
+	 * @param info イベント情報
+	 */
+	public void doDtl_dlv_day_week_typ_nm_LC(MCEventInfo info){
 	}
 
 	/**
@@ -32419,46 +24917,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * [Dtl]パネルの[mst_memo1]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo1_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo2]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo2_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo3]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo3_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo4]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo4_LC(MCEventInfo info){
-	}
-
-	/**
-	 * [Dtl]パネルの[mst_memo5]のListChangedイベントが実行されたときに呼び出されます。
-	 *
-	 * @param info イベント情報
-	 */
-	public void doDtl_mst_memo5_LC(MCEventInfo info){
-	}
-
-	/**
 	 * コンボ／リストのリスト[Cnd_srch_tgt_typ_nm]の作成メソッド
 	 */
 	public MCList getCnd_srch_tgt_typ_nm(MCRow row, MCEventInfo info){
@@ -32469,7 +24927,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * コンボ／リストのリスト[Hdr_trd_cd]の作成メソッド
 	 */
 	public MCList getHdr_trd_cd(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0030.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0030.MSUAP_List", this)).getSloTrd(row, info);
+		return ((mcframe.clientMAUA.MAUAP0010.MAUAP_List)MCListLogic.create("mcframe.clientMAUA.MAUAP0010.MAUAP_List", this)).getTrd(row, info);
 	}
 
 	/**
@@ -32480,10 +24938,10 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * コンボ／リストのリスト[Hdr_dlv_p_PPanel_SloDlv_bp_cd]の作成メソッド
+	 * コンボ／リストのリスト[Hdr_dlv_p_PPanel_Dlv_bp_cd]の作成メソッド
 	 */
-	public MCList getHdr_dlv_p_PPanel_SloDlv_bp_cd(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0030.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0030.MSUAP_List", this)).getSloDlv(row, info);
+	public MCList getHdr_dlv_p_PPanel_Dlv_bp_cd(MCRow row, MCEventInfo info){
+		return ((mcframe.clientMAUA.MAUAP0010.MAUAP_List)MCListLogic.create("mcframe.clientMAUA.MAUAP0010.MAUAP_List", this)).getBp(row, info);
 	}
 
 	/**
@@ -32525,7 +24983,7 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	 * コンボ／リストのリスト[Hdr_cst_cd]の作成メソッド
 	 */
 	public MCList getHdr_cst_cd(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0030.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0030.MSUAP_List", this)).getSloBp(row, info);
+		return ((mcframe.clientMAUA.MAUAP0010.MAUAP_List)MCListLogic.create("mcframe.clientMAUA.MAUAP0010.MAUAP_List", this)).getBp(row, info);
 	}
 
 	/**
@@ -32634,157 +25092,10 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * コンボ／リストのリスト[Hdr_ins_func_nm]の作成メソッド
-	 */
-	public MCList getHdr_ins_func_nm(MCRow row, MCEventInfo info){
-		return null;
-	}
-
-	/**
 	 * コンボ／リストのリスト[Hdr_dlv_day_week_typ_nm]の作成メソッド
 	 */
 	public MCList getHdr_dlv_day_week_typ_nm(MCRow row, MCEventInfo info){
 		return ((mcframe.clientMAUA.MAUAP0010.MAUAP_List)MCListLogic.create("mcframe.clientMAUA.MAUAP0010.MAUAP_List", this)).getDayWeekTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_frc_rsn_cd]の作成メソッド
-	 */
-	public MCList getHdr_frc_rsn_cd(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getFreeRsnTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_sls_cond_typ]の作成メソッド
-	 */
-	public MCList getHdr_sls_cond_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getSlsCondTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_par_itm_p_PPanel_Itm_itm_cd]の作成メソッド
-	 */
-	public MCList getHdr_par_itm_p_PPanel_Itm_itm_cd(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMAUA.MAUAP0010.MAUAP_List)MCListLogic.create("mcframe.clientMAUA.MAUAP0010.MAUAP_List", this)).getItm(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_par_itm_p_PPanel_Itm_itm_sub1]の作成メソッド
-	 */
-	public MCList getHdr_par_itm_p_PPanel_Itm_itm_sub1(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMAUA.MAUAP0010.MAUAP_List)MCListLogic.create("mcframe.clientMAUA.MAUAP0010.MAUAP_List", this)).getItmSub1(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_par_itm_p_PPanel_Itm_itm_sub2]の作成メソッド
-	 */
-	public MCList getHdr_par_itm_p_PPanel_Itm_itm_sub2(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMAUA.MAUAP0010.MAUAP_List)MCListLogic.create("mcframe.clientMAUA.MAUAP0010.MAUAP_List", this)).getItmSub2(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_par_itm_p_PPanel_Itm_itm_sub3]の作成メソッド
-	 */
-	public MCList getHdr_par_itm_p_PPanel_Itm_itm_sub3(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMAUA.MAUAP0010.MAUAP_List)MCListLogic.create("mcframe.clientMAUA.MAUAP0010.MAUAP_List", this)).getItmSub3(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_slo_num_typ]の作成メソッド
-	 */
-	public MCList getHdr_slo_num_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getSloNoTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_ship_sp_instr_typ]の作成メソッド
-	 */
-	public MCList getHdr_ship_sp_instr_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getShipSpclInstTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_spec_dlv_note_typ]の作成メソッド
-	 */
-	public MCList getHdr_spec_dlv_note_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getSpecDlvNoteTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_wit_insp_typ]の作成メソッド
-	 */
-	public MCList getHdr_wit_insp_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getWitInspTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_equip_typ]の作成メソッド
-	 */
-	public MCList getHdr_equip_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getEquipTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_spec_doc_typ]の作成メソッド
-	 */
-	public MCList getHdr_spec_doc_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getSpecDocTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_model_jp_en_typ]の作成メソッド
-	 */
-	public MCList getHdr_model_jp_en_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getModelJpEnTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_insp_rep_typ]の作成メソッド
-	 */
-	public MCList getHdr_insp_rep_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getInspRepTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_cons_draw_typ]の作成メソッド
-	 */
-	public MCList getHdr_cons_draw_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getConsDrawTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_const_draw_typ]の作成メソッド
-	 */
-	public MCList getHdr_const_draw_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getConstDrawTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_comp_draw_typ]の作成メソッド
-	 */
-	public MCList getHdr_comp_draw_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getCompDrawTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_inst_manual_typ]の作成メソッド
-	 */
-	public MCList getHdr_inst_manual_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getInstManualTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_aprv_draw_typ]の作成メソッド
-	 */
-	public MCList getHdr_aprv_draw_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getAprvDrawTyp(row, info);
-	}
-
-	/**
-	 * コンボ／リストのリスト[Hdr_jip_slo_typ]の作成メソッド
-	 */
-	public MCList getHdr_jip_slo_typ(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMSUA.MSUAP0010.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0010.MSUAP_List", this)).getJipSloTyp(row, info);
 	}
 
 	/**
@@ -32851,17 +25162,17 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 	}
 
 	/**
-	 * コンボ／リストのリスト[columnDtl_dlv_day_week_typ_nm]の作成メソッド
-	 */
-	public MCList getDtl_dlv_day_week_typ_nm(MCRow row, MCEventInfo info){
-		return ((mcframe.clientMAUA.MAUAP0010.MAUAP_List)MCListLogic.create("mcframe.clientMAUA.MAUAP0010.MAUAP_List", this)).getDayWeekTyp(row, info);
-	}
-
-	/**
 	 * コンボ／リストのリスト[columnDtl_gd_cd]の作成メソッド
 	 */
 	public MCList getDtl_gd_cd(MCRow row, MCEventInfo info){
 		return ((mcframe.clientMSUA.MSUAP0030.MSUAP_List)MCListLogic.create("mcframe.clientMSUA.MSUAP0030.MSUAP_List", this)).getCstSloStkGd(row, info);
+	}
+
+	/**
+	 * コンボ／リストのリスト[columnDtl_dlv_day_week_typ_nm]の作成メソッド
+	 */
+	public MCList getDtl_dlv_day_week_typ_nm(MCRow row, MCEventInfo info){
+		return ((mcframe.clientMAUA.MAUAP0010.MAUAP_List)MCListLogic.create("mcframe.clientMAUA.MAUAP0010.MAUAP_List", this)).getDayWeekTyp(row, info);
 	}
 
 	/**
@@ -33037,9 +25348,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		}
 		if (id.equals("MS.MSBBL1210.Sprt01")) {
 			return new MS_MSBBL1210_Sprt01Bridge();
-		}
-		if (id.equals("MS.MSBBL1210.ExpByKey01")) {
-			return new MS_MSBBL1210_ExpByKey01Bridge();
 		}
 		return super.createBridge(id);
 	}
@@ -33612,89 +25920,6 @@ abstract public class MSBBP_SloReg_MC_A extends mcframe.clientMSUD.MSUDP0010.MSU
 		protected List<MCContainer> getDownBlocks() {
 			List<MCContainer> result = new ArrayList<MCContainer>();
 			result.add(getUpriSrchL());
-			return result;
-		}
-	}
-	/**
-	 * [MS_MSBBL1210_ExpByKey01]の定型処理のInnerClass
-	 */
-	protected class MS_MSBBL1210_ExpByKey01Bridge extends MCCallerPanelBridge {
-		/**
-		 * 電文パラメータ<p>
-		 * 
-		 * 参照する場合には{@link #param()}を使用してください。
-		 */
-		MCParam p_MS_MSBBL1210_ExpByKey01;
-
-		/** コンストラクタ */
-		protected MS_MSBBL1210_ExpByKey01Bridge() {
-			p_MS_MSBBL1210_ExpByKey01 = new MCParam(PDef.MS_MSBBL1210_ExpByKey01_INFO);
-		}
-
-		@Override
-		public MCParam createAsyncParam() {
-			MCParam param = new MCParam(PDef.MS_MSBBL1210_ExpByKey01_INFO);
-			param.setReqSrcId(getScreenID());
-			// Up
-			param.addUpBlock(mcframe.clientMSBB.MSBBP1210.HdrR.create());
-			// Down
-			param.addDownBlock(MCList.create(mcframe.clientMSBB.MSBBP1210.MatchKeySrchR.class));
-
-			p_MS_MSBBL1210_ExpByKey01 = param;
-			return param;
-		}
-
-		/** パラメータを通信用に設定します。*/
-		protected void setupParam() {
-			p_MS_MSBBL1210_ExpByKey01.setReqSrcId(getScreenID());
-			setupUpParam();
-			setupDownParam();
-		}
-
-		protected void setupUpParam() {
-			p_MS_MSBBL1210_ExpByKey01.addUpBlock(getHdrR());
-		}
-
-		protected MCContainer up(int i) {
-			return p_MS_MSBBL1210_ExpByKey01.getContainerParam().getUpBlock(i);
-		}
-		
-		protected MCContainer down(int i) {
-			return p_MS_MSBBL1210_ExpByKey01.getContainerParam().getDownBlock(i);
-		}
-		
-		protected mcframe.clientMSBB.MSBBP1210.HdrR up0() {
-			return (mcframe.clientMSBB.MSBBP1210.HdrR)up(0);
-		}
-
-		protected MCList<mcframe.clientMSBB.MSBBP1210.MatchKeySrchR> down0() {
-			return (MCList<mcframe.clientMSBB.MSBBP1210.MatchKeySrchR>)down(0);
-		}
-
-		protected void setupDownParam() {
-			p_MS_MSBBL1210_ExpByKey01.addDownBlock(MCList.create(mcframe.clientMSBB.MSBBP1210.MatchKeySrchR.class));
-		}
-		protected MCParam param() {
-			return p_MS_MSBBL1210_ExpByKey01;
-		}
-
-		protected void show() {
-			setMatchKeySrchL((MCList<mcframe.clientMSBB.MSBBP1210.MatchKeySrchR>)p_MS_MSBBL1210_ExpByKey01.getContainerParam().getDownBlock(0));
-		}
-
-		protected void clear() {
-			getMatchKeySrchL().clear();
-		}
-		
-		protected List<MCContainer> getUpBlocks() {
-			List<MCContainer> result = new ArrayList<MCContainer>();
-			result.add(getHdrR());
-			return result;
-		}
-		
-		protected List<MCContainer> getDownBlocks() {
-			List<MCContainer> result = new ArrayList<MCContainer>();
-			result.add(getMatchKeySrchL());
 			return result;
 		}
 	}
