@@ -3,10 +3,10 @@
 
 \encoding UTF8
 
+\i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_CNTRY_SIGN_ALL.sql
 \i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_CNTRY_SIGN.sql
 \i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_CNTRY_SIGN_@S.sql
 \i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_CNTRY_SIGN_@U.sql
-\i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_CNTRY_SIGN_ALL.sql
 \i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAW_CNTRY_SIGN_KEY.sql
 \i development/MA/tools/database/MABS/postgresql_sqlfile/HST_TAB/MAM_CNTRY_SIGN_ALL_R.sql
 \i development/MA/tools/database/MABS/postgresql_sqlfile/HST_TR/MAM_CNTRY_SIGN_ALL_TR_R.sql
