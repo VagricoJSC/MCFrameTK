@@ -84,8 +84,8 @@ OR TABLE_NAME = 'mam_cst_sls_upri_all'
 
 
 \i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_CST_SLS_UPRI_ALL.sql
-\i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_CST_SLS_UPRI.sql
-\i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_CST_SLS_UPRI_@S.sql
+--\i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_CST_SLS_UPRI.sql
+--\i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_CST_SLS_UPRI_@S.sql
 \i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_CST_SLS_UPRI_@U.sql
 \i development/MA/tools/database/MABS/postgresql_sqlfile/CO_VT/MAM_CST_SLS_UPRI_ALL_TR_K.sql
 \i development/MA/tools/database/MABS/postgresql_sqlfile/HST_TAB/MAM_CST_SLS_UPRI_ALL_R.sql
