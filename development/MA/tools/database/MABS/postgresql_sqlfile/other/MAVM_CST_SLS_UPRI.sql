@@ -43,8 +43,8 @@ upd_usr_nm,
 upd_ts,
 upd_func_id,
 upd_srv_req_no,
-upri_typ,
-row_id
+row_id,
+upri_typ
 )
 AS
 SELECT 
@@ -90,7 +90,8 @@ SELECT
 	mavm_cst_sls_upri_mam_cst_sls_upri_all_org.upd_ts,
 	mavm_cst_sls_upri_mam_cst_sls_upri_all_org.upd_func_id,
 	mavm_cst_sls_upri_mam_cst_sls_upri_all_org.upd_srv_req_no,
-	mavm_cst_sls_upri_mam_cst_sls_upri_all_org.ctid::VARCHAR	row_id
+	mavm_cst_sls_upri_mam_cst_sls_upri_all_org.ctid::VARCHAR	row_id,
+	mavm_cst_sls_upri_mam_cst_sls_upri_all_org.upri_typ
 FROM 
 	mam_cst_sls_upri_all mavm_cst_sls_upri_mam_cst_sls_upri_all_org
 WHERE 
