@@ -70,7 +70,8 @@ SELECT
 	mam_std_sls_upri__mam_std_sls_upri_all_org.upd_usr_nm,
 	mam_std_sls_upri__mam_std_sls_upri_all_org.upd_ts,
 	mam_std_sls_upri__mam_std_sls_upri_all_org.upd_func_id,
-	mam_std_sls_upri__mam_std_sls_upri_all_org.upd_srv_req_no
+	mam_std_sls_upri__mam_std_sls_upri_all_org.upd_srv_req_no,
+	mam_std_sls_upri__mam_std_sls_upri_all_org.wl_sale_upri
 FROM 
 	mam_std_sls_upri_all mam_std_sls_upri__mam_std_sls_upri_all_org
 WHERE 

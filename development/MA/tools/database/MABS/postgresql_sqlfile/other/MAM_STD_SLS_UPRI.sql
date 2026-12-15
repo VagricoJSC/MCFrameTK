@@ -35,7 +35,8 @@ CREATE OR REPLACE VIEW mam_std_sls_upri(
 	upd_func_id,
 	upd_srv_req_no,
 	row_id,
-	org_wg_cd
+	org_wg_cd,
+	wl_sale_upri
 	)
 AS
 SELECT
@@ -73,7 +74,8 @@ SELECT
 	mam_std_sls_upri_mam_std_sls_upri_all_org.upd_func_id,
 	mam_std_sls_upri_mam_std_sls_upri_all_org.upd_srv_req_no,
 	mam_std_sls_upri_mam_std_sls_upri_all_org.ctid::VARCHAR	row_id,
-	mam_std_sls_upri_mam_std_sls_upri_all_org.wg_cd	org_wg_cd
+	mam_std_sls_upri_mam_std_sls_upri_all_org.wg_cd	org_wg_cd,
+	mam_std_sls_upri_mam_std_sls_upri_all_org.wl_sale_upri
 FROM
 	mam_std_sls_upri_all mam_std_sls_upri_mam_std_sls_upri_all_org
 WHERE
@@ -117,7 +119,8 @@ SELECT
 	mam_std_sls_upri_mam_std_sls_upri_all_org.upd_func_id,
 	mam_std_sls_upri_mam_std_sls_upri_all_org.upd_srv_req_no,
 	mam_std_sls_upri_mam_std_sls_upri_all_org.ctid::VARCHAR	row_id,
-	mam_std_sls_upri_mam_std_sls_upri_all_org.wg_cd	org_wg_cd
+	mam_std_sls_upri_mam_std_sls_upri_all_org.wg_cd	org_wg_cd,
+	mam_std_sls_upri_mam_std_sls_upri_all_org.wl_sale_upri
 FROM
 	mam_wg mam_std_sls_upri_mam_wg_wg,
 	mam_std_sls_upri_all mam_std_sls_upri_mam_std_sls_upri_all_org
@@ -175,7 +178,8 @@ CREATE OR REPLACE VIEW mam_std_sls_upri_$s (
 	upd_func_id,
 	upd_srv_req_no,
 	row_id,
-	org_wg_cd
+	org_wg_cd,
+	wl_sale_upri
 	)
 AS
 SELECT 
@@ -213,7 +217,8 @@ SELECT
 	mam_std_sls_upri_mam_std_sls_upri_org.upd_func_id,
 	mam_std_sls_upri_mam_std_sls_upri_org.upd_srv_req_no,
 	mam_std_sls_upri_mam_std_sls_upri_org.row_id,
-	mam_std_sls_upri_mam_std_sls_upri_org.org_wg_cd
+	mam_std_sls_upri_mam_std_sls_upri_org.org_wg_cd,
+	mam_std_sls_upri_mam_std_sls_upri_org.wl_sale_upri
 FROM 
 	mam_std_sls_upri mam_std_sls_upri_mam_std_sls_upri_org
 ;
