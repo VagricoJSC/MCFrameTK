@@ -72,7 +72,7 @@ SELECT
 	mavm_std_sls_upri_mam_std_sls_upri_all_org.upd_ts,
 	mavm_std_sls_upri_mam_std_sls_upri_all_org.upd_func_id,
 	mavm_std_sls_upri_mam_std_sls_upri_all_org.upd_srv_req_no,
-	mavm_std_sls_upri_mam_std_sls_upri_all_org.wl_sale_upri
+	mavm_std_sls_upri_mam_std_sls_upri_all_org.wl_sale_upri,
 	mavm_std_sls_upri_mam_std_sls_upri_all_org.ctid::VARCHAR	row_id
 FROM 
 	mam_std_sls_upri_all mavm_std_sls_upri_mam_std_sls_upri_all_org
