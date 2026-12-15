@@ -25,7 +25,13 @@ DROP TABLE IF EXISTS MAM_STD_SLS_UPRI_APL_ALL_R CASCADE;
 DROP TABLE IF EXISTS MAM_CST_SLS_UPRI_APL_ALL_R CASCADE;
 DROP TABLE IF EXISTS MAM_CST_SLS_UPRI_ALL_R CASCADE;
 
-
+DELETE FROM FCM_HISTORY_TABLE WHERE 
+TABLE_NAME = 'mam_std_sls_upri_all'
+OR TABLE_NAME = 'mam_std_sls_upri_apl_all'
+OR TABLE_NAME = 'mam_cst_sls_upri_apl_all'
+OR TABLE_NAME = 'mam_cst_sls_upri_all'
+	;
+	
 \i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_STD_SLS_UPRI_ALL.sql
 \i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_STD_SLS_UPRI.sql
 \i development/MA/tools/database/MABS/postgresql_sqlfile/OBJECT/MAM_STD_SLS_UPRI_@S.sql
