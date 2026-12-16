@@ -3,7 +3,7 @@ package mcframe.commonMS.constant;
 import mcframe.commonCore.annotation.EI;
 /** 承認図区分 */
 @EI
-public class MSC_APRV_DRAW_TYP extends MSC_APRV_DRAW_TYP_MC {
+public class MSC_APRV_DRAW_TYP extends MSC_APRV_DRAW_TYP_PJ {
 
 	/**
 	 * コンストラクタ
